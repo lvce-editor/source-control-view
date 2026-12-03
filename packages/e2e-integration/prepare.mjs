@@ -1,5 +1,4 @@
-import { cp, readdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
-import { stripTypeScriptTypes } from 'node:module'
+import { cp, readdir, readFile, realpath, rm } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -15,12 +14,7 @@ const tests = join(application, 'packages/extension-host-worker-tests')
 for (const name of await readdir(join(tests, 'src'))) {
   if (name !== '_all.js') await rm(join(tests, 'src', name), { recursive: true })
 }
-const ownedTests = join(here, 'src')
-for (const name of await readdir(ownedTests)) {
-  if (!name.endsWith('.ts')) continue
-  const source = await readFile(join(ownedTests, name), 'utf8')
-  await writeFile(join(tests, 'src', name.replace(/\.ts$/, '.js')), stripTypeScriptTypes(source))
-}
+await cp(join(here, 'src'), join(tests, 'src'), { recursive: true })
 try {
   await cp(join(here, 'fixtures'), join(tests, 'fixtures'), { recursive: true })
 } catch (error) {
