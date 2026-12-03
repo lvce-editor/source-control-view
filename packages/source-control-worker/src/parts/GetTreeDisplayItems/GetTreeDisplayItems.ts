@@ -1,11 +1,12 @@
 import { DirentType } from '@lvce-editor/constants'
 import type { DisplayItem } from '../DisplayItem/DisplayItem.ts'
+import type { GroupItem } from '../Group/Group.ts'
 import { getActualDecorationIcon } from '../GetActualDecorationIcon/GetActualDecorationIcon.ts'
 import { getDirectoryKey } from '../GetDisplayItemsGroup/GetDisplayItemsGroup.ts'
 import * as IconTheme from '../IconTheme/IconTheme.ts'
 import * as Workspace from '../Workspace/Workspace.ts'
 
-const getFileDisplayItem = (item: Readonly<any>, groupId: string, depth: number, iconDefinitions: readonly string[]): DisplayItem => {
+const getFileDisplayItem = (item: GroupItem, groupId: string, depth: number, iconDefinitions: readonly string[]): DisplayItem => {
   const { file, icon, iconTitle, strikeThrough } = item
   return {
     badgeCount: 0,
@@ -62,7 +63,7 @@ const addDirectoryDisplayItems = (
 }
 
 export const getTreeDisplayItems = (
-  items: readonly any[],
+  items: readonly GroupItem[],
   groupId: string,
   expandedGroups: Readonly<Record<string, boolean>>,
   iconDefinitions: readonly string[],

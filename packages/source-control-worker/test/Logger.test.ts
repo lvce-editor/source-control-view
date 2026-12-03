@@ -2,7 +2,6 @@ import { expect, jest, test } from '@jest/globals'
 import * as Logger from '../src/parts/Logger/Logger.ts'
 
 test('info - calls console.info with arguments', (): void => {
-  // @ts-ignore
   const consoleInfoSpy = jest.spyOn(console, 'info').mockImplementation(() => {})
   Logger.info('test message', 123)
   expect(consoleInfoSpy).toHaveBeenCalledWith('test message', 123)
@@ -10,7 +9,6 @@ test('info - calls console.info with arguments', (): void => {
 })
 
 test('warn - calls console.warn with arguments', (): void => {
-  // @ts-ignore
   const consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {})
   Logger.warn('warning message', { key: 'value' })
   expect(consoleWarnSpy).toHaveBeenCalledWith('warning message', { key: 'value' })
@@ -18,7 +16,6 @@ test('warn - calls console.warn with arguments', (): void => {
 })
 
 test('error - calls console.error with arguments', (): void => {
-  // @ts-ignore
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
   Logger.error('error message', new Error('test error'))
   expect(consoleErrorSpy).toHaveBeenCalledWith('error message', expect.any(Error))
@@ -26,7 +23,6 @@ test('error - calls console.error with arguments', (): void => {
 })
 
 test('info - handles multiple arguments', (): void => {
-  // @ts-ignore
   const consoleInfoSpy = jest.spyOn(console, 'info').mockImplementation(() => {})
   Logger.info('arg1', 'arg2', 'arg3', 4, true)
   expect(consoleInfoSpy).toHaveBeenCalledWith('arg1', 'arg2', 'arg3', 4, true)
@@ -34,7 +30,6 @@ test('info - handles multiple arguments', (): void => {
 })
 
 test('warn - handles empty arguments', (): void => {
-  // @ts-ignore
   const consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {})
   Logger.warn()
   expect(consoleWarnSpy).toHaveBeenCalledWith()
@@ -42,7 +37,6 @@ test('warn - handles empty arguments', (): void => {
 })
 
 test('error - handles single argument', (): void => {
-  // @ts-ignore
   const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
   Logger.error('single error')
   expect(consoleErrorSpy).toHaveBeenCalledWith('single error')

@@ -8,7 +8,6 @@ test('sendMessagePortToTextMeasurementWorker', async (): Promise<void> => {
   }
   using mockRpc = RendererWorker.registerMockRpc(commandMap)
 
-  // @ts-ignore
   const port = new MessageChannel().port1
   await sendMessagePortToTextMeasurementWorker(port)
 

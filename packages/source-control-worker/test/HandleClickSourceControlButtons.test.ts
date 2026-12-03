@@ -68,7 +68,7 @@ test('handleClickSourceControlButtons - invalid index', async (): Promise<void> 
 })
 
 test('handleClickSourceControlButtons - invalid button name', async (): Promise<void> => {
-  const consoleWarnSpy = jest.spyOn((globalThis as any).console, 'warn').mockImplementation(() => {})
+  const consoleWarnSpy = jest.spyOn(globalThis.console, 'warn').mockImplementation(() => {})
   const state: SourceControlState = {
     ...CreateDefaultState.createDefaultState(),
     visibleItems: [

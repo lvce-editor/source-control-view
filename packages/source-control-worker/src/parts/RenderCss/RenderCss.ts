@@ -1,10 +1,11 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import * as GetIndentRule from '../GetIndentRule/GetIndentRule.ts'
 import * as GetUnique from '../GetUnique/GetUnique.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 
-export const renderCss = (oldState: SourceControlState, newState: SourceControlState): any => {
+export const renderCss = (oldState: SourceControlState, newState: SourceControlState): RenderCommand => {
   const { deltaY, finalDeltaY, headerHeight, height, id, indents, inputBoxHeight, itemHeight, scrollBarHeight } = newState
   const uniqueIndents = GetUnique.getUnique(indents)
   const indentRules = uniqueIndents.map(GetIndentRule.getIndentRule).join('\n')

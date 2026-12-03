@@ -56,7 +56,7 @@ jobs:
         with:
           name: source-control-native-${{ matrix.os }}
           path: .tmp/source-control-native
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Remove staged native source control regression
         if: always()
         run: node packages/e2e-integration/stage-native-source-control.mjs .tmp/lvce-integration --clean

@@ -1,8 +1,9 @@
+import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import * as GetSourceControlDom from '../GetSourceControlVirtualDom/GetSourceControlVirtualDom.ts'
 
-export const renderItems = (oldState: SourceControlState, newState: SourceControlState): any => {
+export const renderItems = (oldState: SourceControlState, newState: SourceControlState): readonly [string, number, readonly VirtualDomNode[]] => {
   const {
     focus,
     focusedIndex,

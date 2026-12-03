@@ -1,4 +1,5 @@
 import * as Assert from '@lvce-editor/assert'
+import type { Group } from '../Group/Group.ts'
 import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 import * as ExtensionHostCommandType from '../ExtensionHostCommandType/ExtensionHostCommandType.ts'
 
@@ -25,7 +26,7 @@ export const generateCommitMessage = async (providerId: string, assetDir: string
   })
 }
 
-export const getFeatures = async (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getFeatures = async (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<unknown> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,
@@ -36,7 +37,7 @@ export const getFeatures = async (providerId: string, assetDir: string, platform
   })
 }
 
-export const getChangedFiles = (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<readonly any[]> => {
+export const getChangedFiles = (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<readonly unknown[]> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,
@@ -70,7 +71,13 @@ export const getDefaultCommitMessage = (providerId: string, path: string, assetD
   })
 }
 
-export const getFileDecorations = (providerId: string, uris: readonly string[], assetDir: string, platform: number, applicationId: string): Promise<readonly any[]> => {
+export const getFileDecorations = (
+  providerId: string,
+  uris: readonly string[],
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<readonly unknown[]> => {
   Assert.string(assetDir)
   Assert.number(platform)
   return ExecuteProvider.executeProvider({
@@ -83,7 +90,7 @@ export const getFileDecorations = (providerId: string, uris: readonly string[], 
   })
 }
 
-export const getFileBefore = (providerId: string, path: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getFileBefore = (providerId: string, path: string, assetDir: string, platform: number, applicationId: string): Promise<string> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,
@@ -95,7 +102,7 @@ export const getFileBefore = (providerId: string, path: string, assetDir: string
   })
 }
 
-export const getGroups = (providerId: string, path: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getGroups = (providerId: string, path: string, assetDir: string, platform: number, applicationId: string): Promise<readonly Group[]> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,

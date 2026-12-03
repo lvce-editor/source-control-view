@@ -5,7 +5,7 @@ import { getButtonsVirtualDom } from '../src/parts/GetButtonsVirtualDom/GetButto
 import { getVisibleSourceControlItems } from '../src/parts/GetVisibleSourceControlItems/GetVisibleSourceControlItems.ts'
 
 test('getVisibleSourceControlItems - empty items', () => {
-  const items: any[] = []
+  const items: readonly [] = []
   const minLineY = 0
   const maxLineY = 0
   const actionsCache = {}

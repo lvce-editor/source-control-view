@@ -6,7 +6,7 @@ export const set = (value: Rpc): void => {
   state.rpc = value
 }
 
-export const invoke = (method: string, ...args: readonly unknown[]): Promise<any> => {
+export const invoke = (method: string, ...args: readonly unknown[]): Promise<unknown> => {
   const { rpc } = state
   return rpc.invoke(method, ...args)
 }

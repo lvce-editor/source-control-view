@@ -34,9 +34,9 @@ test('loadContent - basic with empty state', async (): Promise<void> => {
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [],
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -68,7 +68,7 @@ test('loadContent - handles a missing workspace uri without querying source cont
     },
     'Extensions.activateByEvent': async (): Promise<void> => {},
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -91,9 +91,9 @@ test('loadContent - with saved state inputValue', async (): Promise<void> => {
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [],
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 45,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -116,11 +116,11 @@ test('loadContent - prepopulates an empty initial input with the provider defaul
   const commandMap = {
     'ExtensionHostSourceControl.getDefaultCommitMessage': async (): Promise<string> => "Merge branch 'feature' into main",
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => [],
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [],
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -142,11 +142,11 @@ test('loadContent - preserves a saved empty input instead of restoring a stale d
   const commandMap = {
     'ExtensionHostSourceControl.getDefaultCommitMessage': async (): Promise<string> => "Merge branch 'feature' into main",
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => [],
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [],
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -168,9 +168,9 @@ test('loadContent - with enabled providers', async (): Promise<void> => {
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
     'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({ showGenerateCommitMessageButton: false }),
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => [],
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
       {
         id: 'builtin.git',
         'source-control-icons': ['icon1', 'icon2'],
@@ -178,7 +178,7 @@ test('loadContent - with enabled providers', async (): Promise<void> => {
       },
     ],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -203,9 +203,9 @@ test('loadContent - uses short paths for packaged builtin git decoration icons',
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
     'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({ showGenerateCommitMessageButton: false }),
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => [],
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
       {
         id: 'builtin.git',
         'source-control-icons': ['./icons/dark/status-modified.svg'],
@@ -213,7 +213,7 @@ test('loadContent - uses short paths for packaged builtin git decoration icons',
       },
     ],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -252,12 +252,12 @@ test('loadContent - with groups', async (): Promise<void> => {
 
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => mockGroups,
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => mockGroups,
     'ExtensionHostSourceControl.getIconDefinitions': async (): Promise<readonly string[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [],
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -301,12 +301,12 @@ test.each([
 
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => [],
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'ExtensionHostSourceControl.getIconDefinitions': async (): Promise<readonly string[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => mockExtensions,
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => mockExtensions,
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)
@@ -362,12 +362,12 @@ test('loadContent - calculates scroll bar and visible items correctly', async ()
 
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => mockGroups,
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => mockGroups,
     'ExtensionHostSourceControl.getIconDefinitions': async (): Promise<readonly string[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
-    'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [],
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
     'IconTheme.getIcons': async (): Promise<readonly string[]> => ['icon1', 'icon2'],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionHost.registerMockRpc(commandMap)

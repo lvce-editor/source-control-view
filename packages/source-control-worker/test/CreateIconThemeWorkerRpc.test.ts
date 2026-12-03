@@ -7,7 +7,7 @@ import { initialize } from '../src/parts/Initialize/Initialize.ts'
 test('connects lazily and shares the connection between concurrent requests', async (): Promise<void> => {
   let workerRpc: Rpc | undefined
   const getIcons = jest.fn((requests: readonly { readonly name: string }[]): readonly string[] => requests.map((request) => `${request.name}.svg`))
-  const sendPort = jest.fn(async (port: any): Promise<void> => {
+  const sendPort = jest.fn(async (port: MessagePort): Promise<void> => {
     workerRpc = await PlainMessagePortRpcParent.create({
       commandMap: { 'IconTheme.getIcons': getIcons },
       messagePort: port,
@@ -33,7 +33,7 @@ test('connects lazily and shares the connection between concurrent requests', as
 })
 
 test('defers connection failures until the first invocation', async (): Promise<void> => {
-  const sendPort = jest.fn(async (port: any): Promise<void> => {
+  const sendPort = jest.fn(async (port: MessagePort): Promise<void> => {
     port.close()
     throw new Error('Failed to send message port')
   })

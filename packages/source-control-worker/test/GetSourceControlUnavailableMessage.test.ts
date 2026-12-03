@@ -6,7 +6,7 @@ import { withApplicationRouting } from './test-util/WithApplicationRouting.ts'
 test('returns installed message when no source control extension is installed', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [{ id: 'builtin.theme' }],
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [{ id: 'builtin.theme' }],
     }),
   )
 
@@ -19,7 +19,7 @@ test('returns installed message when no source control extension is installed', 
 test('returns disabled message when all source control extensions are disabled', async () => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           activation: ['onSourceControl:file'],
           disabled: true,
@@ -44,7 +44,7 @@ test('returns disabled message when all source control extensions are disabled',
 test('returns workspace message when an enabled source control extension is installed', async () => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           activation: ['onSourceControl:file'],
           id: 'builtin.git',
@@ -61,7 +61,7 @@ test('returns workspace message when an enabled source control extension is inst
 test('returns fallback message when extension management is unavailable', async () => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => {
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => {
         throw new Error('Failed to load extensions')
       },
     }),

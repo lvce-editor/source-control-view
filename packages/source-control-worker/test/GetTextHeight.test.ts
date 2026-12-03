@@ -16,31 +16,22 @@ test('getTextHeight - measures through text measurement worker without renderer 
   expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'test input', 'Arial', 14, '30px', 200]])
 })
 
-test('getTextHeight - falls back to line count calculation when RPC fails', async () => {
-  const commandMap = {
-    'TextMeasurement.measureTextBlockHeight': (): Promise<number> => {
-      throw new Error('RPC error')
-    },
-  }
-  TextMeasurementWorker.registerMockRpc(commandMap)
+test.each([
+  { expected: 90, input: 'line1\nline2\nline3', lineHeight: 30 },
+  { expected: 25, input: 'single line', lineHeight: 25 },
+  { expected: 80, input: 'line1\nline2\nline3\nline4', lineHeight: 20 },
+])(
+  'getTextHeight - uses line count when the RPC fails ($lineHeight px)',
+  async ({ expected, input, lineHeight }: Readonly<{ expected: number; input: string; lineHeight: number }>) => {
+    using _rpc = TextMeasurementWorker.registerMockRpc({
+      'TextMeasurement.measureTextBlockHeight': (): Promise<number> => {
+        throw new Error('RPC error')
+      },
+    })
 
-  const result = await GetTextHeight.getTextHeight('line1\nline2\nline3', 200, 'Arial', 14, 400, 0, 30, 0)
-
-  expect(result).toBe(90) // 3 lines * 30 lineHeight + 0 * 2
-})
-
-test('getTextHeight - handles single line input', async () => {
-  const commandMap = {
-    'TextMeasurement.measureTextBlockHeight': (): Promise<number> => {
-      throw new Error('RPC error')
-    },
-  }
-  TextMeasurementWorker.registerMockRpc(commandMap)
-
-  const result = await GetTextHeight.getTextHeight('single line', 200, 'Arial', 14, 400, 0, 25, 0)
-
-  expect(result).toBe(25) // 1 line * 25 lineHeight + 0 * 2
-})
+    expect(await GetTextHeight.getTextHeight(input, 200, 'Arial', 14, 400, 0, lineHeight, 0)).toBe(expected)
+  },
+)
 
 test('getTextHeight - handles empty input', async () => {
   const commandMap = {
@@ -52,19 +43,6 @@ test('getTextHeight - handles empty input', async () => {
 
   expect(mockRpc.invocations).toEqual([])
   expect(result).toBe(30) // empty string returns lineHeight + inputPadding * 2
-})
-
-test('getTextHeight - handles multiline input with different line heights', async () => {
-  const commandMap = {
-    'TextMeasurement.measureTextBlockHeight': (): Promise<number> => {
-      throw new Error('RPC error')
-    },
-  }
-  TextMeasurementWorker.registerMockRpc(commandMap)
-
-  const result = await GetTextHeight.getTextHeight('line1\nline2\nline3\nline4', 200, 'Arial', 14, 400, 0, 20, 0)
-
-  expect(result).toBe(80) // 4 lines * 20 lineHeight + 0 * 2
 })
 
 test('getTextHeight - calls RPC with correct parameters', async () => {

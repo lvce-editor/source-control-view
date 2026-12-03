@@ -1,7 +1,7 @@
-import * as ApplicationExtensionRpc from '../ApplicationExtensionRpc/ApplicationExtensionRpc.ts'
+import { getExtensions, type ExtensionMetadata } from '../ExtensionMeta/ExtensionMeta.ts'
 import * as SourceControlStrings from '../SourceControlStrings/SourceControlStrings.ts'
 
-const hasSourceControlActivation = (extension: any): boolean => {
+const hasSourceControlActivation = (extension: ExtensionMetadata): boolean => {
   return (
     Array.isArray(extension?.activation) &&
     extension.activation.some(
@@ -10,7 +10,7 @@ const hasSourceControlActivation = (extension: any): boolean => {
   )
 }
 
-const isSourceControlExtension = (extension: any): boolean => {
+const isSourceControlExtension = (extension: ExtensionMetadata): boolean => {
   return Boolean(extension?.sourceControl) || hasSourceControlActivation(extension)
 }
 
@@ -19,12 +19,12 @@ export const getSourceControlUnavailableMessage = async (workspaceUri: string, a
     return SourceControlStrings.noWorkspaceOpen()
   }
   try {
-    const extensions = await ApplicationExtensionRpc.invoke(applicationId, 'Extensions.getAllExtensions', assetDir, platform)
+    const extensions = await getExtensions(assetDir, platform, applicationId)
     const sourceControlExtensions = extensions.filter(isSourceControlExtension)
     if (sourceControlExtensions.length === 0) {
       return SourceControlStrings.noSourceControlExtensionsInstalled()
     }
-    if (sourceControlExtensions.every((extension: any) => extension.disabled === true)) {
+    if (sourceControlExtensions.every((extension) => extension.disabled === true)) {
       return SourceControlStrings.sourceControlExtensionsDisabled()
     }
     return SourceControlStrings.noSourceControlProviderForWorkspace()

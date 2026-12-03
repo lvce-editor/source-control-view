@@ -6,7 +6,7 @@ import { createMenuWorkerRpc } from '../src/parts/CreateMenuWorkerRpc/CreateMenu
 test('connects lazily and shares the connection between concurrent requests', async (): Promise<void> => {
   let workerRpc: Rpc | undefined
   const show = jest.fn(async (): Promise<void> => {})
-  const sendPort = jest.fn(async (port: any): Promise<void> => {
+  const sendPort = jest.fn(async (port: MessagePort): Promise<void> => {
     workerRpc = await PlainMessagePortRpcParent.create({
       commandMap: { 'Menu.show2': show },
       messagePort: port,
@@ -36,7 +36,7 @@ test('connects lazily and shares the connection between concurrent requests', as
 })
 
 test('defers connection failures until the first invocation', async (): Promise<void> => {
-  const sendPort = jest.fn(async (port: any): Promise<void> => {
+  const sendPort = jest.fn(async (port: MessagePort): Promise<void> => {
     port.close()
     throw new Error('Failed to send message port')
   })

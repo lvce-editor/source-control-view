@@ -261,7 +261,7 @@ test('getIconDefinitions should return empty array when providerIds is empty', a
 test('getIconDefinitions should load icon definitions from extension metadata', async (): Promise<void> => {
   const extensionManagementMockRpc = ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.provider1',
           'source-control-icons': ['icon1.svg', 'icon2.svg'],
@@ -279,7 +279,7 @@ test('getIconDefinitions should load icon definitions from extension metadata', 
 test('getIconDefinitions should normalize icon uri dot segments', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['./icons/dark/status-modified.svg', 'icons/dark/../dark/status-added.svg'],
@@ -299,7 +299,7 @@ test('getIconDefinitions should normalize icon uri dot segments', async (): Prom
 test('getIconDefinitions should convert desktop file urls to remote urls', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['./icons/status-modified.svg'],
@@ -316,7 +316,7 @@ test('getIconDefinitions should convert desktop file urls to remote urls', async
 test('getIconDefinitions should use the asset dir for packaged builtin git icons', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['./icons/dark/status-modified.svg'],
@@ -333,7 +333,7 @@ test('getIconDefinitions should use the asset dir for packaged builtin git icons
 test('getIconDefinitions should use the asset dir for packaged remote builtin git icons', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['./icons/dark/status-untracked.svg'],
@@ -350,7 +350,7 @@ test('getIconDefinitions should use the asset dir for packaged remote builtin gi
 test('getIconDefinitions should not shorten icons outside the packaged asset dir', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['./icons/dark/status-modified.svg'],
@@ -367,7 +367,7 @@ test('getIconDefinitions should not shorten icons outside the packaged asset dir
 test('getIconDefinitions should not shorten icons that escape the packaged extension', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['../outside.svg'],
@@ -384,7 +384,7 @@ test('getIconDefinitions should not shorten icons that escape the packaged exten
 test('getIconDefinitions should normalize remote icon urls before converting them', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => [
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
         {
           id: 'builtin.git',
           'source-control-icons': ['./icons/dark/status-untracked.svg'],
@@ -401,7 +401,7 @@ test('getIconDefinitions should normalize remote icon urls before converting the
 test('getIconDefinitions should return empty array on error', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly any[]> => {
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => {
         throw new Error('test error')
       },
     }),

@@ -16,7 +16,7 @@ export const wrapCommand = (fn: ViewletRegistry.Fn<SourceControlState>): Viewlet
       const { enabledProviderIds: currentProviderIds } = current
       // Reloading can allocate an equivalent provider list while a command is pending.
       const sameProviders = currentProviderIds.length === enabledProviderIds.length && currentProviderIds.every((id, index) => id === enabledProviderIds[index])
-      if (current.workspaceUri !== workspaceUri || !sameProviders) {
+      if (!sameProviders || current.workspaceUri !== workspaceUri) {
         return current
       }
       return {

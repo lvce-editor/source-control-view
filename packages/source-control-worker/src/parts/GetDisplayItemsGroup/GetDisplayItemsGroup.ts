@@ -1,13 +1,13 @@
 import { DirentType } from '@lvce-editor/constants'
 import type { DisplayItem } from '../DisplayItem/DisplayItem.ts'
-import type { Group } from '../Group/Group.ts'
+import type { Group, GroupItem } from '../Group/Group.ts'
 import { getActualDecorationIcon } from '../GetActualDecorationIcon/GetActualDecorationIcon.ts'
 import * as IconTheme from '../IconTheme/IconTheme.ts'
 import * as Workspace from '../Workspace/Workspace.ts'
 
 export const getDirectoryKey = (groupId: string, directory: string): string => `${groupId}\u{0000}${directory}`
 
-const getFileDisplayItem = (item: Readonly<any>, groupId: string, iconDefinitions: readonly string[], posInSet: number, setSize: number, detail: string): DisplayItem => {
+const getFileDisplayItem = (item: GroupItem, groupId: string, iconDefinitions: readonly string[], posInSet: number, setSize: number, detail: string): DisplayItem => {
   const { file, icon, iconTitle, strikeThrough } = item
   const baseName = Workspace.pathBaseName(file)
   return {

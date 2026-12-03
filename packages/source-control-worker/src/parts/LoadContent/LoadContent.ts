@@ -76,7 +76,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   const sourceControlButtons = enabledProviderIds.length === 0 ? [] : await requestSourceControlButtons(assetDir, platform, applicationId)
 
   // TODO make preferences async and more functional
-  const splitButtonEnabled = await Preferences.get('sourceControl.splitButtonEnabled')
+  const splitButtonEnabled = await Preferences.get<boolean>('sourceControl.splitButtonEnabled')
   const badgeCount = await SourceControl.getBadgeCount(enabledProviderIds, assetDir, platform, applicationId)
   const currentBranch = await SourceControl.getCurrentBranch(enabledProviderIds, root, assetDir, platform, applicationId)
   const inputPlaceholder = SourceControlStrings.messageEnterToCommit(currentBranch)
@@ -146,7 +146,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
 
 export const loadContent = (state: SourceControlState, savedState: unknown): Promise<SourceControlState> => {
   // eslint-disable-next-line unicorn/prefer-await
-  return loadContentActual(state, savedState).catch((error: any) => ({
+  return loadContentActual(state, savedState).catch((error: Readonly<{ message: string }>) => ({
     ...state,
     loading: false,
     providerUnavailableMessage: error.message,

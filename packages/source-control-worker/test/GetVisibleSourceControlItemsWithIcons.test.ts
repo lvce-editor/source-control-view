@@ -20,7 +20,7 @@ const createDisplayItem = (index: number): DisplayItem => ({
 
 test('getVisibleSourceControlItemsWithIcons - only requests uncached visible items', async (): Promise<void> => {
   using iconRpc = IconThemeWorker.registerMockRpc({
-    'IconTheme.getIcons': async (requests: readonly any[]): Promise<readonly string[]> => requests.map((request) => `${request.name}-icon`),
+    'IconTheme.getIcons': async (requests: readonly Readonly<{ name: string }>[]): Promise<readonly string[]> => requests.map((request) => `${request.name}-icon`),
   })
   const items = Array.from({ length: 8329 }, (_, index) => createDisplayItem(index))
 
@@ -38,7 +38,7 @@ test('getVisibleSourceControlItemsWithIcons - only requests uncached visible ite
 
 test('getVisibleSourceControlItemsWithIcons - preserves selection when scrolling away and back', async (): Promise<void> => {
   using iconRpc = IconThemeWorker.registerMockRpc({
-    'IconTheme.getIcons': async (requests: readonly any[]): Promise<readonly string[]> => requests.map((request) => `${request.name}-icon`),
+    'IconTheme.getIcons': async (requests: readonly Readonly<{ name: string }>[]): Promise<readonly string[]> => requests.map((request) => `${request.name}-icon`),
   })
   const items = Array.from({ length: 40 }, (_, index) => createDisplayItem(index))
   const selectedItem = 'changes\0/workspace/file-3.txt'

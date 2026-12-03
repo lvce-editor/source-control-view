@@ -7,7 +7,7 @@ export const getProtocol = (uri: string): string => {
   if (!uri) {
     return FileSystemProtocol.Disk
   }
-  const protocolMatch = uri.match(RE_PROTOCOL)
+  const protocolMatch = RE_PROTOCOL.exec(uri)
   if (protocolMatch) {
     return protocolMatch[1]
   }

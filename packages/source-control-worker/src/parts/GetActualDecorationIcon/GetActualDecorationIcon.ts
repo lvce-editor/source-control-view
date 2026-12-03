@@ -1,4 +1,4 @@
-export const getActualDecorationIcon = (iconDefinitions: readonly string[], icon: string | number): string => {
+export const getActualDecorationIcon = (iconDefinitions: readonly (string | undefined)[], icon: string | number | undefined): string | undefined => {
   if (typeof icon === 'number') {
     const value = iconDefinitions[icon]
     if (!value) {

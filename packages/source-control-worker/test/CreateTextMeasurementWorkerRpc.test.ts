@@ -6,7 +6,7 @@ import { createTextMeasurementWorkerRpc } from '../src/parts/CreateTextMeasureme
 test('connects lazily and shares the connection between concurrent measurements', async (): Promise<void> => {
   let workerRpc: Rpc | undefined
   const measure = jest.fn((text: string): number => text.length)
-  const sendPort = jest.fn(async (port: any): Promise<void> => {
+  const sendPort = jest.fn(async (port: MessagePort): Promise<void> => {
     workerRpc = await PlainMessagePortRpcParent.create({
       commandMap: { 'TextMeasurement.measure': measure },
       messagePort: port,
@@ -31,7 +31,7 @@ test('connects lazily and shares the connection between concurrent measurements'
 })
 
 test('defers connection failures until the first invocation', async (): Promise<void> => {
-  const sendPort = jest.fn(async (port: any): Promise<void> => {
+  const sendPort = jest.fn(async (port: MessagePort): Promise<void> => {
     port.close()
     throw new Error('Failed to send message port')
   })
