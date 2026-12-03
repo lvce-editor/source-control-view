@@ -50,7 +50,7 @@ test('handleWorkspaceRefresh should discover newly available source control prov
   ])
 })
 
-test('handleWorkspaceRefresh should use the lightweight refresh when providers are unchanged', async (): Promise<void> => {
+test('handleWorkspaceRefresh should update empty actions when no provider is available', async (): Promise<void> => {
   const extensionHostCommandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => [],
   }
@@ -59,10 +59,13 @@ test('handleWorkspaceRefresh should use the lightweight refresh when providers a
   using _activationRpc = ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
       'Extensions.activateByEvent': async (): Promise<void> => {},
+      'Extensions.getAllExtensions': async () => [{ sourceControlEmptyAction: { command: 'scm.init', label: 'Initialize Repository', schemes: ['file'] } }],
     }),
   )
   const rendererCommandMap = {
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
+    'Preferences.get': async (): Promise<boolean> => false,
+    'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   IconThemeWorker.registerMockRpc(rendererCommandMap)
   RendererWorker.registerMockRpc(rendererCommandMap)
@@ -76,6 +79,27 @@ test('handleWorkspaceRefresh should use the lightweight refresh when providers a
   const result = await handleWorkspaceRefresh(state)
 
   expect(result.enabledProviderIds).toEqual([])
+  expect(result.emptyActions).toEqual([{ command: 'scm.init', label: 'Initialize Repository' }])
   expect(result.inputValue).toBe('existing commit message')
   expect(mockRpc.invocations).toEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/test']])
+})
+
+test('handleWorkspaceRefresh keeps the lightweight refresh when an active provider is unchanged', async () => {
+  using _mockRpc = ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'ExtensionHostSourceControl.getEnabledProviderIds': async () => ['git'],
+      'ExtensionHostSourceControl.getGroups': async () => [],
+      'Extensions.activateByEvent': async (): Promise<void> => {},
+    }),
+  )
+  const enabledProviderIds = ['git']
+  const state: SourceControlState = {
+    ...createDefaultState(),
+    enabledProviderIds,
+    workspaceUri: '/test',
+  }
+
+  const result = await handleWorkspaceRefresh(state)
+
+  expect(result.enabledProviderIds).toBe(enabledProviderIds)
 })

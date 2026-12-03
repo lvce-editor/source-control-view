@@ -18,6 +18,9 @@ const isEqual = (oldProviderIds: readonly string[], newProviderIds: readonly str
 
 export const handleWorkspaceRefresh = async (state: SourceControlState): Promise<SourceControlState> => {
   const { applicationId, assetDir, enabledProviderIds, inputValue, platform, workspaceUri } = state
+  if (enabledProviderIds.length === 0) {
+    return loadContent(state, { inputValue })
+  }
   const scheme = GetProtocol.getProtocol(workspaceUri)
   const newProviderIds = await SourceControl.getEnabledProviderIds(scheme, workspaceUri, assetDir, platform, applicationId)
   if (isEqual(enabledProviderIds, newProviderIds)) {

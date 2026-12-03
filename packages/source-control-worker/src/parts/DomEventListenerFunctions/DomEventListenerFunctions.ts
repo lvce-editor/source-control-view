@@ -15,3 +15,4 @@ export const HandleScrollBarPointerDown = 14
 export const HandleListFocus = 16
 export const HandleListBlur = 17
 export const HandleClickOpenFolder = 18
+export const HandleEmptyActionClick = 19

@@ -16,6 +16,7 @@ import * as HandleClickAt from '../HandleClickAt/HandleClickAt.ts'
 import * as HandleClickOpenFolder from '../HandleClickOpenFolder/HandleClickOpenFolder.ts'
 import * as HandleClickSourceControlButtons from '../HandleClickSourceControlButtons/HandleClickSourceControlButtons.ts'
 import * as HandleContextMenu from '../HandleContextMenu/HandleContextMenu.ts'
+import { handleEmptyActionClick } from '../HandleEmptyActionClick/HandleEmptyActionClick.ts'
 import * as HandleFocus from '../HandleFocus/HandleFocus.ts'
 import * as HandleGenerateCommitMessage from '../HandleGenerateCommitMessage/HandleGenerateCommitMessage.ts'
 import { handleInput } from '../HandleInput/HandleInput.ts'
@@ -92,6 +93,7 @@ export const commandMap = {
   'SourceControl.handleClickOpenFolder': WrapCommand.wrapCommand(HandleClickOpenFolder.handleClickOpenFolder),
   'SourceControl.handleClickSourceControlButtons': WrapCommand.wrapCommand(HandleClickSourceControlButtons.handleClickSourceControlButtons),
   'SourceControl.handleContextMenu': WrapCommand.wrapCommand(HandleContextMenu.handleContextMenu),
+  'SourceControl.handleEmptyActionClick': WrapCommand.wrapCommand(handleEmptyActionClick),
   'SourceControl.handleFocus': WrapCommand.wrapCommand(HandleFocus.handleInputFocus),
   'SourceControl.handleGenerateCommitMessage': WrapCommand.wrapCommand(HandleGenerateCommitMessage.handleGenerateCommitMessage),
   'SourceControl.handleInput': WrapCommand.wrapCommand(handleInput),

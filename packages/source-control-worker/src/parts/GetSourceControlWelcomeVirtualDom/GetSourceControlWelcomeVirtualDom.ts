@@ -1,5 +1,6 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { EmptyAction } from '../GetSourceControlEmptyState/GetSourceControlEmptyState.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
@@ -47,4 +48,21 @@ export const getSourceControlWelcomeVirtualDom = (isWide: boolean): readonly Vir
     },
     VirtualDomHelpers.text(SourceControlStrings.openFolder()),
   ]
+}
+
+export const getSourceControlEmptyActionVirtualDom = (isWide: boolean, message: string, actions: readonly EmptyAction[]): readonly VirtualDomNode[] => {
+  const dom: VirtualDomNode[] = [rootNode, { ...welcomeNode, childCount: 1 + actions.length }, messageNode, VirtualDomHelpers.text(message)]
+  for (const { command, label } of actions) {
+    dom.push(
+      {
+        childCount: 1,
+        className: getButtonClassName(isWide),
+        name: command,
+        onClick: DomEventListenerFunctions.HandleEmptyActionClick,
+        type: VirtualDomElements.Button,
+      },
+      VirtualDomHelpers.text(label),
+    )
+  }
+  return dom
 }
