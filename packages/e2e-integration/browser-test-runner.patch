@@ -16,3 +16,7 @@
 @@ -176 +179 @@
 -      await testFile(page, testName, timeout)
 +      await testFile(page, testName, timeout, browserTest)
+--- a/packages/renderer-worker/src/parts/WrapSourceControlCommand/WrapSourceControlCommand.ts
++++ b/packages/renderer-worker/src/parts/WrapSourceControlCommand/WrapSourceControlCommand.ts
+@@ -32 +31,0 @@
+-    ViewletStates.setRenderedState(state.uid, newState)

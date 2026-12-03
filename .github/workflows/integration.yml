@@ -43,7 +43,7 @@ jobs:
         shell: bash
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless --
-      - name: Enable the browser assertions on the pinned integration runner
+      - name: Backport browser assertions and source control rendering to the pinned application
         run: git -C .tmp/lvce-integration apply --unidiff-zero ../../packages/e2e-integration/browser-test-runner.patch
       - name: Stage native source control regression
         run: node packages/e2e-integration/stage-native-source-control.mjs .tmp/lvce-integration
