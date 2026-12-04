@@ -2,6 +2,7 @@ import type { ActionButton } from '../ActionButton/ActionButton.ts'
 import type { ActionsCache } from '../ActionsCache/ActionsCache.ts'
 import type { DisplayItem } from '../DisplayItem/DisplayItem.ts'
 import type { FileIconCache } from '../FileIconCache/FileIconCache.ts'
+import type { EmptyAction } from '../GetSourceControlEmptyState/GetSourceControlEmptyState.ts'
 import type { Group } from '../Group/Group.ts'
 import type { ViewMode } from '../ViewMode/ViewMode.ts'
 import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
@@ -17,6 +18,7 @@ export interface SourceControlState {
   readonly decorationIcons: readonly string[]
   readonly defaultInputValue?: string
   readonly deltaY: number
+  readonly emptyActions: readonly EmptyAction[]
   readonly enabledProviderIds: readonly string[]
   readonly expandedGroups: Readonly<Record<string, boolean>>
   readonly fileIconCache: FileIconCache

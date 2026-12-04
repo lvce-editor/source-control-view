@@ -10,7 +10,7 @@ import { getInputWidth } from '../GetInputWidth/GetInputWidth.ts'
 import { getListHeight } from '../GetListHeight/GetListHeight.ts'
 import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOfVisibleItems.ts'
 import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
-import { getSourceControlUnavailableMessage } from '../GetSourceControlUnavailableMessage/GetSourceControlUnavailableMessage.ts'
+import { getSourceControlEmptyState } from '../GetSourceControlEmptyState/GetSourceControlEmptyState.ts'
 import * as GetVisibleSourceControlItemsWithIcons from '../GetVisibleSourceControlItemsWithIcons/GetVisibleSourceControlItemsWithIcons.ts'
 import * as Preferences from '../Preferences/Preferences.ts'
 import { requestInputActions } from '../RequestInputActions/RequestInputActions.ts'
@@ -61,7 +61,8 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   if (canRestoreDefaultInputValue && inputSource !== InputSource.User) {
     inputValue = currentDefaultInputValue
   }
-  const providerUnavailableMessage = enabledProviderIds.length === 0 ? await getSourceControlUnavailableMessage(root, assetDir, platform, applicationId) : ''
+  const { actions: emptyActions, message: providerUnavailableMessage } =
+    enabledProviderIds.length === 0 ? await getSourceControlEmptyState(root, assetDir, platform, applicationId) : { actions: [], message: '' }
   const showGenerateCommitMessageButton =
     enabledProviderIds.length === 0 ? false : await SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId)
 
@@ -117,6 +118,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     badgeCount,
     decorationIcons: iconDefinitions,
     defaultInputValue: canRestoreDefaultInputValue ? currentDefaultInputValue : restoredDefaultInputValue,
+    emptyActions,
     enabledProviderIds,
     fileIconCache: newFileIconCache,
     finalDeltaY,
@@ -148,6 +150,7 @@ export const loadContent = (state: SourceControlState, savedState: unknown): Pro
   // eslint-disable-next-line unicorn/prefer-await
   return loadContentActual(state, savedState).catch((error: any) => ({
     ...state,
+    emptyActions: [],
     loading: false,
     providerUnavailableMessage: error.message,
   }))

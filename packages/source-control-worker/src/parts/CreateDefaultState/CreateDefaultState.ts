@@ -11,6 +11,7 @@ export const createDefaultState = (): SourceControlState => ({
   decorationIcons: [],
   defaultInputValue: '',
   deltaY: 0,
+  emptyActions: [],
   enabledProviderIds: [],
   expandedGroups: Object.create(null),
   fileIconCache: {},

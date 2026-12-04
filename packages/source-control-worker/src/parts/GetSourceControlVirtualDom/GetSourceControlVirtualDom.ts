@@ -1,6 +1,7 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ActionButton } from '../ActionButton/ActionButton.ts'
+import type { EmptyAction } from '../GetSourceControlEmptyState/GetSourceControlEmptyState.ts'
 import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
@@ -36,9 +37,13 @@ export const getSourceControlVirtualDom = (
   focusedIndex = -1,
   noWorkspace = false,
   isWide = false,
+  emptyActions: readonly EmptyAction[] = [],
 ): readonly VirtualDomNode[] => {
   if (noWorkspace) {
     return GetSourceControlWelcomeVirtualDom.getSourceControlWelcomeVirtualDom(isWide)
+  }
+  if (message && emptyActions.length > 0) {
+    return GetSourceControlWelcomeVirtualDom.getSourceControlEmptyActionVirtualDom(isWide, message, emptyActions)
   }
   const dom: VirtualDomNode[] = [
     {
