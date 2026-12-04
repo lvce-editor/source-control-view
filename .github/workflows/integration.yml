@@ -43,10 +43,25 @@ jobs:
         shell: bash
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless --
+      - name: Check out the published native integration fixture
+        uses: actions/checkout@v7
+        with:
+          repository: lvce-editor/lvce-editor
+          ref: 34db2521344b32df74fa0a3644f06a94252969e5
+          path: .tmp/lvce-native-integration
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .tmp/lvce-native-integration/.nvmrc
+      - name: Install native fixture dependencies
+        working-directory: .tmp/lvce-native-integration
+        run: npm ci
+      - name: Install native fixture Chromium
+        working-directory: .tmp/lvce-native-integration/packages/extension-host-worker-tests
+        run: npx playwright install --with-deps chromium
       - name: Stage native source control regression
-        run: node packages/e2e-integration/stage-native-source-control.mjs .tmp/lvce-integration
+        run: node packages/e2e-integration/stage-native-source-control.mjs .tmp/lvce-native-integration
       - name: Stress native source control with published packages
-        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        working-directory: .tmp/lvce-native-integration/packages/extension-host-worker-tests
         run: node ../../../../packages/e2e-integration/scripts/stress-native-source-control.mjs
         env:
           SOURCE_CONTROL_NATIVE_EVIDENCE_DIR: ${{ github.workspace }}/.tmp/source-control-native
@@ -56,7 +71,7 @@ jobs:
         with:
           name: source-control-native-${{ matrix.os }}
           path: .tmp/source-control-native
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Remove staged native source control regression
         if: always()
-        run: node packages/e2e-integration/stage-native-source-control.mjs .tmp/lvce-integration --clean
+        run: node packages/e2e-integration/stage-native-source-control.mjs .tmp/lvce-native-integration --clean

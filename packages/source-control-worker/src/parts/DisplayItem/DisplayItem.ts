@@ -1,8 +1,8 @@
 export interface DisplayItem {
   readonly badgeCount: number
-  readonly decorationIcon: string
-  readonly decorationIconTitle: string
-  readonly decorationStrikeThrough: boolean
+  readonly decorationIcon: string | undefined
+  readonly decorationIconTitle: string | undefined
+  readonly decorationStrikeThrough: boolean | undefined
   readonly depth?: number
   readonly detail: string
   readonly directory?: string

@@ -1,4 +1,5 @@
 import { PlatformType } from '@lvce-editor/constants'
+import type { Group } from '../Group/Group.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 import * as ExtensionHostSourceControl from '../ExtensionHostSourceControl/ExtensionHostSourceControl.ts'
@@ -32,11 +33,11 @@ export const getShowGenerateCommitMessageButton = async (providerId: string, ass
   }
 }
 
-export const getChangedFiles = (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<readonly any[]> => {
+export const getChangedFiles = (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<readonly unknown[]> => {
   return ExtensionHostSourceControl.getChangedFiles(providerId, assetDir, platform, applicationId)
 }
 
-const getProviderBadgeCount = async (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+const getProviderBadgeCount = async (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<number> => {
   try {
     return await ExecuteProvider.executeProvider({
       applicationId,
@@ -56,7 +57,7 @@ const getProviderBadgeCount = async (providerId: string, assetDir: string, platf
   }
 }
 
-export const getBadgeCount = async (providerIds: readonly string[], assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getBadgeCount = async (providerIds: readonly string[], assetDir: string, platform: number, applicationId: string): Promise<number> => {
   let badgeCount = 0
   for (const providerId of providerIds) {
     badgeCount += await getProviderBadgeCount(providerId, assetDir, platform, applicationId)
@@ -64,17 +65,23 @@ export const getBadgeCount = async (providerIds: readonly string[], assetDir: st
   return badgeCount
 }
 
-export const getWorkspaceBadgeCount = async (root: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getWorkspaceBadgeCount = async (root: string, assetDir: string, platform: number, applicationId: string): Promise<number> => {
   const scheme = GetProtocol.getProtocol(root)
   const providerIds = await getEnabledProviderIds(scheme, root, assetDir, platform, applicationId)
   return getBadgeCount(providerIds, assetDir, platform, applicationId)
 }
 
-export const getFileDecorations = (providerId: string, uris: readonly string[], assetDir: string, platform: number, applicationId: string): Promise<readonly any[]> => {
+export const getFileDecorations = (
+  providerId: string,
+  uris: readonly string[],
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<readonly unknown[]> => {
   return ExtensionHostSourceControl.getFileDecorations(providerId, uris, assetDir, platform, applicationId)
 }
 
-export const getFileBefore = (providerId: string, file: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getFileBefore = (providerId: string, file: string, assetDir: string, platform: number, applicationId: string): Promise<string> => {
   return ExtensionHostSourceControl.getFileBefore(providerId, file, assetDir, platform, applicationId)
 }
 
@@ -84,7 +91,7 @@ export const getEnabledProviderIds = (scheme: string, root: string, assetDir: st
   return ExtensionHostSourceControl.getEnabledProviderIds(scheme, root, assetDir, platform, applicationId)
 }
 
-export const getGroups = (providerId: string, root: string, assetDir: string, platform: number, applicationId: string): Promise<any> => {
+export const getGroups = (providerId: string, root: string, assetDir: string, platform: number, applicationId: string): Promise<readonly Group[]> => {
   return ExtensionHostSourceControl.getGroups(providerId, root, assetDir, platform, applicationId)
 }
 
@@ -138,7 +145,7 @@ const getIcon = (icon: string, base: string, dir: string, p: number): string => 
 
 const getExtensionUri = (uri: unknown, extensionPath: unknown, platform: number): string => {
   if (typeof uri === 'string') return uri
-  if (platform !== PlatformType.Web || typeof extensionPath !== 'string') return ''
+  if (typeof extensionPath !== 'string' || platform !== PlatformType.Web) return ''
   const { origin } = globalThis.location
   if (!URL.canParse(extensionPath, origin)) return ''
   return new URL(extensionPath, origin).href

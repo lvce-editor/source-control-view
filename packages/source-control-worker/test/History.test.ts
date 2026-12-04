@@ -4,14 +4,14 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { nextHistory } from '../src/parts/NextHistory/NextHistory.ts'
 import { previousHistory } from '../src/parts/PreviousHistory/PreviousHistory.ts'
 
-const createState = (inputValue = ''): SourceControlState => ({
+const createState = (): SourceControlState => ({
   ...createDefaultState(),
   history: ['first\nmessage', 'second message', 'third message'],
-  inputValue,
+  inputValue: 'draft',
 })
 
 test('previousHistory recalls messages from newest to oldest and preserves a draft', async () => {
-  let state = createState('draft')
+  let state = createState()
   state = await previousHistory(state)
   const { historyDraft, historyIndex, inputValue } = state
   expect(inputValue).toBe('third message')
@@ -24,13 +24,12 @@ test('previousHistory recalls messages from newest to oldest and preserves a dra
   state = await previousHistory(state)
   const { inputValue: firstInputValue } = state
   expect(firstInputValue).toBe('first\nmessage')
-  const previousState = await previousHistory(state)
-  const { inputValue: previousInputValue } = previousState
+  const { inputValue: previousInputValue } = await previousHistory(state)
   expect(previousInputValue).toBe('first\nmessage')
 })
 
 test('nextHistory moves forward and restores the draft after the newest message', async () => {
-  let state = createState('draft')
+  let state = createState()
   state = await previousHistory(state)
   state = await previousHistory(state)
   state = await previousHistory(state)

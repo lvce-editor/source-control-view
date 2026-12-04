@@ -16,14 +16,21 @@ test('updateIcons - should update icons for visible items', async (): Promise<vo
   const defaultState = CreateDefaultState.createDefaultState()
   const state: SourceControlState = {
     ...defaultState,
-    items: [
-      // @ts-ignore
-      { depth: 1, file: '/test/file1.ts', label: 'file1.ts', name: 'file1.ts', path: '/test/file1.ts', selected: false, type: 1 },
-      // @ts-ignore
-      { depth: 1, file: '/test/file2.ts', label: 'file2.ts', name: 'file2.ts', path: '/test/file2.ts', selected: false, type: 1 },
-      // @ts-ignore
-      { depth: 1, file: '/test/file3.ts', label: 'file3.ts', name: 'file3.ts', path: '/test/file3.ts', selected: false, type: 1 },
-    ],
+    items: ['file1.ts', 'file2.ts', 'file3.ts'].map((label, index) => ({
+      badgeCount: 0,
+      decorationIcon: '',
+      decorationIconTitle: '',
+      decorationStrikeThrough: false,
+      depth: 1,
+      detail: '/test',
+      file: `/test/${label}`,
+      groupId: 'group',
+      icon: '',
+      label,
+      posInSet: index + 1,
+      setSize: 3,
+      type: DirentType.File,
+    })),
     maxLineY: 2,
     minLineY: 0,
   }

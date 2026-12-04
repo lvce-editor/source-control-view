@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'source-control.commit-disabled'
 
+// Requires the integrated Source Control view, Git provider, and workspace fixture.
 export const skip = 1
 
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {

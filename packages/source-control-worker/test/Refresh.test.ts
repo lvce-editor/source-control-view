@@ -73,7 +73,7 @@ test('refresh - should not request icons for group headers', async (): Promise<v
   )
   using _extensionHostRpc = ExtensionHost.registerMockRpc({
     'ExtensionHostSourceControl.getBadgeCount': async (): Promise<number> => 1,
-    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly any[]> => [
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [
       {
         id: 'group',
         items: [

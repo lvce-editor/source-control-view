@@ -21,7 +21,7 @@ test('handleButtonClick - valid button click', async (): Promise<void> => {
   const rendererCommandMap = {
     'Extensions.activateByEvent': async (): Promise<void> => {},
     'IconTheme.getIcons': async (): Promise<never[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(rendererCommandMap))

@@ -35,7 +35,7 @@ export interface SourceControlState {
   readonly iconDefinitions: readonly string[]
   readonly id: number
   readonly indents: readonly number[]
-  readonly index: readonly any[]
+  readonly index: readonly unknown[]
   readonly initial: boolean
   readonly inlineDiffEditorBreakpoint: number
   readonly inProgress: boolean
@@ -59,7 +59,7 @@ export interface SourceControlState {
   readonly loading: boolean
   readonly maxInputLines: number
   readonly maxLineY: number
-  readonly merge: readonly any[]
+  readonly merge: readonly unknown[]
   readonly minimumSliderSize: number
   readonly minLineY: number
   readonly platform: number
@@ -73,11 +73,11 @@ export interface SourceControlState {
   readonly showGenerateCommitMessageButton: boolean
   readonly sourceControlButtons: readonly ActionButton[]
   readonly splitButtonEnabled: boolean
-  readonly untracked: readonly any[]
+  readonly untracked: readonly unknown[]
   readonly viewMode: ViewMode
   readonly visibleItems: readonly VisibleItem[]
   readonly width: number
-  readonly workingTree: readonly any[]
+  readonly workingTree: readonly unknown[]
   readonly workspaceUri: string
   readonly x: number
   readonly y: number

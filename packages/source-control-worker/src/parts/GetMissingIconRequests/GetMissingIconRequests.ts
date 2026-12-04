@@ -15,15 +15,17 @@ export const getMissingIconRequests = (dirents: readonly DisplayItem[], fileIcon
       continue
     }
     const cacheKey = GetIconCacheKey.getIconCacheKey(path, dirent.type)
-    if (!(cacheKey in fileIconCache) && !requestedCacheKeys.has(cacheKey)) {
-      requestedCacheKeys.add(cacheKey)
-      missingRequests.push({
-        ...(dirent.type === DirentType.DirectoryExpanded && { expanded: true }),
-        name: dirent.label,
-        path,
-        type: getIconType(dirent.type),
-      })
+    if (cacheKey in fileIconCache || requestedCacheKeys.has(cacheKey)) {
+      continue
     }
+
+    requestedCacheKeys.add(cacheKey)
+    missingRequests.push({
+      ...(dirent.type === DirentType.DirectoryExpanded && { expanded: true }),
+      name: dirent.label,
+      path,
+      type: getIconType(dirent.type),
+    })
   }
 
   return missingRequests

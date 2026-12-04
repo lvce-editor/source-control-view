@@ -3,12 +3,13 @@ import { ExtensionHost } from '@lvce-editor/rpc-registry'
 
 // Model extension management dispatching a call to the application's extension host.
 export const withApplicationRouting = (
-  commandMap: Readonly<Record<string, (...args: readonly any[]) => any>>,
-): Readonly<Record<string, (...args: readonly any[]) => any>> => ({
-  'Extensions.invokeForApplication': async (applicationId: string, method: string, ...args: readonly any[]): Promise<any> => {
+  commandMap: Readonly<Record<string, (...args: readonly never[]) => unknown>>,
+): Readonly<Record<string, (...args: readonly never[]) => unknown>> => ({
+  'Extensions.invokeForApplication': async (applicationId: string, method: string, ...args: readonly unknown[]): Promise<unknown> => {
     expect(applicationId).toBe('')
     if (Object.hasOwn(commandMap, method)) {
-      return commandMap[method](...args)
+      const command = commandMap[method] as (...params: readonly unknown[]) => unknown
+      return command(...args)
     }
     return ExtensionHost.invoke(method, ...args)
   },
@@ -16,11 +17,12 @@ export const withApplicationRouting = (
 })
 
 export const withRendererApplicationRouting = (
-  commandMap: Readonly<Record<string, (...args: readonly any[]) => any>>,
-): Readonly<Record<string, (...args: readonly any[]) => any>> => ({
-  'Application.execute': async (applicationId: string, method: string, ...args: readonly any[]): Promise<any> => {
+  commandMap: Readonly<Record<string, (...args: readonly never[]) => unknown>>,
+): Readonly<Record<string, (...args: readonly never[]) => unknown>> => ({
+  'Application.execute': async (applicationId: string, method: string, ...args: readonly unknown[]): Promise<unknown> => {
     expect(applicationId).toBe('')
-    return commandMap[method](...args)
+    const command = commandMap[method] as (...params: readonly unknown[]) => unknown
+    return command(...args)
   },
   ...commandMap,
 })

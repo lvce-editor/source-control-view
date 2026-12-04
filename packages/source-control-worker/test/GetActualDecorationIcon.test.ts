@@ -8,32 +8,16 @@ test('getActualDecorationIcon - string icon', () => {
   expect(actual).toBe('custom-icon')
 })
 
-test('getActualDecorationIcon - number icon with valid index', () => {
+test.each([
+  { expected: 'icon2', icon2: 1, name: 'getActualDecorationIcon - number icon with valid index' },
+  { expected: 'icon1', icon2: 0, name: 'getActualDecorationIcon - number icon with index 0' },
+  { expected: 'icon3', icon2: 2, name: 'getActualDecorationIcon - number icon with last index' },
+  { expected: 'not-available', icon2: 5, name: 'getActualDecorationIcon - number icon with out of bounds index' },
+] as const)('$name', ({ expected, icon2 }) => {
   const iconDefinitions: readonly string[] = ['icon1', 'icon2', 'icon3']
-  const icon = 1
+  const icon = icon2
   const actual = getActualDecorationIcon(iconDefinitions, icon)
-  expect(actual).toBe('icon2')
-})
-
-test('getActualDecorationIcon - number icon with index 0', () => {
-  const iconDefinitions: readonly string[] = ['icon1', 'icon2', 'icon3']
-  const icon = 0
-  const actual = getActualDecorationIcon(iconDefinitions, icon)
-  expect(actual).toBe('icon1')
-})
-
-test('getActualDecorationIcon - number icon with last index', () => {
-  const iconDefinitions: readonly string[] = ['icon1', 'icon2', 'icon3']
-  const icon = 2
-  const actual = getActualDecorationIcon(iconDefinitions, icon)
-  expect(actual).toBe('icon3')
-})
-
-test('getActualDecorationIcon - number icon with out of bounds index', () => {
-  const iconDefinitions: readonly string[] = ['icon1', 'icon2', 'icon3']
-  const icon = 5
-  const actual = getActualDecorationIcon(iconDefinitions, icon)
-  expect(actual).toBe('not-available')
+  expect(actual).toBe(expected)
 })
 
 test('getActualDecorationIcon - number icon with negative index', () => {
@@ -53,7 +37,6 @@ test('getActualDecorationIcon - number icon with empty array', () => {
 test('getActualDecorationIcon - number icon with undefined value at index', () => {
   const iconDefinitions: readonly (string | undefined)[] = ['icon1', undefined, 'icon3']
   const icon = 1
-  // @ts-expect-error
   const actual = getActualDecorationIcon(iconDefinitions, icon)
   expect(actual).toBe('not-available')
 })

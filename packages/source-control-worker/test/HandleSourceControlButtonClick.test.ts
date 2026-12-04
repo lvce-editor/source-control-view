@@ -12,7 +12,7 @@ test('handleSourceControlButtonClick', async () => {
     'Extensions.activateByEvent': async (): Promise<void> => {},
     'Extensions.executeCommand': async (): Promise<void> => {},
     'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
-    'Preferences.get': async (): Promise<any> => false,
+    'Preferences.get': async (): Promise<unknown> => false,
     'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
   }
   using _extensionHostMockRpc = ExtensionHost.registerMockRpc(commandMap)
@@ -76,7 +76,7 @@ test('handleSourceControlButtonClick - failed command does not add to history', 
 })
 
 test('handleSourceControlButtonClick - unknown button', async () => {
-  const consoleWarnSpy = jest.spyOn((globalThis as any).console, 'warn').mockImplementation(() => {})
+  const consoleWarnSpy = jest.spyOn(globalThis.console, 'warn').mockImplementation(() => {})
   const state = createDefaultState()
 
   const result = await handleSourceControlButtonClick(state, 'Missing')

@@ -1,4 +1,4 @@
-import * as ApplicationExtensionRpc from '../ApplicationExtensionRpc/ApplicationExtensionRpc.ts'
+import { getExtensions, type ExtensionMetadata } from '../ExtensionMeta/ExtensionMeta.ts'
 import { getProtocol } from '../GetProtocol/GetProtocol.ts'
 import * as SourceControlStrings from '../SourceControlStrings/SourceControlStrings.ts'
 
@@ -12,28 +12,30 @@ interface EmptyState {
   readonly message: string
 }
 
-const isSourceControlExtension = (extension: any): boolean => {
-  return (
-    Boolean(extension?.sourceControl || extension?.sourceControlEmptyAction) ||
-    (Array.isArray(extension?.activation) &&
-      extension.activation.some((event: unknown) => typeof event === 'string' && (event === 'onSourceControl' || event.startsWith('onSourceControl:'))))
-  )
-}
+const hasSourceControlActivation = (extension: ExtensionMetadata): boolean =>
+  Array.isArray(extension?.activation) &&
+  extension.activation.some((event: unknown) => typeof event === 'string' && (event === 'onSourceControl' || event.startsWith('onSourceControl:')))
 
-const getActions = (extensions: readonly any[], scheme: string): readonly EmptyAction[] => {
+const isSourceControlExtension = (extension: ExtensionMetadata): boolean =>
+  Boolean(extension?.sourceControl || extension?.sourceControlEmptyAction) || hasSourceControlActivation(extension)
+
+const getActions = (extensions: readonly ExtensionMetadata[], scheme: string): readonly EmptyAction[] => {
   const actions = new Map<string, EmptyAction>()
   for (const { sourceControlEmptyAction: action } of extensions) {
+    if (!action || typeof action !== 'object') {
+      continue
+    }
+    const { command, label, schemes } = action as { readonly command?: unknown; readonly label?: unknown; readonly schemes?: unknown }
     if (
-      action &&
-      typeof action.command === 'string' &&
-      action.command.trim() &&
-      typeof action.label === 'string' &&
-      action.label.trim() &&
-      Array.isArray(action.schemes) &&
-      action.schemes.includes(scheme) &&
-      !actions.has(action.command)
+      typeof command === 'string' &&
+      typeof label === 'string' &&
+      command.trim() &&
+      label.trim() &&
+      Array.isArray(schemes) &&
+      schemes.includes(scheme) &&
+      !actions.has(command)
     ) {
-      actions.set(action.command, { command: action.command, label: action.label })
+      actions.set(command, { command, label })
     }
   }
   return actions.values().toArray()
@@ -44,7 +46,7 @@ export const getSourceControlEmptyState = async (workspaceUri: string, assetDir:
     return { actions: [], message: SourceControlStrings.noWorkspaceOpen() }
   }
   try {
-    const extensions: readonly any[] = await ApplicationExtensionRpc.invoke(applicationId, 'Extensions.getAllExtensions', assetDir, platform)
+    const extensions = await getExtensions(assetDir, platform, applicationId)
     const sourceControlExtensions = extensions.filter(isSourceControlExtension)
     if (sourceControlExtensions.length === 0) {
       return { actions: [], message: SourceControlStrings.noSourceControlExtensionsInstalled() }

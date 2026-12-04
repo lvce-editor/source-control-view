@@ -1,9 +1,10 @@
+import type { DisplayItem } from '../DisplayItem/DisplayItem.ts'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import * as FileSystem from '../FileSystem/FileSystem.ts'
 import { openDiffEditor } from '../OpenDiffEditor/OpenDiffEditor.ts'
 import * as SourceControl from '../SourceControl/SourceControl.ts'
 
-export const handleClickFile = async (state: SourceControlState, item: any): Promise<SourceControlState> => {
+export const handleClickFile = async (state: SourceControlState, item: Pick<DisplayItem, 'file'>): Promise<SourceControlState> => {
   const { applicationId, assetDir, enabledProviderIds, inlineDiffEditorBreakpoint, platform, root, width } = state
   const providerId = enabledProviderIds[0]
   const absolutePath = `${root}/${item.file}`

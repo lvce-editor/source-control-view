@@ -4,7 +4,7 @@ import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 const classNameDefault = MergeClassNames.mergeClassNames(ClassNames.Label, ClassNames.Grow)
 const classNameStrikeThrough = MergeClassNames.mergeClassNames(classNameDefault, ClassNames.StrikeThrough)
 
-export const getLabelClassName = (decorationStrikeThrough: boolean): string => {
+export const getLabelClassName = (decorationStrikeThrough: boolean | undefined): string => {
   if (decorationStrikeThrough) {
     return classNameStrikeThrough
   }

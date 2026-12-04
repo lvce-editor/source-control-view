@@ -29,25 +29,15 @@ test('open file targets the owning application', async () => {
   expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'file:///workspace/test.css' }]])
 })
 
-test('open file escapes filesystem paths when converting to a file uri', async () => {
+test.each([
+  { name: 'open file escapes filesystem paths when converting to a file uri', value: '/workspace/test file #1.css', value2: 'file:///workspace/test%20file%20%231.css' },
+  { name: 'open file preserves existing uris', value: 'file:///workspace/test.css', value2: 'file:///workspace/test.css' },
+  { name: 'open file converts Windows filesystem paths to file uris', value: 'C:\\workspace\\test file.css', value2: 'file:///C:/workspace/test%20file.css' },
+] as const)('$name', async ({ value, value2 }) => {
   using rpc = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
   const state = { ...createDefaultState(), applicationId: 'preview' }
-  await openFile(state, '/workspace/test file #1.css')
-  expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'file:///workspace/test%20file%20%231.css' }]])
-})
-
-test('open file preserves existing uris', async () => {
-  using rpc = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
-  const state = { ...createDefaultState(), applicationId: 'preview' }
-  await openFile(state, 'file:///workspace/test.css')
-  expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'file:///workspace/test.css' }]])
-})
-
-test('open file converts Windows filesystem paths to file uris', async () => {
-  using rpc = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
-  const state = { ...createDefaultState(), applicationId: 'preview' }
-  await openFile(state, 'C:\\workspace\\test file.css')
-  expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'file:///C:/workspace/test%20file.css' }]])
+  await openFile(state, value)
+  expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: value2 }]])
 })
 
 test('open HEAD uses original provider contents and application routing', async () => {
