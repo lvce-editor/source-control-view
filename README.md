@@ -47,3 +47,19 @@ Register the command through the extension API. It receives the current message;
 a string return value replaces that message, while other return values leave it
 unchanged. The contributing extension can be independent of the source control
 provider. Labels, icons, and commands are supplied entirely by extensions.
+
+## Source Control empty-state actions
+
+An extension can contribute an action in its `extension.json`:
+
+```json
+{
+  "sourceControlEmptyAction": {
+    "command": "example.initialize",
+    "label": "Initialize Repository",
+    "schemes": ["file"]
+  }
+}
+```
+
+Source Control displays the action when the extension is enabled, the active workspace matches a listed URI scheme, and no provider is available. The view reads the contribution from the manifest and activates the command on click. Register the command and declare an `onCommand:example.initialize` activation event. The command receives an object with the workspace `uri`. Source Control refreshes after the command completes.

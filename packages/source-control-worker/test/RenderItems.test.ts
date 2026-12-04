@@ -237,3 +237,17 @@ test('renderItems - disables source control buttons without changes', () => {
   expect(result[2][5].ariaDisabled).toBe(true)
   expect(result[2][5].className).toBe(`${ClassNames.SplitButtonContent} ${ClassNames.SplitButtonContentDisabled}`)
 })
+
+test('renderItems - renders the contributed empty action as a native button', () => {
+  const state = {
+    ...createDefaultState(),
+    emptyActions: [{ command: 'scm.init', label: 'Initialize Repository' }],
+    providerUnavailableMessage: 'No source control provider is available for this workspace.',
+    workspaceUri: '/workspace',
+  }
+
+  const dom = RenderItems.renderItems(state, state)[2]
+
+  expect(dom).toContainEqual(expect.objectContaining({ name: 'scm.init', type: VirtualDomElements.Button }))
+  expect(dom).toContainEqual(expect.objectContaining({ text: 'Initialize Repository', type: VirtualDomElements.Text }))
+})

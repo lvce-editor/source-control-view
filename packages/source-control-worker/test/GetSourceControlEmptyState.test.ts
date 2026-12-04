@@ -1,6 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
-import { getSourceControlUnavailableMessage } from '../src/parts/GetSourceControlUnavailableMessage/GetSourceControlUnavailableMessage.ts'
+import { getSourceControlEmptyState } from '../src/parts/GetSourceControlEmptyState/GetSourceControlEmptyState.ts'
 import { withApplicationRouting } from './test-util/WithApplicationRouting.ts'
 
 test('returns installed message when no source control extension is installed', async () => {
@@ -10,9 +10,9 @@ test('returns installed message when no source control extension is installed', 
     }),
   )
 
-  const result = await getSourceControlUnavailableMessage('/workspace', '/test-assets', 1, '')
+  const result = await getSourceControlEmptyState('/workspace', '/test-assets', 1, '')
 
-  expect(result).toBe('No source control extensions are installed.')
+  expect(result.message).toBe('No source control extensions are installed.')
   expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/test-assets', 1]])
 })
 
@@ -36,9 +36,9 @@ test('returns disabled message when all source control extensions are disabled',
     }),
   )
 
-  const result = await getSourceControlUnavailableMessage('/workspace', '/test-assets', 1, '')
+  const result = await getSourceControlEmptyState('/workspace', '/test-assets', 1, '')
 
-  expect(result).toBe('All installed source control extensions are disabled.')
+  expect(result.message).toBe('All installed source control extensions are disabled.')
 })
 
 test('returns workspace message when an enabled source control extension is installed', async () => {
@@ -53,9 +53,9 @@ test('returns workspace message when an enabled source control extension is inst
     }),
   )
 
-  const result = await getSourceControlUnavailableMessage('/workspace', '/test-assets', 1, '')
+  const result = await getSourceControlEmptyState('/workspace', '/test-assets', 1, '')
 
-  expect(result).toBe('No source control provider is available for this workspace.')
+  expect(result.message).toBe('No source control provider is available for this workspace.')
 })
 
 test('returns fallback message when extension management is unavailable', async () => {
@@ -67,16 +67,36 @@ test('returns fallback message when extension management is unavailable', async 
     }),
   )
 
-  const result = await getSourceControlUnavailableMessage('/workspace', '/test-assets', 1, '')
+  const result = await getSourceControlEmptyState('/workspace', '/test-assets', 1, '')
 
-  expect(result).toBe('No source control provider is enabled or installed.')
+  expect(result.message).toBe('No source control provider is enabled or installed.')
 })
 
 test('returns no workspace message without querying extensions', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({})
 
-  const result = await getSourceControlUnavailableMessage('', '/test-assets', 1, '')
+  const result = await getSourceControlEmptyState('', '/test-assets', 1, '')
 
-  expect(result).toBe('No workspace is open.')
+  expect(result.message).toBe('No workspace is open.')
   expect(mockRpc.invocations).toEqual([])
+})
+
+test('discovers applicable empty actions without activating the contributing extensions', async () => {
+  using mockRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.invokeForApplication': async () => [
+      {
+        disabled: true,
+        sourceControlEmptyAction: { command: 'scm.disabled', label: 'Disabled', schemes: ['file'] },
+      },
+      { sourceControlEmptyAction: { command: 'scm.remote', label: 'Remote only', schemes: ['remote-ssh'] } },
+      { sourceControlEmptyAction: { command: 'scm.invalid', label: '', schemes: ['file'] } },
+      { sourceControlEmptyAction: { command: 'scm.init', label: 'Initialize Repository', schemes: ['file'] } },
+      { sourceControlEmptyAction: { command: 'scm.init', label: 'Duplicate', schemes: ['file'] } },
+    ],
+  })
+
+  const result = await getSourceControlEmptyState('file:///workspace', '/test-assets', 1, 'app')
+
+  expect(result.actions).toEqual([{ command: 'scm.init', label: 'Initialize Repository' }])
+  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', 'app', 'Extensions.getAllExtensions', '/test-assets', 1]])
 })

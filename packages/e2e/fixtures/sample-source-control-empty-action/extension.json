@@ -1,0 +1,14 @@
+{
+  "id": "builtin.sample-source-control-empty-action",
+  "name": "Sample Source Control Empty Action",
+  "browser": "src/index.ts",
+  "isolated": true,
+  "activation": ["onSourceControl:memfs", "onCommand:sampleSourceControl.initialize"],
+  "commands": [{ "id": "sampleSourceControl.initialize", "label": "Initialize Repository" }],
+  "sourceControlProviders": [{ "id": "sample-source-control-empty-action" }],
+  "sourceControlEmptyAction": {
+    "command": "sampleSourceControl.initialize",
+    "label": "Initialize Repository",
+    "schemes": ["memfs"]
+  }
+}

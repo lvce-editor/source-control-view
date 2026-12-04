@@ -7,6 +7,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     { name: DomEventListenersFunctions.HandleListFocus, params: ['handleListFocus'] },
     { name: DomEventListenersFunctions.HandleListBlur, params: ['handleListBlur'] },
     { name: DomEventListenersFunctions.HandleClickOpenFolder, params: ['handleClickOpenFolder'], preventDefault: true },
+    { name: DomEventListenersFunctions.HandleEmptyActionClick, params: ['handleEmptyActionClick', EventExpression.TargetName] },
     { name: DomEventListenersFunctions.HandleInputActionClick, params: ['handleInputActionClick', EventExpression.TargetName] },
     {
       name: DomEventListenersFunctions.HandleWheel,

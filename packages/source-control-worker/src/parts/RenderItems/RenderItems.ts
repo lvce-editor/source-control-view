@@ -5,6 +5,7 @@ import * as GetSourceControlDom from '../GetSourceControlVirtualDom/GetSourceCon
 
 export const renderItems = (oldState: SourceControlState, newState: SourceControlState): readonly [string, number, readonly VirtualDomNode[]] => {
   const {
+    emptyActions,
     focus,
     focusedIndex,
     id,
@@ -42,6 +43,7 @@ export const renderItems = (oldState: SourceControlState, newState: SourceContro
     focusedIndex,
     !workspaceUri && !loading && !inProgress,
     width > 450,
+    emptyActions,
   )
   return [ViewletCommand.SetDom2, id, dom]
 }
