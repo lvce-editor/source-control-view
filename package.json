@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/test-with-playwright": "22.38.6",
     "eslint": "10.9.1",
     "knip": "^6.34.0",
     "prettier": "^3.9.6",
