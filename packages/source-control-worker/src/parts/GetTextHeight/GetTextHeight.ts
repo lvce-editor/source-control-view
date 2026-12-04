@@ -17,7 +17,7 @@ export const getTextHeight = async (
     const actualInput = input
     // TODO line height could also be like 1.5
     const lineHeightPx = `${lineHeight}px`
-    const height = await TextMeasurementWorker.invoke(`TextMeasurement.measureTextBlockHeight`, actualInput, fontFamily, fontSize, lineHeightPx, width)
+    const height = await TextMeasurementWorker.measureTextBlockHeight(actualInput, fontFamily, fontSize, lineHeightPx, width)
     return height + inputPadding * 2
   } catch {
     // fallback
