@@ -19,6 +19,10 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       params: ['handleFocus'],
     },
     {
+      name: DomEventListenersFunctions.HandleInputBlur,
+      params: ['handleInputBlur'],
+    },
+    {
       name: DomEventListenersFunctions.HandleClickAt,
       params: ['handleClickAt', EventExpression.ClientX, EventExpression.ClientY, EventExpression.TargetName],
     },

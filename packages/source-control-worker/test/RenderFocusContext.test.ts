@@ -30,7 +30,7 @@ test('renderFocusContext - uses different id and focus values', (): void => {
   expect(result).toEqual([ViewletCommand.SetFocusContext, 2, 10])
 })
 
-test('renderFocusContext - handles zero focus', (): void => {
+test('renderFocusContext - does not reset the focus context on blur', (): void => {
   const oldState: SourceControlState = createDefaultState()
   const newState: SourceControlState = {
     ...createDefaultState(),
@@ -40,7 +40,7 @@ test('renderFocusContext - handles zero focus', (): void => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 3, 0])
+  expect(result).toEqual([])
 })
 
 test('renderFocusContext - handles negative focus', (): void => {
