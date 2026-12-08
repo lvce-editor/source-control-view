@@ -31,6 +31,7 @@ export const getSourceControlInputDom = (inputPlaceholder: string, inputMessage:
       childCount: 0,
       className: inputClassName,
       name: InputName.SourceControlInput,
+      onBlur: DomEventListenerFunctions.HandleInputBlur,
       onFocus: DomEventListenerFunctions.HandleFocus,
       onInput: DomEventListenerFunctions.HandleInput,
       placeholder: inputPlaceholder,
