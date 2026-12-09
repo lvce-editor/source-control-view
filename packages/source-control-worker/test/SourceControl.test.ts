@@ -313,6 +313,49 @@ test('getIconDefinitions should convert desktop file urls to remote urls', async
   expect(result).toEqual(['/remote/usr/lib/lvce-editor/extensions/builtin.git/icons/status-modified.svg'])
 })
 
+test.each([
+  {
+    description: 'does not produce a double slash for file urls with extra leading slashes',
+    expected: '/remote/usr/lib/lvce-editor/extensions/builtin.git/icons/dark/status-deleted.svg',
+    platform: 2,
+    uri: 'file:////usr/lib/lvce-editor/extensions/builtin.git',
+  },
+  {
+    description: 'uses the served extensions route for packaged builtin git icons without a static dir',
+    expected: '/extensions/builtin.git/icons/dark/status-deleted.svg',
+    platform: 2,
+    uri: 'file:///usr/lib/lvce/resources/app/extensions/builtin.git',
+  },
+  {
+    description: 'uses the served extensions route for packaged remote builtin git icons without a static dir',
+    expected: '/extensions/builtin.git/icons/dark/status-deleted.svg',
+    platform: 3,
+    uri: 'http://localhost:3000/remote/usr/lib/lvce/resources/app/extensions/builtin.git',
+  },
+  {
+    description: 'keeps the remote route for builtin git icons outside resources/app',
+    expected: '/remote/usr/lib/lvce/extensions/builtin.git/icons/dark/status-deleted.svg',
+    platform: 2,
+    uri: 'file:///usr/lib/lvce/extensions/builtin.git',
+  },
+])('getIconDefinitions $description', async (testCase: Readonly<{ description: string; expected: string; platform: number; uri: string }>): Promise<void> => {
+  const { expected, platform, uri } = testCase
+  ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
+        {
+          id: 'builtin.git',
+          'source-control-icons': ['./icons/dark/status-deleted.svg'],
+          uri,
+        },
+      ],
+    }),
+  )
+
+  const result = await SourceControl.getIconDefinitions(['git'], '/assets', platform, '')
+  expect(result).toEqual([expected])
+})
+
 test('getIconDefinitions should use the asset dir for packaged builtin git icons', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({

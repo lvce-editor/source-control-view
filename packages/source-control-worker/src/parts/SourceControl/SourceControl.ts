@@ -129,16 +129,27 @@ export const getDefaultCommitMessage = async (
   return ''
 }
 
+// file URIs such as `file:////usr/...` keep extra slashes after the protocol is removed.
+const RE_LEADING_SLASHES = /^\/+/
+
+const normalizeLeadingSlashes = (path: string): string => path.replace(RE_LEADING_SLASHES, '/')
+
+// Packaged installs serve builtin extensions from `<app>/extensions`, which the server maps to `/extensions/...`.
+const PACKAGED_BUILTIN_GIT_ROOT_SUFFIX = '/resources/app/extensions/builtin.git/'
+
 const getIcon = (icon: string, base: string, dir: string, p: number): string => {
   const uri = new URL(icon, base).href
   if (p === PlatformType.Electron || p === PlatformType.Remote) {
     const protocol = GetProtocol.getProtocol(uri)
-    const x = GetProtocol.getPath(protocol, uri)
-    const root = GetProtocol.getPath(GetProtocol.getProtocol(base), base)
+    const x = normalizeLeadingSlashes(GetProtocol.getPath(protocol, uri))
+    const root = normalizeLeadingSlashes(GetProtocol.getPath(GetProtocol.getProtocol(base), base))
     if (dir && root.endsWith(`/static${dir}/extensions/builtin.git/`) && x.startsWith(root)) {
       return `${dir}/extensions/builtin.git${x.slice(root.length - 1)}`
     }
-    return `/remote${x.startsWith('/') ? '' : '/'}${x}`
+    if (root.endsWith(PACKAGED_BUILTIN_GIT_ROOT_SUFFIX) && x.startsWith(root)) {
+      return `/extensions/builtin.git${x.slice(root.length - 1)}`
+    }
+    return `/remote/${x.replace(RE_LEADING_SLASHES, '')}`
   }
   return uri
 }
