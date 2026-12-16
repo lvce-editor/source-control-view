@@ -15,6 +15,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   const actions = Locator('.SideBarTitleArea')
   const viewAsTree = actions.locator('[name="ViewAsTree"]')
   await expect(viewAsTree).toBeVisible()
+  await expect(treeItems).toHaveCount(6)
 
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Exercise the actual toolbar event that switches the view mode.
