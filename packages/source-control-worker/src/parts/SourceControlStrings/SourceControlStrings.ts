@@ -120,3 +120,7 @@ export const youHaveNotYetOpenedAFolder = (): string => {
 export const openFolder = (): string => {
   return I18nString.i18nString(UiStrings.OpenFolder)
 }
+
+export const moreActions = (): string => {
+  return I18nString.i18nString(UiStrings.MoreActions)
+}

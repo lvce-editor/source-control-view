@@ -18,6 +18,7 @@ export const CreatePullRequest = 'Create Pull Request'
 export const CommitAndPush = 'Commit and Push'
 export const GenerateCommitMessage = 'Generate Commit Message'
 export const Refresh = 'Refresh'
+export const MoreActions = 'More Actions'
 export const MessageEnterToCommit = 'Message (Enter) to commit'
 export const MessageEnterToCommitOnBranch = "Message (Enter) to commit on '{PH1}'"
 export const SourceControlInput = 'Source Control Input'

@@ -4,8 +4,12 @@ import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import { getContextId } from '../GetContextId/GetContextId.ts'
 import { getMenuEntries } from '../GetMenuEntries/GetMenuEntries.ts'
+import { getMenuEntriesMoreActions } from '../GetMenuEntriesMoreActions/GetMenuEntriesMoreActions.ts'
 
 export const getMenuEntries2 = (state: SourceControlState, props: ContextMenuProps): readonly MenuEntry[] => {
+  if (props.subMenu === 'moreActions') {
+    return getMenuEntriesMoreActions(state)
+  }
   const { actionsCache, items, platform } = state
   const item = items[props.index]
   if (!item) {

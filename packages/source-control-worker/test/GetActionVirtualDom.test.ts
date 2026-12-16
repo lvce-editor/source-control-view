@@ -11,7 +11,7 @@ test('getActionVirtualDom - Button action', () => {
     command: 'test-command',
     icon: MaskIcon.Check,
     id: 'test-action',
-    name: InputName.ViewAsTree,
+    name: InputName.MoreActions,
     type: ActionType.Button as 1,
   }
   const result = getActionVirtualDom(action)
@@ -19,7 +19,7 @@ test('getActionVirtualDom - Button action', () => {
   expect(result[0]).toEqual({
     childCount: 1,
     className: ClassNames.IconButton,
-    name: InputName.ViewAsTree,
+    name: InputName.MoreActions,
     title: 'test-action',
     type: VirtualDomElements.Button,
   })
@@ -30,7 +30,7 @@ test('getActionVirtualDom - unknown action type', () => {
     command: 'test',
     icon: MaskIcon.Check,
     id: 'test',
-    name: InputName.ViewAsTree,
+    name: InputName.MoreActions,
     type: 999 as 1,
   }
   const result = getActionVirtualDom(action)

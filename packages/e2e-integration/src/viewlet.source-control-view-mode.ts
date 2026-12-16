@@ -4,7 +4,7 @@ export const name = 'viewlet.source-control-view-mode'
 
 const trailingSlash = /\/$/
 
-export const test: Test = async ({ ActivityBar, Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
+export const test: Test = async ({ ActivityBar, Command, ContextMenu, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   await Workspace.setUri(await FileSystem.getTmpDir())
   const extensionUri = new URL('../fixtures/sample.source-control-tree', import.meta.url).href.replace(trailingSlash, '')
   await Extension.addWebExtension(extensionUri)
@@ -15,16 +15,21 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, File
 
   const actions = Locator('.SideBarTitleArea')
   const rows = Locator('.Viewlet.SourceControl .TreeItem')
-  const viewAsTree = actions.locator('[name="ViewAsTree"]')
-  const viewAsList = actions.locator('[name="ViewAsList"]')
+  const moreActions = actions.locator('[name="MoreActions"]')
+  const menu = Locator('.Menu')
+  const viewAsTree = menu.locator('.MenuItem', { hasText: 'View As Tree' })
+  const viewAsList = menu.locator('.MenuItem', { hasText: 'View As List' })
   await expect(rows).toHaveCount(4)
   await expect(rows.nth(0)).toHaveText('Changes3')
-  await viewAsTree.click()
+  await expect(actions.locator('[name="ViewAsTree"]')).toHaveCount(0)
+  await moreActions.click()
+  await expect(viewAsTree).toBeVisible()
+  await ContextMenu.selectItem('View As Tree')
+  await expect(menu).toBeHidden()
 
   await expect(rows).toHaveCount(7)
   const tree = Locator('.Viewlet.SourceControl .ListItems.SourceControlItems[role="tree"]')
   await expect(tree).toHaveAttribute('tabindex', '0')
-  await expect(viewAsList).toBeVisible()
   await expect(rows.nth(1).locator('.Label')).toHaveText('src')
   await expect(rows.nth(2).locator('.Label')).toHaveText('nested')
   await expect(rows.nth(3).locator('.Label')).toHaveText('package.json')
@@ -38,8 +43,10 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, File
   const treeFile = await Command.execute('ExtensionHost.executeCommand', 'sourceControlTree.lastFile')
   if (treeFile !== 'src/nested/package.json') throw new Error(`Wrong tree file action target: ${treeFile}`)
 
-  await viewAsList.click()
-  await expect(viewAsTree).toBeVisible()
+  await moreActions.click()
+  await expect(viewAsList).toBeVisible()
+  await ContextMenu.selectItem('View As List')
+  await expect(menu).toBeHidden()
   await expect(rows).toHaveCount(4)
   await expect(rows.nth(0)).toHaveText('Recorded src/nested/package.json3')
   await expect(rows.nth(1).locator('.DecorationIcon')).toHaveAttribute('title', 'Added')
