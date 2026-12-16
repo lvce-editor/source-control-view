@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'source-control.tree-folder-badge'
 
-export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
+export const test: Test = async ({ ContextMenu, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
   const uri = import.meta.resolve('../fixtures/sample-source-control-tree-provider')
   await Extension.addWebExtension(uri)
@@ -13,13 +13,16 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   const viewlet = Locator('.Viewlet.SourceControl')
   const treeItems = viewlet.locator('.SourceControlItems .TreeItem')
   const actions = Locator('.SideBarTitleArea')
-  const viewAsTree = actions.locator('[name="ViewAsTree"]')
-  await expect(viewAsTree).toBeVisible()
+  const moreActions = actions.locator('[name="MoreActions"]')
+  await expect(moreActions).toBeVisible()
   await expect(treeItems).toHaveCount(6)
 
   // act
-  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Exercise the actual toolbar event that switches the view mode.
-  await viewAsTree.click()
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Exercise the actual toolbar event that opens the more actions menu.
+  await moreActions.click()
+  const viewAsTree = Locator('.Menu .MenuItem', { hasText: 'View As Tree' })
+  await expect(viewAsTree).toBeVisible()
+  await ContextMenu.selectItem('View As Tree')
 
   // assert
   await expect(treeItems).toHaveCount(10)

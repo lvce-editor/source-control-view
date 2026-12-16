@@ -1,4 +1,4 @@
-import { PlatformType, ViewMode } from '@lvce-editor/constants'
+import { PlatformType } from '@lvce-editor/constants'
 import type { Action } from '../Action/Action.ts'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import * as ActionType from '../ActionType/ActionType.ts'
@@ -19,17 +19,7 @@ export const getActions = (state: SourceControlState): readonly Action[] => {
       },
     ]
   }
-  const { viewMode } = state
-  const isTree = viewMode === ViewMode.Tree
-  const viewAction: Action = {
-    command: '',
-    icon: isTree ? MaskIcon.ListTree : MaskIcon.ListFlat,
-    id: isTree ? ViewletSourceControlStrings.viewAsList() : ViewletSourceControlStrings.viewAsTree(),
-    name: isTree ? InputName.ViewAsList : InputName.ViewAsTree,
-    type: ActionType.Button,
-  }
   const actions: Action[] = [
-    viewAction,
     {
       command: '',
       icon: MaskIcon.Check,
@@ -42,6 +32,13 @@ export const getActions = (state: SourceControlState): readonly Action[] => {
       icon: MaskIcon.Refresh,
       id: ViewletSourceControlStrings.refresh(),
       name: InputName.Refresh,
+      type: ActionType.Button,
+    },
+    {
+      command: '',
+      icon: MaskIcon.Ellipsis,
+      id: ViewletSourceControlStrings.moreActions(),
+      name: InputName.MoreActions,
       type: ActionType.Button,
     },
   ]

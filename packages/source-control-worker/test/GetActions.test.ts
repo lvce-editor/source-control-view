@@ -4,13 +4,14 @@ import type { SourceControlState } from '../src/parts/SourceControlState/SourceC
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as GetActions from '../src/parts/GetActions/GetActions.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+import * as MaskIcon from '../src/parts/MaskIcon/MaskIcon.ts'
 
 test('getActions - omits generate commit message action when disabled', () => {
   const state = createDefaultState()
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.ViewAsTree, InputName.CommitAndPush, InputName.Refresh])
+  expect(result.map((action) => action.name)).toEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
 })
 
 test('getActions - does not hardcode an extension input action', () => {
@@ -21,7 +22,7 @@ test('getActions - does not hardcode an extension input action', () => {
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.ViewAsTree, InputName.CommitAndPush, InputName.Refresh])
+  expect(result.map((action) => action.name)).toEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
 })
 
 test('getActions - only shows refresh in web when no provider is available', () => {
@@ -35,7 +36,7 @@ test('getActions - only shows refresh in web when no provider is available', () 
   expect(result.map((action) => action.name)).toEqual([InputName.Refresh])
 })
 
-test('getActions - offers list view when currently in tree view', () => {
+test('getActions - keeps the view mode toggle out of the toolbar in tree view', () => {
   const state: SourceControlState = {
     ...createDefaultState(),
     viewMode: ViewMode.Tree,
@@ -43,5 +44,6 @@ test('getActions - offers list view when currently in tree view', () => {
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.ViewAsList, InputName.CommitAndPush, InputName.Refresh])
+  expect(result.map((action) => action.name)).toEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
+  expect(result.at(-1)).toEqual(expect.objectContaining({ icon: MaskIcon.Ellipsis, id: 'More Actions' }))
 })

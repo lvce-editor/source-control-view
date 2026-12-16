@@ -1,5 +1,6 @@
 import { expect, test } from '@jest/globals'
-import { DirentType, MenuEntryId, PlatformType } from '@lvce-editor/constants'
+import { DirentType, MenuEntryId, PlatformType, ViewMode } from '@lvce-editor/constants'
+import type { SourceControlState } from '../src/parts/SourceControlState/SourceControlState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getMenuEntries2 } from '../src/parts/GetMenuEntries2/GetMenuEntries2.ts'
 
@@ -56,4 +57,15 @@ test('group menu only includes group contributions', () => {
 test('native platform includes containing folder command', () => {
   const state = { ...createDefaultState(), items: [item], platform: PlatformType.Electron }
   expect(getMenuEntries2(state, props).find((entry) => entry.id === 'openContainingFolder')?.command).toBe('Source Control.openContainingFolder')
+})
+
+test('more actions menu offers tree view in list mode', () => {
+  const entries = getMenuEntries2(createDefaultState(), { menuId: MenuEntryId.SourceControl, subMenu: 'moreActions' })
+  expect(entries).toEqual([{ command: 'Source Control.viewAsTree', flags: 0, id: 'viewAsTree', label: 'View As Tree' }])
+})
+
+test('more actions menu offers list view in tree mode', () => {
+  const state: SourceControlState = { ...createDefaultState(), viewMode: ViewMode.Tree }
+  const entries = getMenuEntries2(state, { menuId: MenuEntryId.SourceControl, subMenu: 'moreActions' })
+  expect(entries).toEqual([{ command: 'Source Control.viewAsList', flags: 0, id: 'viewAsList', label: 'View As List' }])
 })
