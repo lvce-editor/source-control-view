@@ -4,7 +4,7 @@ export const name = 'viewlet.source-control-view-mode'
 
 const trailingSlash = /\/$/
 
-export const test: Test = async ({ ActivityBar, Command, expect, Extension, FileSystem, KeyBoard, Locator, SourceControl, Workspace }) => {
+export const test: Test = async ({ ActivityBar, Command, ContextMenu, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   await Workspace.setUri(await FileSystem.getTmpDir())
   const extensionUri = new URL('../fixtures/sample.source-control-tree', import.meta.url).href.replace(trailingSlash, '')
   await Extension.addWebExtension(extensionUri)
@@ -24,8 +24,7 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, File
   await expect(actions.locator('[name="ViewAsTree"]')).toHaveCount(0)
   await moreActions.click()
   await expect(viewAsTree).toBeVisible()
-  await KeyBoard.press('ArrowDown')
-  await KeyBoard.press('Enter')
+  await ContextMenu.selectItem('View As Tree')
   await expect(menu).toBeHidden()
 
   await expect(rows).toHaveCount(7)
@@ -46,8 +45,7 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, File
 
   await moreActions.click()
   await expect(viewAsList).toBeVisible()
-  await KeyBoard.press('ArrowDown')
-  await KeyBoard.press('Enter')
+  await ContextMenu.selectItem('View As List')
   await expect(menu).toBeHidden()
   await expect(rows).toHaveCount(4)
   await expect(rows.nth(0)).toHaveText('Recorded src/nested/package.json3')
