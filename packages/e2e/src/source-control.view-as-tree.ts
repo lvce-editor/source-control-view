@@ -45,6 +45,14 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await expect(electronSixFile).toHaveText('package.json')
   const performanceDirectory = treeItems.nth(3)
   await expect(performanceDirectory).toHaveAttribute('aria-expanded', 'true')
+  const changesGroupIcon = changesGroup.locator('.FileIcon')
+  await expect(changesGroupIcon).toHaveCount(0)
+  const electronFourIcon = treeItems.nth(1).locator('.FileIcon')
+  await expect(electronFourIcon).toBeVisible()
+  const performanceIcon = performanceDirectory.locator('.FileIcon')
+  await expect(performanceIcon).toBeVisible()
+  const nestedIcon = treeItems.nth(5).locator('.FileIcon')
+  await expect(nestedIcon).toBeVisible()
 
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify directory row clicks collapse the rendered tree.
@@ -53,6 +61,8 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   // assert
   await expect(treeItems).toHaveCount(6)
   await expect(performanceDirectory).toHaveAttribute('aria-expanded', 'false')
+  const collapsedPerformanceIcon = performanceDirectory.locator('.FileIcon')
+  await expect(collapsedPerformanceIcon).toBeVisible()
   const collapsedElectronSixLabel = treeItems.nth(4).locator('.Label')
   await expect(collapsedElectronSixLabel).toHaveText('electron-6')
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify the collapsed directory row can expand again.
