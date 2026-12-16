@@ -177,7 +177,7 @@ test('createItemDirectory - tree folder renders its folder icon after the chevro
     type: DirentType.Directory,
   }
   const result = createItemDirectory(item)
-  expect(result[0].childCount).toBe(4)
+  expect(result[0].childCount).toBe(3)
   expect(result[1]).toEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronRight',
@@ -194,5 +194,71 @@ test('createItemDirectory - tree folder renders its folder icon after the chevro
     childCount: 1,
     className: 'Label Grow',
     type: VirtualDomElements.Div,
+  })
+  expect(result.some((node) => node.className === 'Badge SourceControlBadge')).toBe(false)
+})
+
+test('createItemDirectory - tree folder row renders no badge even with a nonzero count', () => {
+  const item: VisibleItem = {
+    badgeCount: 3,
+    buttons: [
+      {
+        command: 'delete',
+        icon: 'delete',
+        label: 'Delete',
+      },
+    ],
+    decorationIcon: '',
+    decorationIconTitle: '',
+    decorationStrikeThrough: false,
+    depth: 1,
+    detail: '',
+    directory: 'src/parts',
+    file: '',
+    fileIcon: '',
+    groupId: 'changes',
+    icon: 'ChevronDown',
+    indent: 1,
+    label: 'parts',
+    posInSet: 1,
+    setSize: 1,
+    type: DirentType.DirectoryExpanded,
+  }
+  const result = createItemDirectory(item)
+  // chevron, label, buttons container: no badge child
+  expect(result[0].childCount).toBe(3)
+  expect(result.some((node) => node.className === 'Badge SourceControlBadge')).toBe(false)
+  expect(result).toHaveLength(7)
+})
+
+test('createItemDirectory - group header keeps its badge when the count is zero', () => {
+  const item: VisibleItem = {
+    badgeCount: 0,
+    buttons: [],
+    decorationIcon: '',
+    decorationIconTitle: '',
+    decorationStrikeThrough: false,
+    detail: '',
+    file: '',
+    fileIcon: '',
+    groupId: 'changes',
+    icon: 'ChevronDown',
+    indent: 0,
+    label: 'Changes',
+    posInSet: 1,
+    setSize: 1,
+    type: DirentType.DirectoryExpanded,
+  }
+  const result = createItemDirectory(item)
+  expect(result[0].childCount).toBe(3)
+  expect(result.at(-2)).toEqual({
+    childCount: 1,
+    className: 'Badge SourceControlBadge',
+    type: VirtualDomElements.Div,
+  })
+  expect(result.at(-1)).toEqual({
+    childCount: 0,
+    text: '0',
+    type: 12,
   })
 })

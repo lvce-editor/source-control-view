@@ -13,19 +13,21 @@ import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
 export const createItemDirectory = (item: VisibleItem): readonly VirtualDomNode[] => {
-  const { badgeCount, buttons, decorationStrikeThrough, fileIcon, focused, icon, indent, label, posInSet, selected, setSize, type } = item
+  const { badgeCount, buttons, decorationStrikeThrough, directory, fileIcon, focused, icon, indent, label, posInSet, selected, setSize, type } = item
   const labelClassName = getLabelClassName(decorationStrikeThrough)
   const buttonsDom = getButtonsVirtualDom(buttons)
   const hasButtons = buttons.length
   const treeItemClassName = getTreeItemClassName(indent, selected || focused)
   const fileIconDom = fileIcon ? [GetFileIconVirtualDom.getFileIconVirtualDom(fileIcon)] : []
+  // Only group headers show a count badge. Tree folder rows carry `directory`, and they never show one.
+  const badgeDom = directory === undefined ? GetBadgeVirtualDom.getBadgeVirtualDom(badgeCount) : []
   return [
     {
       ariaExpanded: type === DirentType.DirectoryExpanded,
       ariaPosInSet: posInSet,
       ariaSelected: selected,
       ariaSetSize: setSize,
-      childCount: 3 + fileIconDom.length + (hasButtons ? 1 : 0),
+      childCount: 2 + fileIconDom.length + (hasButtons ? 1 : 0) + (badgeDom.length > 0 ? 1 : 0),
       className: treeItemClassName,
       id: getSourceControlItemId(selected, focused),
       role: AriaRoles.TreeItem,
@@ -44,6 +46,6 @@ export const createItemDirectory = (item: VisibleItem): readonly VirtualDomNode[
     },
     text(label),
     ...buttonsDom,
-    ...GetBadgeVirtualDom.getBadgeVirtualDom(badgeCount),
+    ...badgeDom,
   ]
 }
