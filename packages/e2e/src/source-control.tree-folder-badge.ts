@@ -21,6 +21,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await viewAsTree.click()
 
   // assert
+  await expect(treeItems).toHaveCount(10)
   const changesGroup = treeItems.nth(0)
   const changesGroupBadge = changesGroup.locator('.SourceControlBadge')
   await expect(changesGroupBadge).toHaveText('5')
