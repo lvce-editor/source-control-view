@@ -13,7 +13,7 @@ test('createItemDirectory - basic directory', () => {
     decorationStrikeThrough: false,
     detail: '',
     file: 'test',
-    fileIcon: 'Directory',
+    fileIcon: '',
     groupId: 'test',
     icon: 'Directory',
     indent: 0,
@@ -96,7 +96,7 @@ test('createItemDirectory - expanded directory with badge and buttons', () => {
       ariaExpanded: true,
       ariaPosInSet: 1,
       ariaSetSize: 2,
-      childCount: 4,
+      childCount: 5,
       className: 'TreeItem Indent-0 IndentRight-12',
       role: 'treeitem',
       type: 4,
@@ -105,6 +105,13 @@ test('createItemDirectory - expanded directory with badge and buttons', () => {
       childCount: 0,
       className: 'Chevron MaskIconDirectory',
       type: 4,
+    },
+    {
+      childCount: 0,
+      className: 'FileIcon',
+      role: 'none',
+      src: 'Directory',
+      type: VirtualDomElements.Img,
     },
     {
       childCount: 1,
@@ -147,4 +154,45 @@ test('createItemDirectory - expanded directory with badge and buttons', () => {
       type: 12,
     },
   ])
+})
+
+test('createItemDirectory - tree folder renders its folder icon after the chevron', () => {
+  const item: VisibleItem = {
+    badgeCount: 0,
+    buttons: [],
+    decorationIcon: '',
+    decorationIconTitle: '',
+    decorationStrikeThrough: false,
+    depth: 0,
+    detail: '',
+    directory: 'src',
+    file: '',
+    fileIcon: '/icons/folder_type_src.svg',
+    groupId: 'changes',
+    icon: 'ChevronRight',
+    indent: 0,
+    label: 'src',
+    posInSet: 1,
+    setSize: 1,
+    type: DirentType.Directory,
+  }
+  const result = createItemDirectory(item)
+  expect(result[0].childCount).toBe(4)
+  expect(result[1]).toEqual({
+    childCount: 0,
+    className: 'Chevron MaskIconChevronRight',
+    type: VirtualDomElements.Div,
+  })
+  expect(result[2]).toEqual({
+    childCount: 0,
+    className: 'FileIcon',
+    role: 'none',
+    src: '/icons/folder_type_src.svg',
+    type: VirtualDomElements.Img,
+  })
+  expect(result[3]).toEqual({
+    childCount: 1,
+    className: 'Label Grow',
+    type: VirtualDomElements.Div,
+  })
 })
