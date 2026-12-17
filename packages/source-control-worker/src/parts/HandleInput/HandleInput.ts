@@ -30,6 +30,7 @@ export const handleInput = async (state: SourceControlState, value: string, inpu
   )
   const historyState = inputSource === InputSource.User ? { historyDraft: '', historyIndex: -1 } : {}
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- SourceControlStates.wrapCommand applies only the changed fields onto the latest state.
     ...state,
     ...historyState,
     headerHeight: getHeaderHeight(inputBoxHeight, sourceControlButtons, inputPaddingBlock, buttonBlockHeight),

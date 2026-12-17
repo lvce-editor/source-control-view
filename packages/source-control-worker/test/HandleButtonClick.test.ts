@@ -69,7 +69,7 @@ test('handleButtonClick - invalid index', async (): Promise<void> => {
     ...createDefaultState(),
     visibleItems: [],
   }
-  await expect(handleButtonClick(state, 0)).rejects.toThrow()
+  await expect(handleButtonClick(state, 0)).rejects.toThrow("Cannot read properties of undefined (reading 'buttons')")
 })
 
 test('handleButtonClick - invalid button index', async (): Promise<void> => {

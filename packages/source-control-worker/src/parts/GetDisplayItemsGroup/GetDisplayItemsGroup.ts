@@ -5,7 +5,9 @@ import { getActualDecorationIcon } from '../GetActualDecorationIcon/GetActualDec
 import * as IconTheme from '../IconTheme/IconTheme.ts'
 import * as Workspace from '../Workspace/Workspace.ts'
 
-export const getDirectoryKey = (groupId: string, directory: string): string => `${groupId}\u{0000}${directory}`
+const directoryKeySeparator = '\u{0000}'
+
+export const getDirectoryKey = (groupId: string, directory: string): string => `${groupId}${directoryKeySeparator}${directory}`
 
 const getFileDisplayItem = (
   item: GroupItem,
@@ -40,6 +42,7 @@ export const getDisplayItemsGroup = (
 ): readonly DisplayItem[] => {
   const displayItems: DisplayItem[] = []
   const { id, items, label } = group
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- groups come from source control providers over RPC and may omit items.
   if (!items) {
     throw new Error('Source control group is missing an items property')
   }

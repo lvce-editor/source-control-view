@@ -5,10 +5,10 @@ import { refresh } from '../Refresh/Refresh.ts'
 
 export const handleClickSourceControlButtons = async (state: SourceControlState, index: number, name: string): Promise<SourceControlState> => {
   const { applicationId, assetDir, platform, visibleItems } = state
-  const item = visibleItems[index]
-  if (!item) {
+  if (index < 0 || index >= visibleItems.length) {
     return state
   }
+  const item = visibleItems[index]
   const { buttons } = item
   const button = buttons.find((button) => button.label === name)
   if (!button) {

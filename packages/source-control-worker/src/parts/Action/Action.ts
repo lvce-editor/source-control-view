@@ -3,5 +3,5 @@ export interface Action {
   readonly icon: string
   readonly id: string
   readonly name: string
-  readonly type: 1
+  readonly type: number
 }

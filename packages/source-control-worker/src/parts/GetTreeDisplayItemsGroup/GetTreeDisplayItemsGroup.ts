@@ -10,6 +10,7 @@ export const getTreeDisplayItemsGroup = (
 ): readonly DisplayItem[] => {
   const displayItems: DisplayItem[] = []
   const { id, items, label } = group
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- groups come from source control providers over RPC and may omit items.
   if (!items) {
     throw new Error('Source control group is missing an items property')
   }

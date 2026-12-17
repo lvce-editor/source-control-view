@@ -1,7 +1,8 @@
 import * as ViewletRegistry from '@lvce-editor/viewlet-registry'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 
-export const { dispose, get, getCommandIds, registerCommands, set, wrapAsyncCommand, wrapGetter } = ViewletRegistry.create<SourceControlState>()
+export const { clear, dispose, get, getCommandIds, registerCommands, set, wrapAsyncCommand, wrapGetter } =
+  ViewletRegistry.create<SourceControlState>()
 
 export const wrapCommand = (fn: ViewletRegistry.Fn<SourceControlState>): ViewletRegistry.WrappedFn =>
   wrapAsyncCommand(async (context, ...args) => {

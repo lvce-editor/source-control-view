@@ -16,30 +16,29 @@ const chevronDownNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
+const splitButtonNode: VirtualDomNode = {
+  childCount: 3,
+  className: ClassNames.SplitButton,
+  type: VirtualDomElements.Div,
+}
+
+const splitButtonContentNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.SplitButtonContent,
+  tabIndex: 0,
+  type: VirtualDomElements.Div,
+}
+
+const splitButtonDropDownNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.SplitButtonDropDown,
+  tabIndex: 0,
+  type: VirtualDomElements.Div,
+}
+
 export const getSplitButtonVirtualDom = (hasItems: boolean, splitButtonEnabled: boolean, buttonText: string): readonly VirtualDomNode[] => {
   if (!splitButtonEnabled || !hasItems) {
     return []
   }
-  return [
-    {
-      childCount: 3,
-      className: MergeClassNames.mergeClassNames(ClassNames.SplitButton, hasItems ? '' : ClassNames.SplitButtonDisabled),
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: MergeClassNames.mergeClassNames(ClassNames.SplitButtonContent, hasItems ? '' : ClassNames.SplitButtonContentDisabled),
-      tabIndex: 0,
-      type: VirtualDomElements.Div,
-    },
-    text(buttonText),
-    splitButtonSeparatorNode,
-    {
-      childCount: 1,
-      className: MergeClassNames.mergeClassNames(ClassNames.SplitButtonDropDown, hasItems ? '' : ClassNames.SplitButtonDropDownDisabled),
-      tabIndex: 0,
-      type: VirtualDomElements.Div,
-    },
-    chevronDownNode,
-  ]
+  return [splitButtonNode, splitButtonContentNode, text(buttonText), splitButtonSeparatorNode, splitButtonDropDownNode, chevronDownNode]
 }

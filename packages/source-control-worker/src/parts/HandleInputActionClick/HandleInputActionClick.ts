@@ -17,6 +17,7 @@ export const handleInputActionClick = async (state: SourceControlState, name: st
     }
     return state
   } catch (error) {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- SourceControlStates.wrapCommand applies only the changed fields onto the latest state.
     return { ...state, inputMessage: error instanceof Error ? error.message : String(error) }
   }
 }
