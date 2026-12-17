@@ -1,13 +1,18 @@
-import { beforeAll, expect, test } from '@jest/globals'
+import { beforeAll, beforeEach, expect, test } from '@jest/globals'
 import { PlatformType } from '@lvce-editor/constants'
 import { ExtensionHost, ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import { RendererWorker as ParentRpc } from '@lvce-editor/rpc-registry'
+import { clearActivatedEvents } from '../src/parts/ActivateByEvent/ActivateByEvent.ts'
 import * as SourceControl from '../src/parts/SourceControl/SourceControl.ts'
 import { withApplicationRouting } from './test-util/WithApplicationRouting.ts'
 
 beforeAll(() => {
   const commandMap = {}
   ParentRpc.registerMockRpc(commandMap)
+})
+
+beforeEach((): void => {
+  clearActivatedEvents()
 })
 
 test('acceptInput should call ExtensionHostSourceControl.acceptInput', async (): Promise<void> => {
@@ -494,7 +499,12 @@ test('getBadgeCount falls back to changed files and continues summing providers'
     ['ExtensionHost.sourceControlGetChangedFiles', 'legacy'],
     ['ExtensionHostSourceControl.getBadgeCount', 'git'],
   ])
-  expect(parentRpc.invocations).toHaveLength(6)
+  expect(parentRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'none'],
+    ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getBadgeCount', 'legacy'],
+    ['Extensions.invokeForApplication', '', 'ExtensionHost.sourceControlGetChangedFiles', 'legacy'],
+    ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getBadgeCount', 'git'],
+  ])
 })
 
 test('getBadgeCount treats an unavailable provider as zero and continues', async (): Promise<void> => {
@@ -521,7 +531,12 @@ test('getBadgeCount treats an unavailable provider as zero and continues', async
     ['ExtensionHost.sourceControlGetChangedFiles', 'unavailable'],
     ['ExtensionHostSourceControl.getBadgeCount', 'git'],
   ])
-  expect(parentRpc.invocations).toHaveLength(6)
+  expect(parentRpc.invocations).toEqual([
+    ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'none'],
+    ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getBadgeCount', 'unavailable'],
+    ['Extensions.invokeForApplication', '', 'ExtensionHost.sourceControlGetChangedFiles', 'unavailable'],
+    ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getBadgeCount', 'git'],
+  ])
 })
 
 test('getBadgeCount without providers performs no RPC calls', async (): Promise<void> => {
