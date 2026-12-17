@@ -43,7 +43,10 @@ export const getSourceControlListVirtualDom = (
     {
       ariaActiveDescendant,
       childCount: items.length,
-      className: activeIndex === -1 && focus === WhenExpression.FocusSourceControlList ? MergeClassNames.mergeClassNames(itemsClassName, 'FocusOutline') : itemsClassName,
+      className:
+        activeIndex === -1 && focus === WhenExpression.FocusSourceControlList
+          ? MergeClassNames.mergeClassNames(itemsClassName, 'FocusOutline')
+          : itemsClassName,
       onBlur: DomEventListenerFunctions.HandleListBlur,
       onClick: DomEventListenerFunctions.HandleClickAt,
       onFocus: DomEventListenerFunctions.HandleListFocus,

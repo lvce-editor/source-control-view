@@ -21,7 +21,11 @@ const inputWrapperNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-export const getSourceControlInputDom = (inputPlaceholder: string, inputMessage: string, inputActions: readonly ActionButton[] = []): readonly VirtualDomNode[] => {
+export const getSourceControlInputDom = (
+  inputPlaceholder: string,
+  inputMessage: string,
+  inputActions: readonly ActionButton[] = [],
+): readonly VirtualDomNode[] => {
   const dom: VirtualDomNode[] = [
     { ...inputWrapperNode, childCount: 1 + inputActions.length },
     {

@@ -17,7 +17,12 @@ export const generateCommitMessage = (providerId: string, assetDir: string, plat
   return ExtensionHostSourceControl.generateCommitMessage(providerId, assetDir, platform, applicationId)
 }
 
-export const getShowGenerateCommitMessageButton = async (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<boolean> => {
+export const getShowGenerateCommitMessageButton = async (
+  providerId: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<boolean> => {
   Assert.string(providerId)
   try {
     const features = await ExtensionHostSourceControl.getFeatures(providerId, assetDir, platform, applicationId)
@@ -85,7 +90,13 @@ export const getFileBefore = (providerId: string, file: string, assetDir: string
   return ExtensionHostSourceControl.getFileBefore(providerId, file, assetDir, platform, applicationId)
 }
 
-export const getEnabledProviderIds = (scheme: string, root: string, assetDir: string, platform: number, applicationId: string): Promise<readonly string[]> => {
+export const getEnabledProviderIds = (
+  scheme: string,
+  root: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<readonly string[]> => {
   Assert.string(scheme)
   Assert.string(root)
   return ExtensionHostSourceControl.getEnabledProviderIds(scheme, root, assetDir, platform, applicationId)
@@ -95,7 +106,13 @@ export const getGroups = (providerId: string, root: string, assetDir: string, pl
   return ExtensionHostSourceControl.getGroups(providerId, root, assetDir, platform, applicationId)
 }
 
-export const getCurrentBranch = async (providerIds: readonly string[], root: string, assetDir: string, platform: number, applicationId: string): Promise<string> => {
+export const getCurrentBranch = async (
+  providerIds: readonly string[],
+  root: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<string> => {
   for (const providerId of providerIds) {
     try {
       const branch = await ExtensionHostSourceControl.getCurrentBranch(providerId, root, assetDir, platform, applicationId)
@@ -162,7 +179,12 @@ const getExtensionUri = (uri: unknown, extensionPath: unknown, platform: number)
   return new URL(extensionPath, origin).href
 }
 
-export const getIconDefinitions = async (providerIds: readonly string[], dir: string, platform: number, applicationId: string): Promise<readonly string[]> => {
+export const getIconDefinitions = async (
+  providerIds: readonly string[],
+  dir: string,
+  platform: number,
+  applicationId: string,
+): Promise<readonly string[]> => {
   try {
     if (providerIds.length === 0) {
       return []
@@ -188,7 +210,16 @@ export const getIconDefinitions = async (providerIds: readonly string[], dir: st
 export const getProgress = async (providerIds: readonly string[], assetDir: string, platform: number, applicationId: string): Promise<boolean> => {
   for (const id of providerIds) {
     try {
-      if (await ExecuteProvider.executeProvider({ applicationId, assetDir, event: 'none', method: 'ExtensionHostSourceControl.getProgress', params: [id], platform })) {
+      if (
+        await ExecuteProvider.executeProvider({
+          applicationId,
+          assetDir,
+          event: 'none',
+          method: 'ExtensionHostSourceControl.getProgress',
+          params: [id],
+          platform,
+        })
+      ) {
         return true
       }
     } catch {

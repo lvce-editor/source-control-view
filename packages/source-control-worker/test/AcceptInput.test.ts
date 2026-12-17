@@ -10,7 +10,9 @@ const registerProviders = (acceptInput: () => Promise<boolean | void>): void => 
     'ExtensionHostSourceControl.getBadgeCount': async (): Promise<number> => 0,
     'ExtensionHostSourceControl.getCurrentBranch': async (): Promise<string> => '',
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({ showGenerateCommitMessageButton: false }),
+    'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({
+      showGenerateCommitMessageButton: false,
+    }),
     'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
     'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],

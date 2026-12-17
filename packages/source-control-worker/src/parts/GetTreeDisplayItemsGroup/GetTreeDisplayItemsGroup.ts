@@ -3,7 +3,11 @@ import type { DisplayItem } from '../DisplayItem/DisplayItem.ts'
 import type { Group } from '../Group/Group.ts'
 import { getTreeDisplayItems } from '../GetTreeDisplayItems/GetTreeDisplayItems.ts'
 
-export const getTreeDisplayItemsGroup = (group: Group, expandedGroups: Readonly<Record<string, boolean>>, iconDefinitions: readonly string[]): readonly DisplayItem[] => {
+export const getTreeDisplayItemsGroup = (
+  group: Group,
+  expandedGroups: Readonly<Record<string, boolean>>,
+  iconDefinitions: readonly string[],
+): readonly DisplayItem[] => {
   const displayItems: DisplayItem[] = []
   const { id, items, label } = group
   if (!items) {

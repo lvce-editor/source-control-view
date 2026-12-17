@@ -77,7 +77,12 @@ test('an extension reload does not overwrite a newer live component state edit',
     started.resolve()
     return providers.promise
   })
-  const state = { ...createDefaultState(), id: 4, providerUnavailableMessage: 'No source control extensions are installed.', workspaceUri: '/test/workspace' }
+  const state = {
+    ...createDefaultState(),
+    id: 4,
+    providerUnavailableMessage: 'No source control extensions are installed.',
+    workspaceUri: '/test/workspace',
+  }
   SourceControlStates.set(4, state, state)
   const pending = loadContentCommand(4, undefined)
   await started.promise

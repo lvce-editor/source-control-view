@@ -36,7 +36,14 @@ test('provider execution waits for extension activation', async (): Promise<void
   })
 
   await expect(
-    executeProvider({ applicationId: '', assetDir: '/assets', event: 'none', method: 'ExtensionHostSourceControl.getGroups', params: ['git'], platform: 2 }),
+    executeProvider({
+      applicationId: '',
+      assetDir: '/assets',
+      event: 'none',
+      method: 'ExtensionHostSourceControl.getGroups',
+      params: ['git'],
+      platform: 2,
+    }),
   ).resolves.toEqual(['group'])
 })
 
@@ -51,7 +58,14 @@ test('activation transport failures prevent provider execution', async (): Promi
   using providerRpc = ExtensionHost.registerMockRpc({})
 
   await expect(
-    executeProvider({ applicationId: '', assetDir: '/assets', event: 'none', method: 'ExtensionHostSourceControl.getGroups', params: ['git'], platform: 2 }),
+    executeProvider({
+      applicationId: '',
+      assetDir: '/assets',
+      event: 'none',
+      method: 'ExtensionHostSourceControl.getGroups',
+      params: ['git'],
+      platform: 2,
+    }),
   ).rejects.toThrow('activation failed')
   expect(providerRpc.invocations).toEqual([])
 })

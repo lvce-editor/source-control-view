@@ -36,8 +36,22 @@ const getIconsDom = (icon: string, fileIcon: string): readonly VirtualDomNode[] 
 }
 
 export const createItemOther = (item: VisibleItem): readonly VirtualDomNode[] => {
-  const { buttons, decorationIcon, decorationIconTitle, decorationStrikeThrough, detail, file, fileIcon, focused, icon, indent, label, posInSet, selected, setSize } =
-    item
+  const {
+    buttons,
+    decorationIcon,
+    decorationIconTitle,
+    decorationStrikeThrough,
+    detail,
+    file,
+    fileIcon,
+    focused,
+    icon,
+    indent,
+    label,
+    posInSet,
+    selected,
+    setSize,
+  } = item
   const labelClassName = getLabelClassName(decorationStrikeThrough)
   const dom: VirtualDomNode[] = []
   const hasButtons = buttons.length

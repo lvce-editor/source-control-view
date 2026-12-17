@@ -41,7 +41,12 @@ const getActions = (extensions: readonly ExtensionMetadata[], scheme: string): r
   return actions.values().toArray()
 }
 
-export const getSourceControlEmptyState = async (workspaceUri: string, assetDir: string, platform: number, applicationId: string): Promise<EmptyState> => {
+export const getSourceControlEmptyState = async (
+  workspaceUri: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<EmptyState> => {
   if (!workspaceUri) {
     return { actions: [], message: SourceControlStrings.noWorkspaceOpen() }
   }

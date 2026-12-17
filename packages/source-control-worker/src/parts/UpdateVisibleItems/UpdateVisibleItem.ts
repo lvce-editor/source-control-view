@@ -7,9 +7,24 @@ import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOf
 import * as GetVisibleSourceControlItemsWithIcons from '../GetVisibleSourceControlItemsWithIcons/GetVisibleSourceControlItemsWithIcons.ts'
 import { getScrollBarSize } from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 
-export const updateVisibleItems = async (state: Readonly<SourceControlState>, expandedGroups: Readonly<Record<string, boolean>>): Promise<SourceControlState> => {
-  const { actionsCache, allGroups, fileIconCache, focusedIndex, headerHeight, height, iconDefinitions, indents, itemHeight, minimumSliderSize, selectedItem, viewMode } =
-    state
+export const updateVisibleItems = async (
+  state: Readonly<SourceControlState>,
+  expandedGroups: Readonly<Record<string, boolean>>,
+): Promise<SourceControlState> => {
+  const {
+    actionsCache,
+    allGroups,
+    fileIconCache,
+    focusedIndex,
+    headerHeight,
+    height,
+    iconDefinitions,
+    indents,
+    itemHeight,
+    minimumSliderSize,
+    selectedItem,
+    viewMode,
+  } = state
   const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
   const badgeCount = allGroups.reduce((sum, group) => sum + group.items.length, 0)
   const total = displayItems.length

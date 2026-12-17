@@ -3,7 +3,10 @@ import type { SourceControlState } from '../SourceControlState/SourceControlStat
 import { getDirectoryKey } from '../GetDisplayItemsGroup/GetDisplayItemsGroup.ts'
 import { updateVisibleItems } from '../UpdateVisibleItems/UpdateVisibleItem.ts'
 
-export const handleClickDirectoryExpanded = async (state: SourceControlState, item: Pick<DisplayItem, 'directory' | 'groupId'>): Promise<SourceControlState> => {
+export const handleClickDirectoryExpanded = async (
+  state: SourceControlState,
+  item: Pick<DisplayItem, 'directory' | 'groupId'>,
+): Promise<SourceControlState> => {
   const { expandedGroups } = state
   const key = item.directory ? getDirectoryKey(item.groupId, item.directory) : item.groupId
   const newExpandedGroups = {

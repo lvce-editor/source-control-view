@@ -37,7 +37,13 @@ test('handleSourceControlButtonClick', async () => {
 
   const result = await handleSourceControlButtonClick(state, 'Commit & Sync')
 
-  expect(activationRpc.invocations).toContainEqual(['Extensions.invokeForApplication', '', 'Extensions.executeCommand', 'git.commitAndSync', 'test message'])
+  expect(activationRpc.invocations).toContainEqual([
+    'Extensions.invokeForApplication',
+    '',
+    'Extensions.executeCommand',
+    'git.commitAndSync',
+    'test message',
+  ])
   expect(result.inputValue).toBe('')
   expect(result.history).toEqual(['test message'])
   expect(activationRpc.invocations).toEqual([

@@ -44,12 +44,14 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     selectedItem,
     viewMode,
     width,
-    workspaceUri,
+    workspaceUri = '',
   } = state
-  const root = workspaceUri || ''
+  const root = workspaceUri
   const scheme = GetProtocol.getProtocol(root)
   const { defaultInputValue: restoredDefaultInputValue, history, inputValue: restoredInputValue } = restoreState(savedState, currentHistory)
-  const hasSavedInputValue = Boolean(savedState && typeof savedState === 'object' && 'inputValue' in savedState && typeof savedState.inputValue === 'string')
+  const hasSavedInputValue = Boolean(
+    savedState && typeof savedState === 'object' && 'inputValue' in savedState && typeof savedState.inputValue === 'string',
+  )
   const hasSavedDefaultInputValue = Boolean(
     savedState && typeof savedState === 'object' && 'defaultInputValue' in savedState && typeof savedState.defaultInputValue === 'string',
   )
@@ -64,7 +66,9 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   const { actions: emptyActions, message: providerUnavailableMessage } =
     enabledProviderIds.length === 0 ? await getSourceControlEmptyState(root, assetDir, platform, applicationId) : { actions: [], message: '' }
   const showGenerateCommitMessageButton =
-    enabledProviderIds.length === 0 ? false : await SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId)
+    enabledProviderIds.length === 0
+      ? false
+      : await SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId)
 
   const iconDefinitions = await SourceControl.getIconDefinitions(enabledProviderIds, assetDir, platform, applicationId)
   const { allGroups, gitRoot } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)

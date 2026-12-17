@@ -20,7 +20,9 @@ test('connects lazily and shares the connection between concurrent measurements'
 
   expect(sendPort).not.toHaveBeenCalled()
   try {
-    await expect(Promise.all([rpc.invoke('TextMeasurement.measure', 'hello'), rpc.invoke('TextMeasurement.measure', 'world!')])).resolves.toEqual([5, 6])
+    await expect(Promise.all([rpc.invoke('TextMeasurement.measure', 'hello'), rpc.invoke('TextMeasurement.measure', 'world!')])).resolves.toEqual([
+      5, 6,
+    ])
     await expect(rpc.invoke('TextMeasurement.measure', 'again')).resolves.toBe(5)
     expect(sendPort).toHaveBeenCalledTimes(1)
     expect(measure).toHaveBeenCalledTimes(3)

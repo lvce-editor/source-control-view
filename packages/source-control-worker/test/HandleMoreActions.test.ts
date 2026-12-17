@@ -24,5 +24,7 @@ test('more actions button opens the source control more actions menu', async () 
   const result = await handleActionClick(state, InputName.MoreActions)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Menu.show2', 7, MenuEntryId.SourceControl, 322, 40, { menuId: MenuEntryId.SourceControl, subMenu: 'moreActions' }]])
+  expect(mockRpc.invocations).toEqual([
+    ['Menu.show2', 7, MenuEntryId.SourceControl, 322, 40, { menuId: MenuEntryId.SourceControl, subMenu: 'moreActions' }],
+  ])
 })

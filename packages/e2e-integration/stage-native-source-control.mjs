@@ -19,7 +19,9 @@ if (process.argv.includes('--clean')) {
   const fixture = join(tests, 'fixtures/sample-source-control-provider')
   const manifestPath = join(fixture, 'extension.json')
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
-  manifest['source-control-actions'] = Object.fromEntries(Object.entries(manifest['source-control-actions']).map(([context, actions]) => [`native-${context}`, actions]))
+  manifest['source-control-actions'] = Object.fromEntries(
+    Object.entries(manifest['source-control-actions']).map(([context, actions]) => [`native-${context}`, actions]),
+  )
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2))
   const providerPath = join(fixture, 'src/index.ts')
   const provider = await readFile(providerPath, 'utf8')

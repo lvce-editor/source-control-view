@@ -4,7 +4,7 @@ export const name = 'source-control.placeholder'
 // Enable after the lvce-editor renderer bridge is released.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Layout, Locator, SourceControl, Workspace }) => {
   // arrange
   const uri = import.meta.resolve('../fixtures/sample-source-control-provider')
   await Extension.addWebExtension(uri)
@@ -22,7 +22,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
 
   await SourceControl.handleInput('typed message')
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.checkout', 'feature/test')
-  await Command.execute('Layout.handleWorkspaceRefresh')
+  await Layout.handleWorkspaceRefresh()
 
   await expect(input).toHaveAttribute(`placeholder`, `Message (Enter) to commit on 'feature/test'`)
   await expect(input).toHaveValue('typed message')

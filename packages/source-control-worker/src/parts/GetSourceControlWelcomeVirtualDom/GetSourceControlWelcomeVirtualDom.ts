@@ -50,7 +50,11 @@ export const getSourceControlWelcomeVirtualDom = (isWide: boolean): readonly Vir
   ]
 }
 
-export const getSourceControlEmptyActionVirtualDom = (isWide: boolean, message: string, actions: readonly EmptyAction[]): readonly VirtualDomNode[] => {
+export const getSourceControlEmptyActionVirtualDom = (
+  isWide: boolean,
+  message: string,
+  actions: readonly EmptyAction[],
+): readonly VirtualDomNode[] => {
   const dom: VirtualDomNode[] = [rootNode, { ...welcomeNode, childCount: 1 + actions.length }, messageNode, VirtualDomHelpers.text(message)]
   for (const { command, label } of actions) {
     dom.push(

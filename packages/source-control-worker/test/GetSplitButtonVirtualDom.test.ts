@@ -65,7 +65,9 @@ test('getSplitButtonVirtualDom - verifies className merging for SplitButtonConte
   const splitButtonEnabled = true
   const hasItems = true
   const result = getSplitButtonVirtualDom(hasItems, splitButtonEnabled, 'Commit')
-  expect(result[1].className).toBe(MergeClassNames.mergeClassNames(ClassNames.SplitButtonContent, hasItems ? '' : ClassNames.SplitButtonContentDisabled))
+  expect(result[1].className).toBe(
+    MergeClassNames.mergeClassNames(ClassNames.SplitButtonContent, hasItems ? '' : ClassNames.SplitButtonContentDisabled),
+  )
 })
 
 test('getSplitButtonVirtualDom - verifies SplitButtonSeparator structure (lines 25-27)', (): void => {
@@ -83,5 +85,7 @@ test('getSplitButtonVirtualDom - verifies className merging for SplitButtonDropD
   const splitButtonEnabled = true
   const hasItems = true
   const result = getSplitButtonVirtualDom(hasItems, splitButtonEnabled, 'Commit')
-  expect(result[4].className).toBe(MergeClassNames.mergeClassNames(ClassNames.SplitButtonDropDown, hasItems ? '' : ClassNames.SplitButtonDropDownDisabled))
+  expect(result[4].className).toBe(
+    MergeClassNames.mergeClassNames(ClassNames.SplitButtonDropDown, hasItems ? '' : ClassNames.SplitButtonDropDownDisabled),
+  )
 })

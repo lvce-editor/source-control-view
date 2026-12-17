@@ -5,9 +5,9 @@ import * as SourceControlStates from '../SourceControlStates/SourceControlStates
 export const saveState = (uid: number): SavedState => {
   Assert.number(uid)
   const { newState } = SourceControlStates.get(uid)
-  const { defaultInputValue, expandedGroups, history, inputValue, maxLineY, root } = newState
+  const { defaultInputValue = '', expandedGroups, history, inputValue, maxLineY, root } = newState
   return {
-    defaultInputValue: defaultInputValue || '',
+    defaultInputValue: defaultInputValue,
     deltaY: 0,
     expandedGroups,
     history,
