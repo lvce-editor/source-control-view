@@ -56,41 +56,44 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   let inputValue = restoredInputValue
   const { assetDir, platform } = state
   const enabledProviderIds = root ? await SourceControl.getEnabledProviderIds(scheme, root, assetDir, platform, applicationId) : []
-  const currentDefaultInputValue = await SourceControl.getDefaultCommitMessage(enabledProviderIds, root, assetDir, platform, applicationId)
+  const [
+    currentDefaultInputValue,
+    { actions: emptyActions, message: providerUnavailableMessage },
+    showGenerateCommitMessageButton,
+    iconDefinitions,
+    { allGroups, gitRoot },
+    actionsCache,
+    inputActions,
+    sourceControlButtons,
+    splitButtonEnabled,
+    badgeCount,
+    currentBranch,
+    inProgress,
+  ] = await Promise.all([
+    SourceControl.getDefaultCommitMessage(enabledProviderIds, root, assetDir, platform, applicationId),
+    enabledProviderIds.length === 0 ? getSourceControlEmptyState(root, assetDir, platform, applicationId) : { actions: [], message: '' },
+    enabledProviderIds.length === 0 ? false : SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId),
+    SourceControl.getIconDefinitions(enabledProviderIds, assetDir, platform, applicationId),
+    getGroups(enabledProviderIds, root, assetDir, platform, applicationId),
+    enabledProviderIds.length === 0 ? Object.create(null) : requestSourceActions(assetDir, platform, applicationId),
+    enabledProviderIds.length === 0 ? [] : requestInputActions(assetDir, platform, applicationId),
+    enabledProviderIds.length === 0 ? [] : requestSourceControlButtons(assetDir, platform, applicationId),
+    // TODO make preferences async and more functional
+    Preferences.get<boolean>('sourceControl.splitButtonEnabled'),
+    SourceControl.getBadgeCount(enabledProviderIds, assetDir, platform, applicationId),
+    SourceControl.getCurrentBranch(enabledProviderIds, root, assetDir, platform, applicationId),
+    SourceControl.getProgress(enabledProviderIds, assetDir, platform, applicationId),
+  ])
   const canRestoreDefaultInputValue = !hasSavedInputValue || (hasSavedDefaultInputValue && restoredInputValue === restoredDefaultInputValue)
   if (canRestoreDefaultInputValue && inputSource !== InputSource.User) {
     inputValue = currentDefaultInputValue
   }
-  const { actions: emptyActions, message: providerUnavailableMessage } =
-    enabledProviderIds.length === 0 ? await getSourceControlEmptyState(root, assetDir, platform, applicationId) : { actions: [], message: '' }
-  const showGenerateCommitMessageButton =
-    enabledProviderIds.length === 0 ? false : await SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId)
-
-  const iconDefinitions = await SourceControl.getIconDefinitions(enabledProviderIds, assetDir, platform, applicationId)
-  const { allGroups, gitRoot } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)
-
   const expandedGroups = restoreExpandedGroups(allGroups)
-  const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
-
-  const actionsCache = enabledProviderIds.length === 0 ? Object.create(null) : await requestSourceActions(assetDir, platform, applicationId)
-  const inputActions = enabledProviderIds.length === 0 ? [] : await requestInputActions(assetDir, platform, applicationId)
-  const sourceControlButtons = enabledProviderIds.length === 0 ? [] : await requestSourceControlButtons(assetDir, platform, applicationId)
-
-  // TODO make preferences async and more functional
-  const splitButtonEnabled = await Preferences.get<boolean>('sourceControl.splitButtonEnabled')
-  const badgeCount = await SourceControl.getBadgeCount(enabledProviderIds, assetDir, platform, applicationId)
-  const currentBranch = await SourceControl.getCurrentBranch(enabledProviderIds, root, assetDir, platform, applicationId)
   const inputPlaceholder = SourceControlStrings.messageEnterToCommit(currentBranch)
-  const inputBoxHeight = await getInputHeight(
-    inputValue,
-    getInputWidth(width, inputActions),
-    inputFontFamily,
-    inputFontWeight,
-    inputFontSize,
-    inputLetterSpacing,
-    inputLineHeight,
-    inputPadding,
-  )
+  const [displayItems, inputBoxHeight] = await Promise.all([
+    getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode),
+    getInputHeight(inputValue, getInputWidth(width, inputActions), inputFontFamily, inputFontWeight, inputFontSize, inputLetterSpacing, inputLineHeight, inputPadding),
+  ])
   const headerHeight = getHeaderHeight(inputBoxHeight, sourceControlButtons, inputPaddingBlock, buttonBlockHeight)
   const total = displayItems.length
   const contentHeight = total * itemHeight
@@ -110,7 +113,6 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     focusedIndex,
   )
   const finalDeltaY = GetFinalDeltaY.getFinalDeltaY(listHeight, itemHeight, total)
-  const inProgress = await SourceControl.getProgress(enabledProviderIds, assetDir, platform, applicationId)
   return {
     ...state,
     actionsCache,
