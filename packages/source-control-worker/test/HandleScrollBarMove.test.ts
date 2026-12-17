@@ -42,3 +42,13 @@ test('handleScrollBarMove - ignores move when inactive', async () => {
 
   expect(newState).toBe(state)
 })
+
+test('handleScrollBarMove - scrolls to the top when the scroll bar fills the track', async () => {
+  const state: SourceControlState = {
+    ...createScrollState(),
+    deltaY: 100,
+    scrollBarHeight: 450,
+  }
+  const newState = await handleScrollBarMove(state, 300)
+  expect(newState.deltaY).toBe(0)
+})
