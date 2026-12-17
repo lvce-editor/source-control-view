@@ -64,3 +64,24 @@ test('handleGenerateCommitMessage - shows helpful error when provider throws', a
   expect(result.inputMessage).toBe('Failed to generate commit message: provider offline')
   expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
 })
+
+test('handleGenerateCommitMessage - shows generic error for errors without message', async (): Promise<void> => {
+  using _extensionHostMockRpc = ExtensionHost.registerMockRpc({
+    'ExtensionHostSourceControl.generateCommitMessage': async (): Promise<string> => {
+      const error = new Error('provider offline')
+      error.message = ''
+      throw error
+    },
+  })
+  using _extensionManagementMockRpc = ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.activateByEvent': async (): Promise<void> => {},
+    }),
+  )
+  const state: SourceControlState = {
+    ...createDefaultState(),
+    enabledProviderIds: ['test-provider'],
+  }
+  const result = await handleGenerateCommitMessage(state)
+  expect(result.inputMessage).toBe('Failed to generate commit message')
+})
