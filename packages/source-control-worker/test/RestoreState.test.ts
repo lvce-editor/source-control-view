@@ -87,3 +87,25 @@ test('restoreState - preserves the current history when saved state has no histo
   const result = restoreState({}, ['fallback'])
   expect(result.history).toEqual(['fallback'])
 })
+
+test('restoreState - restores the default input value', (): void => {
+  const result = restoreState({ defaultInputValue: 'default message', inputValue: 'default message' })
+  expect(result).toEqual({
+    defaultInputValue: 'default message',
+    history: [],
+    inputValue: 'default message',
+  })
+})
+
+test('restoreState - ignores a default input value that is not a string', (): void => {
+  const result = restoreState({ defaultInputValue: 1, inputValue: 'message' })
+  expect(result).toEqual({
+    history: [],
+    inputValue: 'message',
+  })
+})
+
+test('restoreState - discards invalid history', (): void => {
+  expect(restoreState({ history: ['a', 1] }, ['fallback']).history).toEqual([])
+  expect(restoreState({ history: 'a' }, ['fallback']).history).toEqual([])
+})

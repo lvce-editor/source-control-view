@@ -20,3 +20,11 @@ test('readFile supports legacy desktop views without an application id', async (
   expect(await readFile('test.txt', 'utf8', undefined)).toBe('test content')
   expect(mockRpc.invocations).toEqual([['FileSystem.readFile', 'test.txt']])
 })
+
+test('readFile uses utf8 by default', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.readFile': async (): Promise<string> => 'test content',
+  })
+  expect(await readFile('test.txt', undefined, undefined)).toBe('test content')
+  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', 'test.txt']])
+})

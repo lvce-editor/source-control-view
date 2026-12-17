@@ -201,6 +201,52 @@ test('loadContent - with enabled providers', async (): Promise<void> => {
   expect(result.showGenerateCommitMessageButton).toBe(false)
 })
 
+test('loadContent - issues independent requests concurrently', async (): Promise<void> => {
+  const started: string[] = []
+  const { promise: gate, resolve: release } = Promise.withResolvers<void>()
+  const gated = (name: string, value: unknown) => async (): Promise<unknown> => {
+    started.push(name)
+    await gate
+    return value
+  }
+  const commandMap = {
+    'ExtensionHostSourceControl.getDefaultCommitMessage': gated('getDefaultCommitMessage', "Merge branch 'feature' into main"),
+    'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
+    'ExtensionHostSourceControl.getGroups': gated('getGroups', []),
+    'Extensions.activateByEvent': async (): Promise<void> => {},
+    // getIconDefinitions reads extensions first, so gate that read to observe its in-flight request.
+    'Extensions.getAllExtensions': gated('Extensions.getAllExtensions', []),
+    'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
+    'Preferences.get': gated('Preferences.get', false),
+    'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
+  }
+  ExtensionHost.registerMockRpc(commandMap)
+  ExtensionManagementWorker.registerMockRpc(withApplicationRouting(commandMap))
+  IconThemeWorker.registerMockRpc(commandMap)
+  RendererWorker.registerMockRpc(commandMap)
+  TextMeasurementWorker.registerMockRpc(commandMap)
+
+  const state: SourceControlState = {
+    ...createDefaultState(),
+    workspaceUri: '/test/workspace',
+  }
+  const resultPromise = loadContent(state, {})
+  // Bounded microtask drain until every required request has started. A sequential implementation starts only one of them and fails below instead of hanging.
+  const requiredStarts = ['getDefaultCommitMessage', 'getGroups', 'Extensions.getAllExtensions', 'Preferences.get']
+  for (let i = 0; i < 1000 && requiredStarts.some((name) => !started.includes(name)); i++) {
+    await Promise.resolve()
+  }
+  const startedBeforeRelease = [...started]
+  release()
+  const result = await resultPromise
+
+  expect(startedBeforeRelease).toEqual(
+    expect.arrayContaining(['getDefaultCommitMessage', 'getGroups', 'Extensions.getAllExtensions', 'Preferences.get']),
+  )
+  expect(result.inputValue).toBe("Merge branch 'feature' into main")
+  expect(result.providerUnavailableMessage).toBe('')
+})
+
 test('loadContent - uses short paths for packaged builtin git decoration icons', async (): Promise<void> => {
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],

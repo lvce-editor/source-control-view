@@ -105,3 +105,64 @@ test('handleWorkspaceRefresh keeps the lightweight refresh when an active provid
 
   expect(result.enabledProviderIds).toBe(enabledProviderIds)
 })
+
+const registerProviderMocks = (providerIds: readonly string[]): Disposable[] => {
+  const rendererCommandMap = {
+    'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
+    'Preferences.get': async (): Promise<boolean> => false,
+    'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
+  }
+  return [
+    ExtensionHost.registerMockRpc({
+      'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => providerIds,
+      'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({
+        showGenerateCommitMessageButton: false,
+      }),
+      'ExtensionHostSourceControl.getGroups': async (): Promise<readonly never[]> => [],
+      'ExtensionHostSourceControl.getIconDefinitions': async (): Promise<readonly string[]> => [],
+    }),
+    ExtensionManagementWorker.registerMockRpc(
+      withApplicationRouting({
+        'Extensions.activateByEvent': async (): Promise<void> => {},
+        'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
+      }),
+    ),
+    IconThemeWorker.registerMockRpc(rendererCommandMap),
+    RendererWorker.registerMockRpc(rendererCommandMap),
+    TextMeasurementWorker.registerMockRpc(rendererCommandMap),
+  ]
+}
+
+test('handleWorkspaceRefresh reloads when a provider is added', async (): Promise<void> => {
+  const mocks = registerProviderMocks(['git', 'hg'])
+  try {
+    const state: SourceControlState = {
+      ...createDefaultState(),
+      enabledProviderIds: ['git'],
+      workspaceUri: '/test',
+    }
+    const result = await handleWorkspaceRefresh(state)
+    expect(result.enabledProviderIds).toEqual(['git', 'hg'])
+  } finally {
+    for (const mock of mocks) {
+      mock[Symbol.dispose]()
+    }
+  }
+})
+
+test('handleWorkspaceRefresh reloads when a provider is replaced', async (): Promise<void> => {
+  const mocks = registerProviderMocks(['hg'])
+  try {
+    const state: SourceControlState = {
+      ...createDefaultState(),
+      enabledProviderIds: ['git'],
+      workspaceUri: '/test',
+    }
+    const result = await handleWorkspaceRefresh(state)
+    expect(result.enabledProviderIds).toEqual(['hg'])
+  } finally {
+    for (const mock of mocks) {
+      mock[Symbol.dispose]()
+    }
+  }
+})
