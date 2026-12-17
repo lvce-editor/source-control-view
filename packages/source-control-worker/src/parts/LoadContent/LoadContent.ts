@@ -44,12 +44,14 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     selectedItem,
     viewMode,
     width,
-    workspaceUri,
+    workspaceUri = '',
   } = state
-  const root = workspaceUri || ''
+  const root = workspaceUri
   const scheme = GetProtocol.getProtocol(root)
   const { defaultInputValue: restoredDefaultInputValue, history, inputValue: restoredInputValue } = restoreState(savedState, currentHistory)
-  const hasSavedInputValue = Boolean(savedState && typeof savedState === 'object' && 'inputValue' in savedState && typeof savedState.inputValue === 'string')
+  const hasSavedInputValue = Boolean(
+    savedState && typeof savedState === 'object' && 'inputValue' in savedState && typeof savedState.inputValue === 'string',
+  )
   const hasSavedDefaultInputValue = Boolean(
     savedState && typeof savedState === 'object' && 'defaultInputValue' in savedState && typeof savedState.defaultInputValue === 'string',
   )
@@ -72,7 +74,9 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   ] = await Promise.all([
     SourceControl.getDefaultCommitMessage(enabledProviderIds, root, assetDir, platform, applicationId),
     enabledProviderIds.length === 0 ? getSourceControlEmptyState(root, assetDir, platform, applicationId) : { actions: [], message: '' },
-    enabledProviderIds.length === 0 ? false : SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId),
+    enabledProviderIds.length === 0
+      ? false
+      : SourceControl.getShowGenerateCommitMessageButton(enabledProviderIds[0], assetDir, platform, applicationId),
     SourceControl.getIconDefinitions(enabledProviderIds, assetDir, platform, applicationId),
     getGroups(enabledProviderIds, root, assetDir, platform, applicationId),
     enabledProviderIds.length === 0 ? Object.create(null) : requestSourceActions(assetDir, platform, applicationId),
@@ -92,7 +96,16 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   const inputPlaceholder = SourceControlStrings.messageEnterToCommit(currentBranch)
   const [displayItems, inputBoxHeight] = await Promise.all([
     getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode),
-    getInputHeight(inputValue, getInputWidth(width, inputActions), inputFontFamily, inputFontWeight, inputFontSize, inputLetterSpacing, inputLineHeight, inputPadding),
+    getInputHeight(
+      inputValue,
+      getInputWidth(width, inputActions),
+      inputFontFamily,
+      inputFontWeight,
+      inputFontSize,
+      inputLetterSpacing,
+      inputLineHeight,
+      inputPadding,
+    ),
   ])
   const headerHeight = getHeaderHeight(inputBoxHeight, sourceControlButtons, inputPaddingBlock, buttonBlockHeight)
   const total = displayItems.length

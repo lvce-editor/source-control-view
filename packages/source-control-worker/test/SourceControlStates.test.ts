@@ -1,7 +1,11 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { SourceControlState } from '../src/parts/SourceControlState/SourceControlState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as SourceControlStates from '../src/parts/SourceControlStates/SourceControlStates.ts'
+
+beforeEach(() => {
+  SourceControlStates.clear()
+})
 
 test('a pending command cannot overwrite a newer progress notification', async () => {
   const state = { ...createDefaultState(), id: 701 }

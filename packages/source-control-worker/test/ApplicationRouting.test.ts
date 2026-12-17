@@ -47,8 +47,12 @@ test('icon definitions come from the owning application manifest', async (): Pro
       { id: 'test.sample', 'source-control-icons': ['icons/modified.svg'], uri: `https://example.com/${applicationId}/` },
     ],
   })
-  expect(await SourceControl.getIconDefinitions(['sample'], '/assets', PlatformType.Web, 'source')).toEqual(['https://example.com/source/icons/modified.svg'])
-  expect(await SourceControl.getIconDefinitions(['sample'], '/assets', PlatformType.Web, 'preview')).toEqual(['https://example.com/preview/icons/modified.svg'])
+  expect(await SourceControl.getIconDefinitions(['sample'], '/assets', PlatformType.Web, 'source')).toEqual([
+    'https://example.com/source/icons/modified.svg',
+  ])
+  expect(await SourceControl.getIconDefinitions(['sample'], '/assets', PlatformType.Web, 'preview')).toEqual([
+    'https://example.com/preview/icons/modified.svg',
+  ])
 })
 
 test('file reads explicitly select the owning application', async (): Promise<void> => {

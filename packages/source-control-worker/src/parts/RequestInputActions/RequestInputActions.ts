@@ -10,7 +10,14 @@ export const requestInputActions = async (assetDir: string, platform: number, ap
       continue
     }
     for (const action of contributed) {
-      if (action && typeof action.command === 'string' && action.command && typeof action.label === 'string' && action.label && typeof action.icon === 'string') {
+      if (
+        action &&
+        typeof action.command === 'string' &&
+        action.command &&
+        typeof action.label === 'string' &&
+        action.label &&
+        typeof action.icon === 'string'
+      ) {
         actions.push({ command: action.command, icon: action.icon, label: action.label })
       }
     }

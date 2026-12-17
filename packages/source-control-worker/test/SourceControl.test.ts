@@ -98,7 +98,8 @@ test('getChangedFiles should call ExtensionHostSourceControl.getChangedFiles', a
 
 test('getCurrentBranch should return the first available provider branch', async (): Promise<void> => {
   const extensionHostMockRpc = ExtensionHost.registerMockRpc({
-    'ExtensionHostSourceControl.getCurrentBranch': async (providerId: string): Promise<string | undefined> => (providerId === 'git' ? 'main' : undefined),
+    'ExtensionHostSourceControl.getCurrentBranch': async (providerId: string): Promise<string | undefined> =>
+      providerId === 'git' ? 'main' : undefined,
   })
   ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
@@ -343,23 +344,26 @@ test.each([
     platform: 2,
     uri: 'file:///usr/lib/lvce/extensions/builtin.git',
   },
-])('getIconDefinitions $description', async (testCase: Readonly<{ description: string; expected: string; platform: number; uri: string }>): Promise<void> => {
-  const { expected, platform, uri } = testCase
-  ExtensionManagementWorker.registerMockRpc(
-    withApplicationRouting({
-      'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
-        {
-          id: 'builtin.git',
-          'source-control-icons': ['./icons/dark/status-deleted.svg'],
-          uri,
-        },
-      ],
-    }),
-  )
+])(
+  'getIconDefinitions $description',
+  async (testCase: Readonly<{ description: string; expected: string; platform: number; uri: string }>): Promise<void> => {
+    const { expected, platform, uri } = testCase
+    ExtensionManagementWorker.registerMockRpc(
+      withApplicationRouting({
+        'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
+          {
+            id: 'builtin.git',
+            'source-control-icons': ['./icons/dark/status-deleted.svg'],
+            uri,
+          },
+        ],
+      }),
+    )
 
-  const result = await SourceControl.getIconDefinitions(['git'], '/assets', platform, '')
-  expect(result).toEqual([expected])
-})
+    const result = await SourceControl.getIconDefinitions(['git'], '/assets', platform, '')
+    expect(result).toEqual([expected])
+  },
+)
 
 test('getIconDefinitions should use the asset dir for packaged builtin git icons', async (): Promise<void> => {
   ExtensionManagementWorker.registerMockRpc(

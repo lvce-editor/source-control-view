@@ -62,5 +62,7 @@ test('showContextMenu - uses the given position and an empty uri for group rows'
   })
   MenuWorker.set(mockRpc)
   await showContextMenu(createState(), 0, 30, 40)
-  expect(mockRpc.invocations).toEqual([['Menu.show2', 7, MenuEntryId.SourceControl, 30, 40, { index: 0, menuId: MenuEntryId.SourceControl, uri: '' }]])
+  expect(mockRpc.invocations).toEqual([
+    ['Menu.show2', 7, MenuEntryId.SourceControl, 30, 40, { index: 0, menuId: MenuEntryId.SourceControl, uri: '' }],
+  ])
 })

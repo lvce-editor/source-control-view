@@ -86,7 +86,12 @@ test('applyRender - returns multiple commands for multiple diff types', (): void
     visibleItems: [],
   }
 
-  const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderItems, DiffType.RenderValue, DiffType.RenderCss, DiffType.RenderFocusContext])
+  const result = ApplyRender.applyRender(oldState, newState, [
+    DiffType.RenderItems,
+    DiffType.RenderValue,
+    DiffType.RenderCss,
+    DiffType.RenderFocusContext,
+  ])
 
   expect(result).toHaveLength(4)
   expect(result[0]).toEqual([ViewletCommand.SetDom2, 5, expect.any(Object)])

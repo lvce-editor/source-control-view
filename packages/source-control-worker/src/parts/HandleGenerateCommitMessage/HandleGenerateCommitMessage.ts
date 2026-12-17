@@ -27,6 +27,7 @@ export const handleGenerateCommitMessage = async (state: SourceControlState): Pr
     }
   } catch (error) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- SourceControlStates.wrapCommand applies only the changed fields onto the latest state.
       ...state,
       inputMessage: toErrorMessage(error),
     }

@@ -6,12 +6,12 @@ import { getCommandIds } from '../src/parts/SourceControlStates/SourceControlSta
 
 test('main calls listen', async () => {
   RendererWorker.registerMockRpc(CommandMap.commandMap)
-  await expect(Main.main()).rejects.toThrow()
+  await expect(Main.main()).rejects.toThrow('module is not in web worker scope')
   const commandIds = getCommandIds()
   expect(commandIds.length).toBeGreaterThan(0)
 })
 
 test('handles listen error', async () => {
   RendererWorker.registerMockRpc(CommandMap.commandMap)
-  await expect(Main.main()).rejects.toThrow()
+  await expect(Main.main()).rejects.toThrow('module is not in web worker scope')
 })

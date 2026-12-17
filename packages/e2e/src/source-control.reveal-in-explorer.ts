@@ -15,6 +15,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(changedFile).toBeVisible()
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Source Control.revealInExplorer', `${tmpDir}/test.css`)
   await new Promise((resolve) => setTimeout(resolve, 2000))
 

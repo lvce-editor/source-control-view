@@ -1,8 +1,12 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getComponentState } from '../src/parts/GetComponentState/GetComponentState.ts'
 import { setComponentState } from '../src/parts/SetComponentState/SetComponentState.ts'
 import * as SourceControlStates from '../src/parts/SourceControlStates/SourceControlStates.ts'
+
+beforeEach(() => {
+  SourceControlStates.clear()
+})
 
 test('gets and sets the live component state', async () => {
   const id = 101

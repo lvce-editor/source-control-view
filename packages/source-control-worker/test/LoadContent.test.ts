@@ -167,7 +167,9 @@ test('loadContent - preserves a saved empty input instead of restoring a stale d
 test('loadContent - with enabled providers', async (): Promise<void> => {
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({ showGenerateCommitMessageButton: false }),
+    'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({
+      showGenerateCommitMessageButton: false,
+    }),
     'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
     'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [
@@ -238,7 +240,9 @@ test('loadContent - issues independent requests concurrently', async (): Promise
   release()
   const result = await resultPromise
 
-  expect(startedBeforeRelease).toEqual(expect.arrayContaining(['getDefaultCommitMessage', 'getGroups', 'Extensions.getAllExtensions', 'Preferences.get']))
+  expect(startedBeforeRelease).toEqual(
+    expect.arrayContaining(['getDefaultCommitMessage', 'getGroups', 'Extensions.getAllExtensions', 'Preferences.get']),
+  )
   expect(result.inputValue).toBe("Merge branch 'feature' into main")
   expect(result.providerUnavailableMessage).toBe('')
 })
@@ -246,7 +250,9 @@ test('loadContent - issues independent requests concurrently', async (): Promise
 test('loadContent - uses short paths for packaged builtin git decoration icons', async (): Promise<void> => {
   const commandMap = {
     'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
-    'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({ showGenerateCommitMessageButton: false }),
+    'ExtensionHostSourceControl.getFeatures': async (): Promise<{ showGenerateCommitMessageButton: boolean }> => ({
+      showGenerateCommitMessageButton: false,
+    }),
     'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
     'Extensions.activateByEvent': async (): Promise<void> => {},
     'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [

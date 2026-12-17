@@ -8,7 +8,11 @@ export const handleSourceControlProgressChange = SourceControlStates.wrapAsyncCo
   }))
   const inProgress = await SourceControl.getProgress(enabledProviderIds, assetDir, platform, applicationId)
   await context.updateState((current) => {
-    if (current.progressRequestId !== progressRequestId || current.workspaceUri !== workspaceUri || current.enabledProviderIds !== enabledProviderIds) {
+    if (
+      current.progressRequestId !== progressRequestId ||
+      current.workspaceUri !== workspaceUri ||
+      current.enabledProviderIds !== enabledProviderIds
+    ) {
       return current
     }
     return { ...current, inProgress }

@@ -11,10 +11,11 @@ export const getMenuEntries2 = (state: SourceControlState, props: ContextMenuPro
     return getMenuEntriesMoreActions(state)
   }
   const { actionsCache, items, platform } = state
-  const item = items[props.index]
-  if (!item) {
+  const { index } = props
+  if (index < 0 || index >= items.length) {
     return []
   }
+  const item = items[index]
   const entries = item.type === DirentType.File ? getMenuEntries(props.uri, platform !== PlatformType.Web) : []
   const actions = actionsCache[getContextId(item.groupId, item.type, item.directory)] || []
   const contributed = actions

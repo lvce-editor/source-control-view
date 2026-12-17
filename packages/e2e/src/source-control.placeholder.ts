@@ -22,6 +22,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
 
   await SourceControl.handleInput('typed message')
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.checkout', 'feature/test')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Layout.handleWorkspaceRefresh')
 
   await expect(input).toHaveAttribute(`placeholder`, `Message (Enter) to commit on 'feature/test'`)

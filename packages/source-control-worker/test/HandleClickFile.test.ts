@@ -35,7 +35,12 @@ test.each([
     expect(result).toBe(state)
     expect(extensionRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/index.ts']])
     expect(rendererRpc.invocations).toContainEqual(['Application.execute', '', 'FileSystem.readFile', '/workspace/src/index.ts'])
-    expect(rendererRpc.invocations.at(-1)).toEqual(['Application.execute', '', 'Main.openUri', { uri: `${protocol}://data://old content<->/workspace/src/index.ts` }])
+    expect(rendererRpc.invocations.at(-1)).toEqual([
+      'Application.execute',
+      '',
+      'Main.openUri',
+      { uri: `${protocol}://data://old content<->/workspace/src/index.ts` },
+    ])
   },
 )
 

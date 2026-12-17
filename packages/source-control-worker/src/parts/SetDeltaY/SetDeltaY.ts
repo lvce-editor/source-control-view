@@ -21,6 +21,7 @@ export const setDeltaY = async (state: SourceControlState, newDeltaY: number): P
     focusedIndex,
   )
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- SourceControlStates.wrapCommand applies only the changed fields onto the latest state.
     ...state,
     deltaY: normalizedDeltaY,
     fileIconCache: newFileIconCache,

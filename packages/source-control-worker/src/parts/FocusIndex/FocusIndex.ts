@@ -4,7 +4,18 @@ import { selectIndex } from '../SelectIndex/SelectIndex.ts'
 import { setDeltaY } from '../SetDeltaY/SetDeltaY.ts'
 
 const focusIndex = async (state: SourceControlState, index: number): Promise<SourceControlState> => {
-  const { actionsCache, fileIconCache, focusedIndex: currentFocusedIndex, headerHeight, height, itemHeight, items, maxLineY, minLineY, selectedItem } = state
+  const {
+    actionsCache,
+    fileIconCache,
+    focusedIndex: currentFocusedIndex,
+    headerHeight,
+    height,
+    itemHeight,
+    items,
+    maxLineY,
+    minLineY,
+    selectedItem,
+  } = state
   const lastIndex = items.length - 1
   if (lastIndex < 0) {
     return state

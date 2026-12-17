@@ -3,7 +3,13 @@ import type { Group } from '../Group/Group.ts'
 import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 import * as ExtensionHostCommandType from '../ExtensionHostCommandType/ExtensionHostCommandType.ts'
 
-export const acceptInput = async (providerId: string, text: string, assetDir: string, platform: number, applicationId: string): Promise<boolean | void> => {
+export const acceptInput = async (
+  providerId: string,
+  text: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<boolean | void> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,
@@ -49,7 +55,13 @@ export const getChangedFiles = (providerId: string, assetDir: string, platform: 
   })
 }
 
-export const getCurrentBranch = (providerId: string, path: string, assetDir: string, platform: number, applicationId: string): Promise<string | undefined> => {
+export const getCurrentBranch = (
+  providerId: string,
+  path: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<string | undefined> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,
@@ -60,7 +72,13 @@ export const getCurrentBranch = (providerId: string, path: string, assetDir: str
   })
 }
 
-export const getDefaultCommitMessage = (providerId: string, path: string, assetDir: string, platform: number, applicationId: string): Promise<string | undefined> => {
+export const getDefaultCommitMessage = (
+  providerId: string,
+  path: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<string | undefined> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,
@@ -114,7 +132,13 @@ export const getGroups = (providerId: string, path: string, assetDir: string, pl
   })
 }
 
-export const getEnabledProviderIds = (scheme: string, root: string, assetDir: string, platform: number, applicationId: string): Promise<readonly string[]> => {
+export const getEnabledProviderIds = (
+  scheme: string,
+  root: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<readonly string[]> => {
   return ExecuteProvider.executeProvider({
     applicationId,
     assetDir,

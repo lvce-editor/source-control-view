@@ -2,7 +2,6 @@ import { test, expect } from '@jest/globals'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { getSplitButtonVirtualDom } from '../src/parts/GetSplitButtonVirtualDom/GetSplitButtonVirtualDom.ts'
-import * as MergeClassNames from '../src/parts/MergeClassNames/MergeClassNames.ts'
 
 test('getSourceControlItemsVirtualDom - with items', () => {
   const splitButtonEnabled = true
@@ -58,14 +57,14 @@ test('getSplitButtonVirtualDom - verifies className merging for SplitButton (lin
   const splitButtonEnabled = true
   const hasItems = true
   const result = getSplitButtonVirtualDom(hasItems, splitButtonEnabled, 'Commit')
-  expect(result[0].className).toBe(MergeClassNames.mergeClassNames(ClassNames.SplitButton, hasItems ? '' : ClassNames.SplitButtonDisabled))
+  expect(result[0].className).toBe(ClassNames.SplitButton)
 })
 
 test('getSplitButtonVirtualDom - verifies className merging for SplitButtonContent (line 19)', (): void => {
   const splitButtonEnabled = true
   const hasItems = true
   const result = getSplitButtonVirtualDom(hasItems, splitButtonEnabled, 'Commit')
-  expect(result[1].className).toBe(MergeClassNames.mergeClassNames(ClassNames.SplitButtonContent, hasItems ? '' : ClassNames.SplitButtonContentDisabled))
+  expect(result[1].className).toBe(ClassNames.SplitButtonContent)
 })
 
 test('getSplitButtonVirtualDom - verifies SplitButtonSeparator structure (lines 25-27)', (): void => {
@@ -83,5 +82,5 @@ test('getSplitButtonVirtualDom - verifies className merging for SplitButtonDropD
   const splitButtonEnabled = true
   const hasItems = true
   const result = getSplitButtonVirtualDom(hasItems, splitButtonEnabled, 'Commit')
-  expect(result[4].className).toBe(MergeClassNames.mergeClassNames(ClassNames.SplitButtonDropDown, hasItems ? '' : ClassNames.SplitButtonDropDownDisabled))
+  expect(result[4].className).toBe(ClassNames.SplitButtonDropDown)
 })

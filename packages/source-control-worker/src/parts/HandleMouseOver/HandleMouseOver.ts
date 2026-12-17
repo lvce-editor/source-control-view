@@ -2,8 +2,7 @@ import type { SourceControlState } from '../SourceControlState/SourceControlStat
 
 export const handleMouseOver = async (state: SourceControlState, index: number): Promise<SourceControlState> => {
   const { items } = state
-  const item = items[index]
-  if (!item) {
+  if (index < 0 || index >= items.length) {
     return state
   }
   return {

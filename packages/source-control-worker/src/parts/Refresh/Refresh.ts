@@ -60,6 +60,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
   const currentBranch = await SourceControl.getCurrentBranch(enabledProviderIds, root, assetDir, platform, applicationId)
   const inputPlaceholder = SourceControlStrings.messageEnterToCommit(currentBranch)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- SourceControlStates.wrapCommand applies only the changed fields onto the latest state.
     ...state,
     actionsCache,
     allGroups,

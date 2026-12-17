@@ -3,7 +3,11 @@ import { join } from 'node:path'
 import { build } from 'esbuild'
 import { root } from './root.ts'
 
-const sourceControlFixtures = ['sample-source-control-provider', 'sample-source-control-provider-load-error', 'sample-source-control-provider-stage-error']
+const sourceControlFixtures = [
+  'sample-source-control-provider',
+  'sample-source-control-provider-load-error',
+  'sample-source-control-provider-stage-error',
+]
 const bundledFixtureEntryPoint = 'dist/index.js'
 
 await Promise.all(

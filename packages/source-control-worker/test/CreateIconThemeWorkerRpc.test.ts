@@ -22,7 +22,10 @@ test('connects lazily and shares the connection between concurrent requests', as
 
   expect(sendPort).not.toHaveBeenCalled()
   try {
-    await expect(Promise.all([rpc.getIcons([{ name: 'file.ts', type: 1 }]), rpc.getIcons([{ name: 'src', type: 2 }])])).resolves.toEqual([['file.ts.svg'], ['src.svg']])
+    await expect(Promise.all([rpc.getIcons([{ name: 'file.ts', type: 1 }]), rpc.getIcons([{ name: 'src', type: 2 }])])).resolves.toEqual([
+      ['file.ts.svg'],
+      ['src.svg'],
+    ])
     await expect(rpc.getIcons([{ name: 'other.ts', type: 1 }])).resolves.toEqual(['other.ts.svg'])
     expect(sendPort).toHaveBeenCalledTimes(1)
     expect(getIcons).toHaveBeenCalledTimes(3)

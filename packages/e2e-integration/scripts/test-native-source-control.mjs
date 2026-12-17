@@ -65,7 +65,9 @@ export const test = async ({ page }) => {
       layoutState.restore = true
       renderedState.restore = true
     })
-    const entry = await page.locator('script[type="module"][src]').evaluateAll((scripts) => scripts.find((script) => script.src.includes('rendererProcessMain')).src)
+    const entry = await page
+      .locator('script[type="module"][src]')
+      .evaluateAll((scripts) => scripts.find((script) => script.src.includes('rendererProcessMain')).src)
     const execute = (method, ...params) =>
       page.evaluate(async ({ entry, method, params }) => (await import(entry)).executeCommand(method, ...params), { entry, method, params })
     const source = page.locator('.SourceControl')
@@ -86,7 +88,10 @@ export const test = async ({ page }) => {
     assert.ok(box)
     await page.mouse.move(box.x + 30, box.y + 200)
     await page.mouse.wheel(0, 200)
-    await page.waitForFunction((previous) => getComputedStyle(document.querySelector('.SourceControl .ScrollBarThumb')).translate !== previous, before)
+    await page.waitForFunction(
+      (previous) => getComputedStyle(document.querySelector('.SourceControl .ScrollBarThumb')).translate !== previous,
+      before,
+    )
     const after = await thumb.evaluate((element) => getComputedStyle(element).translate)
     await page.mouse.wheel(0, -20000)
     stage = 'context menu'

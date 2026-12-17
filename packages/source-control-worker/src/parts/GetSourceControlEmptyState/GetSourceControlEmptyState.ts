@@ -1,4 +1,4 @@
-import { getExtensions, type ExtensionMetadata } from '../ExtensionMeta/ExtensionMeta.ts'
+import { getExtensions, type ExtensionMetadata, type MaybeExtensionMetadata } from '../ExtensionMeta/ExtensionMeta.ts'
 import { getProtocol } from '../GetProtocol/GetProtocol.ts'
 import * as SourceControlStrings from '../SourceControlStrings/SourceControlStrings.ts'
 
@@ -12,11 +12,11 @@ interface EmptyState {
   readonly message: string
 }
 
-const hasSourceControlActivation = (extension: ExtensionMetadata): boolean =>
+const hasSourceControlActivation = (extension: MaybeExtensionMetadata): boolean =>
   Array.isArray(extension?.activation) &&
   extension.activation.some((event: unknown) => typeof event === 'string' && (event === 'onSourceControl' || event.startsWith('onSourceControl:')))
 
-const isSourceControlExtension = (extension: ExtensionMetadata): boolean =>
+const isSourceControlExtension = (extension: MaybeExtensionMetadata): extension is ExtensionMetadata =>
   Boolean(extension?.sourceControl || extension?.sourceControlEmptyAction) || hasSourceControlActivation(extension)
 
 const getActions = (extensions: readonly ExtensionMetadata[], scheme: string): readonly EmptyAction[] => {
@@ -41,7 +41,12 @@ const getActions = (extensions: readonly ExtensionMetadata[], scheme: string): r
   return actions.values().toArray()
 }
 
-export const getSourceControlEmptyState = async (workspaceUri: string, assetDir: string, platform: number, applicationId: string): Promise<EmptyState> => {
+export const getSourceControlEmptyState = async (
+  workspaceUri: string,
+  assetDir: string,
+  platform: number,
+  applicationId: string,
+): Promise<EmptyState> => {
   if (!workspaceUri) {
     return { actions: [], message: SourceControlStrings.noWorkspaceOpen() }
   }

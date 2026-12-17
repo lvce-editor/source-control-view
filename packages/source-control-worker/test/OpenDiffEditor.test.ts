@@ -16,7 +16,9 @@ test.each([
 
   await openDiffEditor('original content', '/workspace/file.ts', width, 800, '')
 
-  expect(rpc.invocations).toEqual([['Application.execute', '', 'Main.openUri', { uri: `${protocol}://data://original content<->/workspace/file.ts` }]])
+  expect(rpc.invocations).toEqual([
+    ['Application.execute', '', 'Main.openUri', { uri: `${protocol}://data://original content<->/workspace/file.ts` }],
+  ])
 })
 
 test('openDiffEditor targets the originating application', async (): Promise<void> => {

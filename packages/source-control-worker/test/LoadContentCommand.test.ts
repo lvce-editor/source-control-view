@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { InputSource } from '@lvce-editor/constants'
 import { ExtensionHost, ExtensionManagementWorker, IconThemeWorker, RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -6,6 +6,10 @@ import { loadContentCommand } from '../src/parts/LoadContentCommand/LoadContentC
 import { setComponentState } from '../src/parts/SetComponentState/SetComponentState.ts'
 import * as SourceControlStates from '../src/parts/SourceControlStates/SourceControlStates.ts'
 import { withApplicationRouting } from './test-util/WithApplicationRouting.ts'
+
+beforeEach(() => {
+  SourceControlStates.clear()
+})
 
 const registerProviders = (getEnabledProviderIds: () => Promise<readonly string[]>): void => {
   const commandMap = {
@@ -77,7 +81,12 @@ test('an extension reload does not overwrite a newer live component state edit',
     started.resolve()
     return providers.promise
   })
-  const state = { ...createDefaultState(), id: 4, providerUnavailableMessage: 'No source control extensions are installed.', workspaceUri: '/test/workspace' }
+  const state = {
+    ...createDefaultState(),
+    id: 4,
+    providerUnavailableMessage: 'No source control extensions are installed.',
+    workspaceUri: '/test/workspace',
+  }
   SourceControlStates.set(4, state, state)
   const pending = loadContentCommand(4, undefined)
   await started.promise

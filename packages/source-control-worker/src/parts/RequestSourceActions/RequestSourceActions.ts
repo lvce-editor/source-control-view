@@ -13,7 +13,9 @@ export const requestSourceActions = async (assetDir = '', platform = 0, applicat
       ([, value]: readonly [string, unknown]) => Array.isArray(value),
     )
     for (const [key, value] of sourceControlActions) {
-      const actions = (value as readonly ActionButton[]).filter((action) => action && typeof action.command === 'string' && typeof action.label === 'string')
+      const actions = (value as readonly (ActionButton | null | undefined)[]).filter(
+        (action): action is ActionButton => Boolean(action) && typeof action?.command === 'string' && typeof action.label === 'string',
+      )
       newCache[key] = [...(newCache[key] || []), ...actions]
     }
   }

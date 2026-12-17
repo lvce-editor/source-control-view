@@ -14,6 +14,7 @@ export const updateIcons = async (state: SourceControlState): Promise<SourceCont
     focusedIndex,
   )
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- SourceControlStates.wrapCommand applies only the changed fields onto the latest state.
     ...state,
     fileIconCache,
     indents: getIndents(indents, visibleItems),

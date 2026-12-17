@@ -30,9 +30,17 @@ test('open file targets the owning application', async () => {
 })
 
 test.each([
-  { name: 'open file escapes filesystem paths when converting to a file uri', value: '/workspace/test file #1.css', value2: 'file:///workspace/test%20file%20%231.css' },
+  {
+    name: 'open file escapes filesystem paths when converting to a file uri',
+    value: '/workspace/test file #1.css',
+    value2: 'file:///workspace/test%20file%20%231.css',
+  },
   { name: 'open file preserves existing uris', value: 'file:///workspace/test.css', value2: 'file:///workspace/test.css' },
-  { name: 'open file converts Windows filesystem paths to file uris', value: 'C:\\workspace\\test file.css', value2: 'file:///C:/workspace/test%20file.css' },
+  {
+    name: 'open file converts Windows filesystem paths to file uris',
+    value: 'C:\\workspace\\test file.css',
+    value2: 'file:///C:/workspace/test%20file.css',
+  },
 ] as const)('$name', async ({ value, value2 }) => {
   using rpc = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
   const state = { ...createDefaultState(), applicationId: 'preview' }
@@ -50,7 +58,13 @@ test('open HEAD uses original provider contents and application routing', async 
   using renderer = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
   const state = { ...createDefaultState(), applicationId: 'preview', enabledProviderIds: ['git'], items: [item], root: '/workspace' }
   expect(await openFileHead(state, '/workspace/test.css')).toBe(state)
-  expect(extension.invocations.at(-1)).toEqual(['Extensions.invokeForApplication', 'preview', 'ExtensionHostSourceControl.getFileBefore', 'git', 'test.css'])
+  expect(extension.invocations.at(-1)).toEqual([
+    'Extensions.invokeForApplication',
+    'preview',
+    'ExtensionHostSourceControl.getFileBefore',
+    'git',
+    'test.css',
+  ])
   expect(renderer.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'data://original contents' }]])
 })
 

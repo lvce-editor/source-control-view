@@ -59,7 +59,9 @@ test('handleWorkspaceRefresh should update empty actions when no provider is ava
   using _activationRpc = ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
       'Extensions.activateByEvent': async (): Promise<void> => {},
-      'Extensions.getAllExtensions': async () => [{ sourceControlEmptyAction: { command: 'scm.init', label: 'Initialize Repository', schemes: ['file'] } }],
+      'Extensions.getAllExtensions': async () => [
+        { sourceControlEmptyAction: { command: 'scm.init', label: 'Initialize Repository', schemes: ['file'] } },
+      ],
     }),
   )
   const rendererCommandMap = {
