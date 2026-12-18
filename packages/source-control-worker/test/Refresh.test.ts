@@ -26,6 +26,7 @@ test('refresh should update state with groups and visible items', async (): Prom
     allGroups: [],
     finalDeltaY: 0,
     gitRoot: '',
+    groupsRequestId: expect.any(Number),
     inputPlaceholder: 'Message (Enter) to commit',
     items: [],
     maxLineY: 0,

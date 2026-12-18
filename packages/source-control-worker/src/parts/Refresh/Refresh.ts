@@ -34,7 +34,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     splitButtonEnabled,
     viewMode,
   } = state
-  const { allGroups, gitRoot } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)
+  const { allGroups, gitRoot, groupsRequestId } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)
   const expandedGroups = restoreExpandedGroups(allGroups)
   const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
   const fileKeys = new Set<string>()
@@ -79,6 +79,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     fileIconCache: newFileIconCache,
     finalDeltaY,
     gitRoot,
+    groupsRequestId,
     indents: getIndents(indents, visibleItems),
     inProgress,
     inputPlaceholder,

@@ -1,0 +1,8 @@
+{
+  "id": "builtin.sample-source-control-unregistered-provider",
+  "name": "Sample Source Control Unregistered Provider",
+  "browser": "src/index.ts",
+  "isolated": true,
+  "activation": ["onSourceControl", "onSourceControl:file", "onSourceControl:memfs"],
+  "sourceControlProviders": [{ "id": "unregistered" }]
+}

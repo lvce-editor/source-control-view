@@ -1,6 +1,7 @@
 export const OpenChanges = 'Open Changes'
 export const OpenFile = 'Open File'
 export const OpenFileHead = 'Open File (HEAD)'
+export const HeadVersionNotAvailable = 'HEAD version of "{PH1}" is not available.'
 export const DiscardChanges = 'Discard Changes'
 export const StageChanges = 'Stage Changes'
 export const AddToGitignore = 'Add to gitignore'

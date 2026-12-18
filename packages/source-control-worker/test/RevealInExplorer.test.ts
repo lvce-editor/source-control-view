@@ -47,7 +47,8 @@ test('revealInExplorer keeps the explorer in the source control application', as
 test('revealInExplorer supports legacy desktop views without an application id', async () => {
   jest.useFakeTimers()
   using mockRpc = ParentRpc.registerMockRpc({
-    'RevealInExplorer.reveal': async (): Promise<void> => {},
+    'Explorer.reveal': async (): Promise<void> => {},
+    'SideBar.show': async (): Promise<void> => {},
   })
   const state = createDefaultState()
   Object.assign(state, { applicationId: undefined })
@@ -56,6 +57,9 @@ test('revealInExplorer supports legacy desktop views without an application id',
   expect(revealInExplorer(state, uri)).toBe(state)
   await jest.runAllTimersAsync()
 
-  expect(mockRpc.invocations).toEqual([['RevealInExplorer.reveal', uri]])
+  expect(mockRpc.invocations).toEqual([
+    ['SideBar.show', 'Explorer'],
+    ['Explorer.reveal', uri],
+  ])
   jest.useRealTimers()
 })

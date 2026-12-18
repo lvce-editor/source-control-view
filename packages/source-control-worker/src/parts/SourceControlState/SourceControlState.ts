@@ -27,6 +27,7 @@ export interface SourceControlState {
   readonly focus: number
   readonly focusedIndex: number
   readonly gitRoot: string
+  readonly groupsRequestId: number
   readonly handleOffset: number
   readonly headerHeight: number
   readonly height: number
@@ -38,7 +39,6 @@ export interface SourceControlState {
   readonly indents: readonly number[]
   readonly index: readonly unknown[]
   readonly initial: boolean
-  readonly inlineDiffEditorBreakpoint: number
   readonly inProgress: boolean
   readonly inputActions: readonly ActionButton[]
   readonly inputBoxHeight: number
