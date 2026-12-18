@@ -22,7 +22,7 @@ export const updateVisibleItems = async (
     indents,
     itemHeight,
     minimumSliderSize,
-    selectedItem,
+    selectedItems,
     viewMode,
   } = state
   const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
@@ -42,7 +42,7 @@ export const updateVisibleItems = async (
     maxLineY,
     actionsCache,
     fileIconCache,
-    selectedItem,
+    selectedItems,
     focusedIndex,
   )
   return {

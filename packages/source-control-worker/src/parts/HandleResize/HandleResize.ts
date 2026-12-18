@@ -44,7 +44,7 @@ export const handleResize = async (state: SourceControlState, dimensions: Dimens
     itemHeight,
     items,
     minimumSliderSize,
-    selectedItem,
+    selectedItems,
     sourceControlButtons,
   } = state
   const inputBoxHeight = await getInputHeight(
@@ -72,7 +72,7 @@ export const handleResize = async (state: SourceControlState, dimensions: Dimens
     maxLineY,
     actionsCache,
     fileIconCache,
-    selectedItem,
+    selectedItems,
     focusedIndex,
   )
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)

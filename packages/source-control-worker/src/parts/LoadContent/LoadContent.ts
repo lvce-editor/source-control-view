@@ -41,7 +41,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     inputSource,
     itemHeight,
     minimumSliderSize,
-    selectedItem,
+    selectedItems,
     viewMode,
     width,
     workspaceUri = '',
@@ -123,7 +123,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     maxLineY,
     actionsCache,
     fileIconCache,
-    selectedItem,
+    selectedItems,
     focusedIndex,
   )
   const finalDeltaY = GetFinalDeltaY.getFinalDeltaY(listHeight, itemHeight, total)
@@ -155,7 +155,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     providerUnavailableMessage,
     root,
     scrollBarHeight,
-    selectedItem,
+    selectedItems,
     showGenerateCommitMessageButton,
     sourceControlButtons,
     splitButtonEnabled,

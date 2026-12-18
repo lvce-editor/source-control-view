@@ -1,3 +1,4 @@
+import { DirentType } from '@lvce-editor/constants'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import { getDisplayItems } from '../GetDisplayItems/GetDisplayItems.ts'
 import * as GetFinalDeltaY from '../GetFinalDeltaY/GetFinalDeltaY.ts'
@@ -29,13 +30,20 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     minimumSliderSize,
     platform,
     root,
-    selectedItem,
+    selectedItems,
     splitButtonEnabled,
     viewMode,
   } = state
   const { allGroups, gitRoot, groupsRequestId } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)
   const expandedGroups = restoreExpandedGroups(allGroups)
   const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
+  const fileKeys = new Set<string>()
+  for (const item of displayItems) {
+    if (item.type === DirentType.File) {
+      fileKeys.add(`${item.groupId}\0${item.file}`)
+    }
+  }
+  const prunedSelectedItems = selectedItems?.filter((key) => fileKeys.has(key))
   const badgeCount = await SourceControl.getBadgeCount(enabledProviderIds, assetDir, platform, applicationId)
   const total = displayItems.length
   const contentHeight = total * itemHeight
@@ -51,7 +59,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     maxLineY,
     actionsCache,
     fileIconCache,
-    selectedItem,
+    prunedSelectedItems,
     focusedIndex,
   )
   const finalDeltaY = GetFinalDeltaY.getFinalDeltaY(listHeight, itemHeight, total)
@@ -80,7 +88,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     maxLineY,
     minLineY,
     scrollBarHeight,
-    selectedItem,
+    selectedItems: prunedSelectedItems,
     splitButtonEnabled,
     visibleItems,
   }

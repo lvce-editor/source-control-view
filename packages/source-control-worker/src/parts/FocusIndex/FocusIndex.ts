@@ -14,7 +14,7 @@ const focusIndex = async (state: SourceControlState, index: number): Promise<Sou
     items,
     maxLineY,
     minLineY,
-    selectedItem,
+    selectedItems,
   } = state
   const lastIndex = items.length - 1
   if (lastIndex < 0) {
@@ -33,7 +33,7 @@ const focusIndex = async (state: SourceControlState, index: number): Promise<Sou
   }
   return {
     ...newState,
-    visibleItems: getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache, selectedItem, focusedIndex),
+    visibleItems: getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache, selectedItems, focusedIndex),
   }
 }
 

@@ -10,6 +10,7 @@ import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
 export interface SourceControlState {
   readonly actionsCache: ActionsCache
   readonly allGroups: readonly Group[]
+  readonly anchorItem?: string
   readonly applicationId: string
   readonly assetDir: string
   readonly badgeCount: number
@@ -69,7 +70,7 @@ export interface SourceControlState {
   readonly root: string
   readonly scrollBarActive: boolean
   readonly scrollBarHeight: number
-  readonly selectedItem?: string
+  readonly selectedItems?: readonly string[]
   readonly showGenerateCommitMessageButton: boolean
   readonly sourceControlButtons: readonly ActionButton[]
   readonly splitButtonEnabled: boolean

@@ -13,7 +13,7 @@ export const getVisibleSourceControlItems = (
   maxLineY: number,
   actionsCache: ActionsCache,
   fileIconCache: FileIconCache,
-  selectedItem: string | undefined = undefined,
+  selectedItems: readonly string[] = [],
   focusedIndex = -1,
 ): readonly VisibleItem[] => {
   const visible: VisibleItem[] = []
@@ -33,7 +33,7 @@ export const getVisibleSourceControlItems = (
       fileIcon,
       ...(i === focusedIndex && { focused: true }),
       indent,
-      selected: `${item.groupId}\0${item.file}` === selectedItem,
+      selected: selectedItems.includes(`${item.groupId}\0${item.file}`),
     })
   }
   return visible
