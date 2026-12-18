@@ -16,12 +16,15 @@ export const getMenuEntries2 = (state: SourceControlState, props: ContextMenuPro
     return []
   }
   const item = items[index]
+  // Only file rows get file-scoped built-in entries. Folder rows and group headers get contributed folder/group actions.
   const entries = item.type === DirentType.File ? getMenuEntries(props.uri, platform !== PlatformType.Web) : []
   const actions = actionsCache[getContextId(item.groupId, item.type, item.directory)] || []
+  // Tree folder rows carry `directory` and an empty `file`; their actions must receive the folder path.
+  const path = item.file || item.directory || ''
   const contributed = actions
     .filter((action) => entries.every((entry) => entry.label !== action.label))
     .map((action): MenuEntry => ({
-      args: [item.file, item.groupId, action.command],
+      args: [path, item.groupId, action.command],
       command: 'Source Control.executeMenuAction',
       flags: MenuItemFlags.None,
       id: action.command,
