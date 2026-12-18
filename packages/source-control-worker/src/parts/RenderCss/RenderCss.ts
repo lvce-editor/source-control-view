@@ -68,6 +68,10 @@ export const renderCss = (oldState: SourceControlState, newState: SourceControlS
   margin-top: ${itemOffset}px;
 }
 
+.SourceControlItems .TreeItemActive {
+  --SourceControlButtonsDisplay: flex;
+}
+
 ${indentCss}.IndentRight-12 {
   padding-right: 12px;
 }
