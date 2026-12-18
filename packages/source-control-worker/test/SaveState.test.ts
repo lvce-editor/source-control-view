@@ -25,5 +25,19 @@ test('saveState', () => {
     maxLineY: 100,
     minLineY: 0,
     root: '/test',
+    viewMode: 1,
   })
+})
+
+test('saveState - includes tree view mode', () => {
+  const uid = 2
+  const defaultState = createDefaultState()
+  const state: SourceControlState = {
+    ...defaultState,
+    root: '/test',
+    viewMode: 2,
+  }
+  set(uid, state, state)
+  const result = saveState(uid)
+  expect(result.viewMode).toBe(2)
 })
