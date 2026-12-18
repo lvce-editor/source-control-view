@@ -1,3 +1,4 @@
+import { DirentType } from '@lvce-editor/constants'
 import type { SourceControlState } from '../SourceControlState/SourceControlState.ts'
 import { getDisplayItems } from '../GetDisplayItems/GetDisplayItems.ts'
 import * as GetFinalDeltaY from '../GetFinalDeltaY/GetFinalDeltaY.ts'
@@ -6,7 +7,6 @@ import { getIndents } from '../GetIndents/GetIndents.ts'
 import { getListHeight } from '../GetListHeight/GetListHeight.ts'
 import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOfVisibleItems.ts'
 import * as GetVisibleSourceControlItemsWithIcons from '../GetVisibleSourceControlItemsWithIcons/GetVisibleSourceControlItemsWithIcons.ts'
-import { pruneSelectedItems } from '../PruneSelectedItems/PruneSelectedItems.ts'
 import { restoreExpandedGroups } from '../RestoreExpandedGroups/RestoreExpandedGroups.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 import * as SourceControl from '../SourceControl/SourceControl.ts'
@@ -37,7 +37,13 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
   const { allGroups, gitRoot } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)
   const expandedGroups = restoreExpandedGroups(allGroups)
   const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
-  const prunedSelectedItems = pruneSelectedItems(selectedItems, displayItems)
+  const fileKeys = new Set<string>()
+  for (const item of displayItems) {
+    if (item.type === DirentType.File) {
+      fileKeys.add(`${item.groupId}\0${item.file}`)
+    }
+  }
+  const prunedSelectedItems = selectedItems?.filter((key) => fileKeys.has(key))
   const badgeCount = await SourceControl.getBadgeCount(enabledProviderIds, assetDir, platform, applicationId)
   const total = displayItems.length
   const contentHeight = total * itemHeight

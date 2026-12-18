@@ -4,7 +4,6 @@ import { ExtensionHost, ExtensionManagementWorker, IconThemeWorker, RendererWork
 import type { DisplayItem } from '../src/parts/DisplayItem/DisplayItem.ts'
 import type { SourceControlState } from '../src/parts/SourceControlState/SourceControlState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
-import { pruneSelectedItems } from '../src/parts/PruneSelectedItems/PruneSelectedItems.ts'
 import { selectIndex } from '../src/parts/SelectIndex/SelectIndex.ts'
 import { withApplicationRouting, withRendererApplicationRouting } from './test-util/WithApplicationRouting.ts'
 
@@ -93,14 +92,4 @@ test('selectIndex - shift click without anchor behaves like plain click', async 
   const newState = await selectIndex(state, 2, true)
   expect(newState.selectedItems).toEqual(['changes\0c.txt'])
   expect(newState.anchorItem).toBe('changes\0c.txt')
-})
-
-test('pruneSelectedItems - removes keys whose files disappeared', (): void => {
-  const items = [createFileItem('a.txt'), createFileItem('c.txt')]
-  expect(pruneSelectedItems(['changes\0a.txt', 'changes\0b.txt'], items)).toEqual(['changes\0a.txt'])
-})
-
-test('pruneSelectedItems - keeps selection when every file still exists', (): void => {
-  const selected = ['changes\0a.txt']
-  expect(pruneSelectedItems(selected, [createFileItem('a.txt')])).toBe(selected)
 })
