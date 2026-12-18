@@ -163,12 +163,15 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   }
 }
 
-export const loadContent = (state: SourceControlState, savedState: unknown): Promise<SourceControlState> => {
-  // eslint-disable-next-line unicorn/prefer-await
-  return loadContentActual(state, savedState).catch((error: Readonly<{ message: string }>) => ({
-    ...state,
-    emptyActions: [],
-    loading: false,
-    providerUnavailableMessage: error.message,
-  }))
+export const loadContent = async (state: SourceControlState, savedState: unknown): Promise<SourceControlState> => {
+  try {
+    return await loadContentActual(state, savedState)
+  } catch (error) {
+    return {
+      ...state,
+      emptyActions: [],
+      loading: false,
+      providerUnavailableMessage: (error as Readonly<{ message: string }>).message,
+    }
+  }
 }
