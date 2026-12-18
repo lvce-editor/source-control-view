@@ -59,6 +59,10 @@ const getExpectedCss = (inputBoxHeight: number): string => `:root {
   margin-top: 0px;
 }
 
+.SourceControlItems .TreeItemActive {
+  --SourceControlButtonsDisplay: flex;
+}
+
 .IndentRight-12 {
   padding-right: 12px;
 }
@@ -223,6 +227,10 @@ test('renderCss - generates indent CSS rules', () => {
 
 .SourceControlItems > .TreeItem:first-child {
   margin-top: 0px;
+}
+
+.SourceControlItems .TreeItemActive {
+  --SourceControlButtonsDisplay: flex;
 }
 
 .Indent-0 {
