@@ -1,3 +1,5 @@
+import type { ViewMode } from '../ViewMode/ViewMode.ts'
+
 export interface SavedState {
   readonly defaultInputValue?: string
   readonly deltaY: number
@@ -7,4 +9,5 @@ export interface SavedState {
   readonly maxLineY: number
   readonly minLineY: number
   readonly root: string
+  readonly viewMode?: ViewMode
 }

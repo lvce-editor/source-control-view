@@ -17,7 +17,7 @@ import { requestInputActions } from '../RequestInputActions/RequestInputActions.
 import { requestSourceActions } from '../RequestSourceActions/RequestSourceActions.ts'
 import { requestSourceControlButtons } from '../RequestSourceControlButtons/RequestSourceControlButtons.ts'
 import { restoreExpandedGroups } from '../RestoreExpandedGroups/RestoreExpandedGroups.ts'
-import { restoreState } from '../RestoreState/RestoreState.ts'
+import { restoreState, restoreViewMode } from '../RestoreState/RestoreState.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 import * as SourceControl from '../SourceControl/SourceControl.ts'
 import * as SourceControlStrings from '../SourceControlStrings/SourceControlStrings.ts'
@@ -49,6 +49,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   const root = workspaceUri
   const scheme = GetProtocol.getProtocol(root)
   const { defaultInputValue: restoredDefaultInputValue, history, inputValue: restoredInputValue } = restoreState(savedState, currentHistory)
+  const restoredViewMode = restoreViewMode(savedState, viewMode)
   const hasSavedInputValue = Boolean(
     savedState && typeof savedState === 'object' && 'inputValue' in savedState && typeof savedState.inputValue === 'string',
   )
@@ -95,7 +96,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
   const expandedGroups = restoreExpandedGroups(allGroups)
   const inputPlaceholder = SourceControlStrings.messageEnterToCommit(currentBranch)
   const [displayItems, inputBoxHeight] = await Promise.all([
-    getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode),
+    getDisplayItems(allGroups, expandedGroups, iconDefinitions, restoredViewMode),
     getInputHeight(
       inputValue,
       getInputWidth(width, inputActions),
@@ -157,6 +158,7 @@ const loadContentActual = async (state: SourceControlState, savedState: unknown)
     showGenerateCommitMessageButton,
     sourceControlButtons,
     splitButtonEnabled,
+    viewMode: restoredViewMode,
     visibleItems,
   }
 }

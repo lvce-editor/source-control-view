@@ -1,5 +1,5 @@
 import { expect, test } from '@jest/globals'
-import { restoreState } from '../src/parts/RestoreState/RestoreState.ts'
+import { restoreState, restoreViewMode } from '../src/parts/RestoreState/RestoreState.ts'
 
 test('restoreState - valid savedState with inputValue', (): void => {
   const savedState = {
@@ -108,4 +108,28 @@ test('restoreState - ignores a default input value that is not a string', (): vo
 test('restoreState - discards invalid history', (): void => {
   expect(restoreState({ history: ['a', 1] }, ['fallback']).history).toEqual([])
   expect(restoreState({ history: 'a' }, ['fallback']).history).toEqual([])
+})
+
+test('restoreViewMode - restores a valid tree view mode', (): void => {
+  expect(restoreViewMode({ viewMode: 2 }, 1)).toBe(2)
+})
+
+test('restoreViewMode - restores a valid list view mode', (): void => {
+  expect(restoreViewMode({ viewMode: 1 }, 2)).toBe(1)
+})
+
+test('restoreViewMode - falls back when viewMode is missing', (): void => {
+  expect(restoreViewMode({ inputValue: 'test' }, 2)).toBe(2)
+})
+
+test('restoreViewMode - falls back for an invalid viewMode', (): void => {
+  expect(restoreViewMode({ viewMode: 99 }, 1)).toBe(1)
+  expect(restoreViewMode({ viewMode: '2' }, 1)).toBe(1)
+  expect(restoreViewMode({ viewMode: null }, 1)).toBe(1)
+})
+
+test('restoreViewMode - falls back for null, undefined and non-object saved state', (): void => {
+  expect(restoreViewMode(null, 2)).toBe(2)
+  expect(restoreViewMode(undefined, 2)).toBe(2)
+  expect(restoreViewMode('not an object', 2)).toBe(2)
 })

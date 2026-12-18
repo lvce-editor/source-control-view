@@ -440,3 +440,54 @@ test('loadContent - calculates scroll bar and visible items correctly', async ()
   expect(result.visibleItems).toBeDefined()
   expect(result.finalDeltaY).toBeDefined()
 })
+
+test('loadContent - restores tree view mode from saved state', async (): Promise<void> => {
+  const commandMap = {
+    'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => ['git'],
+    'ExtensionHostSourceControl.getGroups': async (): Promise<readonly unknown[]> => [],
+    'ExtensionHostSourceControl.getIconDefinitions': async (): Promise<readonly string[]> => [],
+    'Extensions.activateByEvent': async (): Promise<void> => {},
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
+    'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
+    'Preferences.get': async (): Promise<unknown> => false,
+    'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
+  }
+  ExtensionHost.registerMockRpc(commandMap)
+  ExtensionManagementWorker.registerMockRpc(withApplicationRouting(commandMap))
+  IconThemeWorker.registerMockRpc(commandMap)
+  RendererWorker.registerMockRpc(commandMap)
+  TextMeasurementWorker.registerMockRpc(commandMap)
+
+  const state: SourceControlState = {
+    ...createDefaultState(),
+    workspaceUri: '/test/workspace',
+  }
+  const result = await loadContent(state, { viewMode: 2 })
+
+  expect(result.viewMode).toBe(2)
+})
+
+test('loadContent - keeps the current view mode when saved state has no valid viewMode', async (): Promise<void> => {
+  const commandMap = {
+    'ExtensionHostSourceControl.getEnabledProviderIds': async (): Promise<readonly string[]> => [],
+    'Extensions.activateByEvent': async (): Promise<void> => {},
+    'Extensions.getAllExtensions': async (): Promise<readonly unknown[]> => [],
+    'IconTheme.getIcons': async (): Promise<readonly string[]> => [],
+    'Preferences.get': async (): Promise<unknown> => false,
+    'TextMeasurement.measureTextBlockHeight': async (): Promise<number> => 30,
+  }
+  ExtensionHost.registerMockRpc(commandMap)
+  ExtensionManagementWorker.registerMockRpc(withApplicationRouting(commandMap))
+  IconThemeWorker.registerMockRpc(commandMap)
+  RendererWorker.registerMockRpc(commandMap)
+  TextMeasurementWorker.registerMockRpc(commandMap)
+
+  const state: SourceControlState = {
+    ...createDefaultState(),
+    viewMode: 2,
+  }
+  const resultWithoutViewMode = await loadContent(state, {})
+  const resultWithInvalidViewMode = await loadContent(state, { viewMode: 42 })
+  expect(resultWithoutViewMode.viewMode).toBe(2)
+  expect(resultWithInvalidViewMode.viewMode).toBe(2)
+})

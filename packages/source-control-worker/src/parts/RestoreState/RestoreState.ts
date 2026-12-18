@@ -1,3 +1,6 @@
+import { ViewMode } from '@lvce-editor/constants'
+import type { ViewMode as SourceControlViewMode } from '../ViewMode/ViewMode.ts'
+
 interface RestoredState {
   readonly defaultInputValue?: string
   readonly history: readonly string[]
@@ -37,4 +40,13 @@ export const restoreState = (savedState: unknown, defaultHistory: readonly strin
     return { defaultInputValue, history, inputValue }
   }
   return { history, inputValue }
+}
+
+const isValidViewMode = (value: unknown): value is SourceControlViewMode => value === ViewMode.List || value === ViewMode.Tree
+
+export const restoreViewMode = (savedState: unknown, fallback: SourceControlViewMode): SourceControlViewMode => {
+  if (savedState && typeof savedState === 'object' && 'viewMode' in savedState && isValidViewMode(savedState.viewMode)) {
+    return savedState.viewMode
+  }
+  return fallback
 }
