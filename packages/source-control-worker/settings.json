@@ -6,5 +6,13 @@
     "id": "sourceControl.splitButtonEnabled",
     "type": "boolean",
     "value": "false"
+  },
+  {
+    "category": "source-control",
+    "description": "Maximum time in milliseconds to wait for optional information from a source control provider, such as the badge count or the current branch.",
+    "heading": "Provider Metadata Timeout",
+    "id": "sourceControl.providerMetadataTimeout",
+    "type": "number",
+    "value": "5000"
   }
 ]

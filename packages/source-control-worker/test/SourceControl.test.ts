@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, expect, test } from '@jest/globals'
+import { afterEach, beforeAll, beforeEach, expect, jest, test } from '@jest/globals'
 import { PlatformType } from '@lvce-editor/constants'
 import { ExtensionHost, ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import { RendererWorker as ParentRpc } from '@lvce-editor/rpc-registry'
@@ -13,6 +13,10 @@ beforeAll(() => {
 
 beforeEach((): void => {
   clearActivatedEvents()
+})
+
+afterEach((): void => {
+  jest.useRealTimers()
 })
 
 test('acceptInput should call ExtensionHostSourceControl.acceptInput', async (): Promise<void> => {
@@ -615,4 +619,64 @@ test.each([
     if (location) Object.defineProperty(globalThis, 'location', location)
     else delete (globalThis as { location?: unknown }).location
   }
+})
+
+test('getBadgeCount ignores invalid provider badge counts', async (): Promise<void> => {
+  const badgeCounts: Readonly<Record<string, unknown>> = { a: 'abc', b: -1, c: NaN, d: 2.7, e: 3 }
+  ExtensionHost.registerMockRpc({
+    'ExtensionHostSourceControl.getBadgeCount': async (providerId: string): Promise<unknown> => badgeCounts[providerId],
+  })
+  ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.activateByEvent': async (): Promise<void> => {},
+    }),
+  )
+
+  const result = await SourceControl.getBadgeCount(['a', 'b', 'c', 'd', 'e'], '/test-asset-dir', 1, '')
+  expect(result).toBe(5)
+})
+
+test('getBadgeCount falls back to zero when the changed files are invalid', async (): Promise<void> => {
+  ExtensionHost.registerMockRpc({
+    'ExtensionHostSourceControl.getBadgeCount': async (): Promise<never> => {
+      throw new Error('not supported')
+    },
+    'ExtensionHostSourceControl.getChangedFiles': async (): Promise<null> => null,
+  })
+  ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.activateByEvent': async (): Promise<void> => {},
+    }),
+  )
+
+  const result = await SourceControl.getBadgeCount(['provider'], '/test-asset-dir', 1, '')
+  expect(result).toBe(0)
+})
+
+test('provider metadata falls back to defaults when a provider never answers', async (): Promise<void> => {
+  jest.useFakeTimers()
+  const never = async (): Promise<never> => new Promise(() => {})
+  ExtensionHost.registerMockRpc({
+    'ExtensionHostSourceControl.getBadgeCount': never,
+    'ExtensionHostSourceControl.getChangedFiles': never,
+    'ExtensionHostSourceControl.getCurrentBranch': never,
+    'ExtensionHostSourceControl.getDefaultCommitMessage': never,
+    'ExtensionHostSourceControl.getFeatures': never,
+    'ExtensionHostSourceControl.getProgress': never,
+  })
+  ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.activateByEvent': async (): Promise<void> => {},
+    }),
+  )
+
+  const results = Promise.all([
+    SourceControl.getBadgeCount(['provider'], '/test-asset-dir', 1, ''),
+    SourceControl.getCurrentBranch(['provider'], '/test/root', '/test-asset-dir', 1, ''),
+    SourceControl.getDefaultCommitMessage(['provider'], '/test/root', '/test-asset-dir', 1, ''),
+    SourceControl.getShowGenerateCommitMessageButton('provider', '/test-asset-dir', 1, ''),
+    SourceControl.getProgress(['provider'], '/test-asset-dir', 1, ''),
+  ])
+  await jest.advanceTimersByTimeAsync(10_000)
+  expect(await results).toEqual([0, '', '', true, false])
 })

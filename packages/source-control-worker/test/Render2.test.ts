@@ -49,3 +49,20 @@ test('render2 leaves focus context management with the renderer worker', async (
     ['Viewlet.commitPending', uid, 23],
   ])
 })
+
+test('render2 also renders changes made after the diff was computed', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 29)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 4
+  const loadingState = { ...createDefaultState(), id: uid, inputValue: 'typed early', loading: true }
+  const loadedState = { ...loadingState, loading: false }
+  // The diff for the input change was computed before loading finished.
+  SourceControlStates.set(uid, loadingState, loadedState)
+
+  await Render2.render2(uid, [DiffType.RenderValue])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, [
+    ['Viewlet.setDom2', uid, expect.any(Array)],
+    ['Viewlet.setValueByName', uid, 'SourceControlInput', 'typed early'],
+  ])
+})
