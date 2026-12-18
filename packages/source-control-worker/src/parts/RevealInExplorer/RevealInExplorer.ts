@@ -9,7 +9,10 @@ const timerGlobal = globalThis as unknown as TimerGlobal
 
 const revealInExplorerActual = async (uri: string, uid: number, applicationId: string | undefined): Promise<void> => {
   if (applicationId === undefined) {
-    await RendererWorker.invoke('RevealInExplorer.reveal', uri)
+    // RevealInExplorer.reveal looks for a legacy explorer sidebar state, which newer
+    // runtimes no longer create, so show the explorer and reveal the item directly.
+    await RendererWorker.invoke('SideBar.show', 'Explorer')
+    await RendererWorker.invoke('Explorer.reveal', uri)
     return
   }
   await RendererWorker.invoke('Application.executeForView', uid, 'SideBar.show', 'Explorer')
