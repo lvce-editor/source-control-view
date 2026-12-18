@@ -24,7 +24,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleClickAt,
-      params: ['handleClickAt', EventExpression.ClientX, EventExpression.ClientY, EventExpression.TargetName],
+      params: ['handleClickAt', EventExpression.ClientX, EventExpression.ClientY, EventExpression.TargetName, EventExpression.ShiftKey],
     },
     {
       name: DomEventListenersFunctions.HandleMouseOverAt,

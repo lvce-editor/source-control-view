@@ -5,6 +5,7 @@ import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
 import * as EmptySourceControlButtons from '../EmptySourceControlButtons/EmptySourceControlButton.ts'
 import { getContextId } from '../GetContextId/GetContextId.ts'
 import * as GetIconCacheKey from '../GetIconCacheKey/GetIconCacheKey.ts'
+import { getSelectionKey } from '../GetSelectionKey/GetSelectionKey.ts'
 import * as GetTreeItemIndent from '../GetTreeItemIndent/GetTreeItemIndent.ts'
 
 export const getVisibleSourceControlItems = (
@@ -13,7 +14,7 @@ export const getVisibleSourceControlItems = (
   maxLineY: number,
   actionsCache: ActionsCache,
   fileIconCache: FileIconCache,
-  selectedItem: string | undefined = undefined,
+  selectedItems: readonly string[] = [],
   focusedIndex = -1,
 ): readonly VisibleItem[] => {
   const visible: VisibleItem[] = []
@@ -33,7 +34,7 @@ export const getVisibleSourceControlItems = (
       fileIcon,
       ...(i === focusedIndex && { focused: true }),
       indent,
-      selected: `${item.groupId}\0${item.file}` === selectedItem,
+      selected: selectedItems.includes(getSelectionKey(item)),
     })
   }
   return visible

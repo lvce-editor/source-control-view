@@ -6,6 +6,7 @@ import { getIndents } from '../GetIndents/GetIndents.ts'
 import { getListHeight } from '../GetListHeight/GetListHeight.ts'
 import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOfVisibleItems.ts'
 import * as GetVisibleSourceControlItemsWithIcons from '../GetVisibleSourceControlItemsWithIcons/GetVisibleSourceControlItemsWithIcons.ts'
+import { pruneSelectedItems } from '../PruneSelectedItems/PruneSelectedItems.ts'
 import { restoreExpandedGroups } from '../RestoreExpandedGroups/RestoreExpandedGroups.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 import * as SourceControl from '../SourceControl/SourceControl.ts'
@@ -29,13 +30,14 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     minimumSliderSize,
     platform,
     root,
-    selectedItem,
+    selectedItems,
     splitButtonEnabled,
     viewMode,
   } = state
   const { allGroups, gitRoot } = await getGroups(enabledProviderIds, root, assetDir, platform, applicationId)
   const expandedGroups = restoreExpandedGroups(allGroups)
   const displayItems = await getDisplayItems(allGroups, expandedGroups, iconDefinitions, viewMode)
+  const prunedSelectedItems = pruneSelectedItems(selectedItems, displayItems)
   const badgeCount = await SourceControl.getBadgeCount(enabledProviderIds, assetDir, platform, applicationId)
   const total = displayItems.length
   const contentHeight = total * itemHeight
@@ -51,7 +53,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     maxLineY,
     actionsCache,
     fileIconCache,
-    selectedItem,
+    prunedSelectedItems,
     focusedIndex,
   )
   const finalDeltaY = GetFinalDeltaY.getFinalDeltaY(listHeight, itemHeight, total)
@@ -79,7 +81,7 @@ export const refresh = async (state: SourceControlState): Promise<SourceControlS
     maxLineY,
     minLineY,
     scrollBarHeight,
-    selectedItem,
+    selectedItems: prunedSelectedItems,
     splitButtonEnabled,
     visibleItems,
   }

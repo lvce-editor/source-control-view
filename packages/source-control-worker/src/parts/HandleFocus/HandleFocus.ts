@@ -3,11 +3,11 @@ import type { SourceControlState } from '../SourceControlState/SourceControlStat
 import { getVisibleSourceControlItems } from '../GetVisibleSourceControlItems/GetVisibleSourceControlItems.ts'
 
 export const handleInputFocus = async (state: SourceControlState): Promise<SourceControlState> => {
-  const { actionsCache, fileIconCache, items, maxLineY, minLineY, selectedItem } = state
+  const { actionsCache, fileIconCache, items, maxLineY, minLineY, selectedItems } = state
   return {
     ...state,
     focus: WhenExpression.FocusSourceControlInput,
     inputSource: InputSource.Script,
-    visibleItems: getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache, selectedItem),
+    visibleItems: getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache, selectedItems),
   }
 }

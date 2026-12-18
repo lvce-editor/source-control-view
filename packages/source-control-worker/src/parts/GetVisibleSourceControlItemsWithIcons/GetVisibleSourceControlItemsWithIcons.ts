@@ -16,12 +16,12 @@ export const getVisibleSourceControlItemsWithIcons = async (
   maxLineY: number,
   actionsCache: ActionsCache,
   fileIconCache: FileIconCache,
-  selectedItem: string | undefined = undefined,
+  selectedItems: readonly string[] = [],
   focusedIndex = -1,
 ): Promise<VisibleSourceControlItemsWithIcons> => {
   const visible = items.slice(minLineY, maxLineY)
   const newFileIconCache = await GetFileIcons.getFileIcons(visible, fileIconCache)
-  const visibleItems = getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, newFileIconCache, selectedItem, focusedIndex)
+  const visibleItems = getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, newFileIconCache, selectedItems, focusedIndex)
   return {
     fileIconCache: newFileIconCache,
     visibleItems,

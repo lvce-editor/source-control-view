@@ -195,7 +195,8 @@ test('selectIndex - file', async (): Promise<void> => {
   }
   const newState = await selectIndex(state, 0)
   expect(newState.items[0].type).toBe(DirentType.File)
-  expect(newState.selectedItem).toBe('test\0test.txt')
+  expect(newState.selectedItems).toEqual(['test\0test.txt'])
+  expect(newState.anchorItem).toBe('test\0test.txt')
 })
 
 test('selectIndex - unknown item type', async (): Promise<void> => {

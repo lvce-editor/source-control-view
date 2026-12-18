@@ -3,10 +3,10 @@ import type { SourceControlState } from '../SourceControlState/SourceControlStat
 import { getVisibleSourceControlItems } from '../GetVisibleSourceControlItems/GetVisibleSourceControlItems.ts'
 
 export const handleListFocus = (state: SourceControlState): SourceControlState => {
-  const { actionsCache, fileIconCache, focusedIndex, items, maxLineY, minLineY, selectedItem } = state
+  const { actionsCache, fileIconCache, focusedIndex, items, maxLineY, minLineY, selectedItems } = state
   return {
     ...state,
     focus: WhenExpression.FocusSourceControlList,
-    visibleItems: getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache, selectedItem, focusedIndex),
+    visibleItems: getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache, selectedItems, focusedIndex),
   }
 }
