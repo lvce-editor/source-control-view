@@ -12,6 +12,12 @@ export const openFileHead = (): string => {
   return I18nString.i18nString(UiStrings.OpenFileHead)
 }
 
+export const headVersionNotAvailable = (file: string): string => {
+  return I18nString.i18nString(UiStrings.HeadVersionNotAvailable, {
+    PH1: file,
+  })
+}
+
 export const discardChanges = (): string => {
   return I18nString.i18nString(UiStrings.DiscardChanges)
 }
