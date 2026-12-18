@@ -28,7 +28,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
 
   // assert
   const diffEditor = Locator('.DiffEditor')
-  const changedContent = Locator('.DiffEditor .DiffEditorRows')
+  const changedContent = Locator('.DiffEditorContentRight .DiffEditorRows')
   const errorMessage = Locator('.DiffEditorErrorMessage')
   await expect(diffEditor).toBeVisible()
   await expect(changedContent).toContainText('a')

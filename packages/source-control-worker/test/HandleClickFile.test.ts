@@ -5,15 +5,9 @@ import { handleClickFile } from '../src/parts/HandleClickFile/HandleClickFile.ts
 import { withRendererApplicationRouting } from './test-util/WithApplicationRouting.ts'
 import { withApplicationRouting } from './test-util/WithApplicationRouting.ts'
 
-test.each([
-  { protocol: 'inline-diff', width: 799 } as const,
-  { protocol: 'diff', width: 800 } as const,
-  { inlineDiffEditorBreakpoint: 1000, protocol: 'inline-diff', width: 999 } as const,
-  { inlineDiffEditorBreakpoint: 1000, protocol: 'diff', width: 1000 } as const,
-  { inlineDiffEditorBreakpoint: 600, protocol: 'diff', width: 700 } as const,
-])(
-  'handleClickFile uses view width $width and breakpoint $inlineDiffEditorBreakpoint to open $protocol',
-  async ({ inlineDiffEditorBreakpoint = createDefaultState().inlineDiffEditorBreakpoint, protocol, width }): Promise<void> => {
+test.each([100, 240, 799, 800, 1600])(
+  'handleClickFile opens a diff uri regardless of the source control view width %i',
+  async (width): Promise<void> => {
     using extensionRpc = ExtensionHost.registerMockRpc({
       'ExtensionHostSourceControl.getFileBefore': async (): Promise<string> => 'old content',
     })
@@ -28,7 +22,7 @@ test.each([
         'Main.openUri': async (): Promise<void> => {},
       }),
     )
-    const state = { ...createDefaultState(), enabledProviderIds: ['git'], inlineDiffEditorBreakpoint, root: '/workspace', width }
+    const state = { ...createDefaultState(), enabledProviderIds: ['git'], root: '/workspace', width }
 
     const result = await handleClickFile(state, { file: 'src/index.ts' })
 
@@ -39,12 +33,12 @@ test.each([
       'Application.execute',
       '',
       'Main.openUri',
-      { uri: `${protocol}://data://old content<->/workspace/src/index.ts` },
+      { uri: 'diff://data://old content<->/workspace/src/index.ts' },
     ])
   },
 )
 
-test('handleClickFile uses the application width and routes all operations to that application', async (): Promise<void> => {
+test('handleClickFile routes all operations to the originating application', async (): Promise<void> => {
   using extensionRpc = ExtensionManagementWorker.registerMockRpc(
     withApplicationRouting({
       'Extensions.invokeForApplication': async (_applicationId: string, method: string): Promise<string | undefined> => {
