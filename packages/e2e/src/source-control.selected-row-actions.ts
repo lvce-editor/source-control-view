@@ -32,6 +32,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await expect(activeItem).toHaveText('a.css')
   const selectedButton = selectedFileItem.locator('.SourceControlButtons .SourceControlButton').nth(0)
   await expect(selectedButton).toBeVisible()
-  const otherButton = otherFileItem.locator('.SourceControlButtons .SourceControlButton').nth(0)
-  await expect(otherButton).toBeHidden()
+  // toBeHidden only checks that no element matches, so check the buttons container's computed display instead.
+  const otherButtons = otherFileItem.locator('.SourceControlButtons').nth(0)
+  await expect(otherButtons).toHaveCSS('display', 'none')
 }
