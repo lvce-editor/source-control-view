@@ -39,10 +39,10 @@ test('handleResize remeasures the input and updates list geometry', async () => 
   expect(result.height).toBe(120)
   expect(result.inputBoxHeight).toBe(68)
   expect(result.headerHeight).toBe(79)
-  expect(result.finalDeltaY).toBe(359)
+  expect(result.finalDeltaY).toBe(399)
   expect(result.deltaY).toBe(80)
-  expect(result.minLineY).toBe(4)
-  expect(result.maxLineY).toBe(8)
+  expect(result.minLineY).toBe(3)
+  expect(result.maxLineY).toBe(6)
   expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'a long commit message', 'monospace', 13, '14.95px', 154]])
 })
 

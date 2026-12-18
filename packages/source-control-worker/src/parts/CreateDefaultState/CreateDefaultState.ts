@@ -47,7 +47,8 @@ export const createDefaultState = (): SourceControlState => ({
   inputSource: 0,
   inputValue: '',
   isVisible: true,
-  itemHeight: 20,
+  // must match the rendered .TreeItem height (22px in the host App.css)
+  itemHeight: 22,
   items: [],
   loading: false,
   maxInputLines: 5,
