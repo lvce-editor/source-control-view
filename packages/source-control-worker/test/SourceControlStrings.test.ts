@@ -18,6 +18,11 @@ test('openFileHead', () => {
   expect(result).toBe(I18nString.i18nString(UiStrings.OpenFileHead))
 })
 
+test('headVersionNotAvailable', () => {
+  const result = SourceControlStrings.headVersionNotAvailable('build-static.ts')
+  expect(result).toBe('HEAD version of "build-static.ts" is not available.')
+})
+
 test('discardChanges', () => {
   const result = SourceControlStrings.discardChanges()
   expect(result).toBe(I18nString.i18nString(UiStrings.DiscardChanges))
