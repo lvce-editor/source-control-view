@@ -30,7 +30,6 @@ export const createDefaultState = (): SourceControlState => ({
   indents: [],
   index: [],
   initial: false,
-  inlineDiffEditorBreakpoint: 800,
   inProgress: false,
   inputActions: [],
   inputBoxHeight: 30,

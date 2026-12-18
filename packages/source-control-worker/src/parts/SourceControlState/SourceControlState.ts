@@ -37,7 +37,6 @@ export interface SourceControlState {
   readonly indents: readonly number[]
   readonly index: readonly unknown[]
   readonly initial: boolean
-  readonly inlineDiffEditorBreakpoint: number
   readonly inProgress: boolean
   readonly inputActions: readonly ActionButton[]
   readonly inputBoxHeight: number
