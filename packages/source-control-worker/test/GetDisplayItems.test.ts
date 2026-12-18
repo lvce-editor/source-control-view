@@ -181,17 +181,17 @@ test('getDisplayItems - tree mode builds independent nested folders for each gro
 
   expect(actual.map(({ depth, directory, file, label }) => ({ depth, directory, file, label }))).toEqual([
     { depth: undefined, directory: undefined, file: '', label: 'Changes' },
-    { depth: 0, directory: undefined, file: '/root.ts', label: 'root.ts' },
     { depth: 0, directory: '/src', file: '', label: 'src' },
     { depth: 1, directory: '/src/nested', file: '', label: 'nested' },
     { depth: 2, directory: undefined, file: '/src/nested/a.ts', label: 'a.ts' },
     { depth: 1, directory: undefined, file: '/src/z.ts', label: 'z.ts' },
+    { depth: 0, directory: undefined, file: '/root.ts', label: 'root.ts' },
     { depth: undefined, directory: undefined, file: '', label: 'Staged Changes' },
     { depth: 0, directory: '/src', file: '', label: 'src' },
     { depth: 1, directory: undefined, file: '/src/z.ts', label: 'z.ts' },
   ])
   expect(actual[0].badgeCount).toBe(3)
-  expect(actual.filter((item) => item.file).map((item) => item.file)).toEqual(['/root.ts', '/src/nested/a.ts', '/src/z.ts', '/src/z.ts'])
+  expect(actual.filter((item) => item.file).map((item) => item.file)).toEqual(['/src/nested/a.ts', '/src/z.ts', '/root.ts', '/src/z.ts'])
 })
 
 test('getDisplayItems - tree mode hides only descendants of a collapsed folder', async () => {

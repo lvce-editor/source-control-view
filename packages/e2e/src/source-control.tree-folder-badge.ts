@@ -34,7 +34,7 @@ export const test: Test = async ({ ContextMenu, expect, Extension, FileSystem, L
   await expect(electronFourLabel).toHaveText('electron-4')
   const electronFourBadge = electronFourDirectory.locator('.SourceControlBadge')
   await expect(electronFourBadge).toHaveCount(0)
-  const nestedDirectory = treeItems.nth(5)
+  const nestedDirectory = treeItems.nth(4)
   const nestedLabel = nestedDirectory.locator('.Label')
   await expect(nestedLabel).toHaveText('nested')
   const nestedBadge = nestedDirectory.locator('.SourceControlBadge')
