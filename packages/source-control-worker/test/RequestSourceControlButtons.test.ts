@@ -105,3 +105,32 @@ test('requestSourceControlButtons preserves web-incompatible extensions in elect
   expect(result[0].label).toBe('Commit & Sync')
   expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Electron]])
 })
+
+test('requestSourceControlButtons ignores invalid contributions', async () => {
+  const validButton = { command: 'test.commit', icon: 'Check', id: 'test.commit', label: 'Commit' }
+  const mockExtensions = [
+    null,
+    { 'source-control-buttons': 'not-an-array' },
+    {
+      'source-control-buttons': [
+        null,
+        1,
+        'button',
+        { label: 'Missing Command' },
+        { command: 42, label: 'Invalid Command' },
+        { command: 'test.noLabel' },
+        { command: 'test.invalidIcon', icon: { path: 'icon.svg' }, label: 'Invalid Icon' },
+        validButton,
+      ],
+    },
+  ]
+  using _mockRpc = ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.getAllExtensions': async (): Promise<typeof mockExtensions> => mockExtensions,
+    }),
+  )
+
+  const result = await requestSourceControlButtons('', 0, '')
+
+  expect(result).toEqual([validButton])
+})

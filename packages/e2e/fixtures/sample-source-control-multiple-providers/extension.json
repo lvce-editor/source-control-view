@@ -1,0 +1,8 @@
+{
+  "id": "builtin.sample-source-control-multiple-providers",
+  "name": "Sample Source Control Multiple Providers",
+  "browser": "src/index.ts",
+  "isolated": true,
+  "activation": ["onSourceControl", "onSourceControl:file", "onSourceControl:memfs"],
+  "sourceControlProviders": [{ "id": "healthy" }, { "id": "broken" }, { "id": "duplicate" }]
+}

@@ -5,6 +5,7 @@ import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 import * as ExtensionHostSourceControl from '../ExtensionHostSourceControl/ExtensionHostSourceControl.ts'
 import * as ExtensionMeta from '../ExtensionMeta/ExtensionMeta.ts'
 import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
+import { withProviderMetadataTimeout } from '../WithTimeout/WithTimeout.ts'
 
 export const acceptInput = (providerId: string, text: string, assetDir: string, platform: number, applicationId: string): Promise<boolean | void> => {
   Assert.string(providerId)
@@ -25,7 +26,7 @@ export const getShowGenerateCommitMessageButton = async (
 ): Promise<boolean> => {
   Assert.string(providerId)
   try {
-    const features = await ExtensionHostSourceControl.getFeatures(providerId, assetDir, platform, applicationId)
+    const features = await withProviderMetadataTimeout(ExtensionHostSourceControl.getFeatures(providerId, assetDir, platform, applicationId))
     if (!features || typeof features !== 'object') {
       return true
     }
@@ -42,20 +43,32 @@ export const getChangedFiles = (providerId: string, assetDir: string, platform: 
   return ExtensionHostSourceControl.getChangedFiles(providerId, assetDir, platform, applicationId)
 }
 
+const toBadgeCount = (value: unknown): number => {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    return 0
+  }
+  return Math.floor(value)
+}
+
 const getProviderBadgeCount = async (providerId: string, assetDir: string, platform: number, applicationId: string): Promise<number> => {
   try {
-    return await ExecuteProvider.executeProvider({
-      applicationId,
-      assetDir,
-      event: 'none',
-      method: 'ExtensionHostSourceControl.getBadgeCount',
-      params: [providerId],
-      platform,
-    })
+    const badgeCount = await withProviderMetadataTimeout(
+      ExecuteProvider.executeProvider<unknown>({
+        applicationId,
+        assetDir,
+        event: 'none',
+        method: 'ExtensionHostSourceControl.getBadgeCount',
+        params: [providerId],
+        platform,
+      }),
+    )
+    return toBadgeCount(badgeCount)
   } catch {
     try {
-      const changedFiles = await ExtensionHostSourceControl.getChangedFiles(providerId, assetDir, platform, applicationId)
-      return changedFiles.length
+      const changedFiles: unknown = await withProviderMetadataTimeout(
+        ExtensionHostSourceControl.getChangedFiles(providerId, assetDir, platform, applicationId),
+      )
+      return Array.isArray(changedFiles) ? changedFiles.length : 0
     } catch {
       return 0
     }
@@ -115,7 +128,9 @@ export const getCurrentBranch = async (
 ): Promise<string> => {
   for (const providerId of providerIds) {
     try {
-      const branch = await ExtensionHostSourceControl.getCurrentBranch(providerId, root, assetDir, platform, applicationId)
+      const branch = await withProviderMetadataTimeout(
+        ExtensionHostSourceControl.getCurrentBranch(providerId, root, assetDir, platform, applicationId),
+      )
       if (typeof branch === 'string' && branch.trim()) {
         return branch.trim()
       }
@@ -135,7 +150,9 @@ export const getDefaultCommitMessage = async (
 ): Promise<string> => {
   for (const providerId of providerIds) {
     try {
-      const message = await ExtensionHostSourceControl.getDefaultCommitMessage(providerId, root, assetDir, platform, applicationId)
+      const message = await withProviderMetadataTimeout(
+        ExtensionHostSourceControl.getDefaultCommitMessage(providerId, root, assetDir, platform, applicationId),
+      )
       if (typeof message === 'string' && message.trim()) {
         return message.trim()
       }
@@ -211,14 +228,16 @@ export const getProgress = async (providerIds: readonly string[], assetDir: stri
   for (const id of providerIds) {
     try {
       if (
-        await ExecuteProvider.executeProvider({
-          applicationId,
-          assetDir,
-          event: 'none',
-          method: 'ExtensionHostSourceControl.getProgress',
-          params: [id],
-          platform,
-        })
+        await withProviderMetadataTimeout(
+          ExecuteProvider.executeProvider<boolean>({
+            applicationId,
+            assetDir,
+            event: 'none',
+            method: 'ExtensionHostSourceControl.getProgress',
+            params: [id],
+            platform,
+          }),
+        )
       ) {
         return true
       }

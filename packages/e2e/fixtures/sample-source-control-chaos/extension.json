@@ -1,0 +1,68 @@
+{
+  "id": "builtin.sample-source-control-chaos",
+  "name": "Sample Source Control Chaos",
+  "description": "Source control provider whose methods can be configured to throw, hang, wait for a release or return malformed data",
+  "browser": "src/index.ts",
+  "isolated": true,
+  "activation": [
+    "onSourceControl",
+    "onSourceControl:file",
+    "onSourceControl:memfs",
+    "onCommand:chaos.configure",
+    "onCommand:chaos.disposeProvider",
+    "onCommand:chaos.release",
+    "onCommand:chaos.getCalls",
+    "onCommand:chaos.waitForCalls",
+    "onCommand:chaos.setFiles",
+    "onCommand:chaos.stage",
+    "onCommand:chaos.unstage",
+    "onCommand:chaos.discard",
+    "onCommand:chaos.commit"
+  ],
+  "sourceControlProviders": [
+    {
+      "id": "chaos"
+    }
+  ],
+  "commands": [
+    { "id": "chaos.configure", "label": "Configure" },
+    { "id": "chaos.disposeProvider", "label": "Dispose Provider" },
+    { "id": "chaos.release", "label": "Release" },
+    { "id": "chaos.getCalls", "label": "Get Calls" },
+    { "id": "chaos.waitForCalls", "label": "Wait For Calls" },
+    { "id": "chaos.setFiles", "label": "Set Files" },
+    { "id": "chaos.stage", "label": "Stage" },
+    { "id": "chaos.unstage", "label": "Unstage" },
+    { "id": "chaos.discard", "label": "Discard" },
+    { "id": "chaos.commit", "label": "Commit" }
+  ],
+  "source-control-actions": {
+    "index-item": [
+      {
+        "command": "chaos.unstage",
+        "label": "Unstage",
+        "icon": "Remove"
+      }
+    ],
+    "working-tree-item": [
+      {
+        "command": "chaos.discard",
+        "label": "Discard",
+        "icon": "Discard"
+      },
+      {
+        "command": "chaos.stage",
+        "label": "Stage",
+        "icon": "Add"
+      }
+    ]
+  },
+  "source-control-buttons": [
+    {
+      "command": "chaos.commit",
+      "id": "chaos.commit",
+      "icon": "Check",
+      "label": "Commit"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "builtin.sample-source-control-activation-error",
+  "name": "Sample Source Control Activation Error",
+  "browser": "src/index.ts",
+  "isolated": true,
+  "activation": ["onSourceControl", "onSourceControl:file", "onSourceControl:memfs"],
+  "sourceControlProviders": [{ "id": "activation-error" }]
+}

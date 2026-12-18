@@ -95,3 +95,27 @@ test('a pending command is discarded when provider IDs change', async () => {
   await pending
   expect(SourceControlStates.get(id).newState).toEqual(current)
 })
+
+test('an input edit is kept when providers finish loading while it is pending', async () => {
+  const state = { ...createDefaultState(), id: 720, loading: true }
+  const { id } = state
+  SourceControlStates.set(id, state, state)
+  const response = Promise.withResolvers<SourceControlState>()
+  const pending = SourceControlStates.wrapCommand(async () => response.promise)(id)
+  const loaded = {
+    ...state,
+    allGroups: [{ id: 'working-tree', items: [{ file: 'a.txt' }], label: 'Changes' }],
+    enabledProviderIds: ['sample'],
+    loading: false,
+  }
+  SourceControlStates.set(id, state, loaded)
+  response.resolve({ ...state, allGroups: [], inputBoxHeight: 60, inputValue: 'typed while loading' })
+  await pending
+  const { inputPaddingBlock } = state
+  expect(SourceControlStates.get(id).newState).toEqual({
+    ...loaded,
+    headerHeight: 60 + inputPaddingBlock,
+    inputBoxHeight: 60,
+    inputValue: 'typed while loading',
+  })
+})

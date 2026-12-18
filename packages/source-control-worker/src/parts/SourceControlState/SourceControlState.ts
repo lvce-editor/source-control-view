@@ -26,6 +26,7 @@ export interface SourceControlState {
   readonly focus: number
   readonly focusedIndex: number
   readonly gitRoot: string
+  readonly groupsRequestId: number
   readonly handleOffset: number
   readonly headerHeight: number
   readonly height: number

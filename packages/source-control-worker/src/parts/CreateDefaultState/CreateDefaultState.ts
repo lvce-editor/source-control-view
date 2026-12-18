@@ -19,6 +19,7 @@ export const createDefaultState = (): SourceControlState => ({
   focus: 0,
   focusedIndex: -1,
   gitRoot: '',
+  groupsRequestId: 0,
   handleOffset: 0,
   headerHeight: 40,
   height: 100,

@@ -99,3 +99,14 @@ test('an extension reload does not overwrite a newer live component state edit',
   await loadContentCommand(4, undefined)
   expect(SourceControlStates.get(4).newState.providerUnavailableMessage).toBe('No source control extensions are installed.')
 })
+
+test('initial load keeps a message entered before the load started', async () => {
+  registerProviders(async () => [])
+  const state = { ...createDefaultState(), id: 5, inputSource: InputSource.Script, inputValue: 'typed early', loading: true }
+  SourceControlStates.set(5, state, state)
+  await loadContentCommand(5, { inputValue: 'saved message' })
+  expect(SourceControlStates.get(5).newState).toMatchObject({
+    inputValue: 'typed early',
+    loading: false,
+  })
+})

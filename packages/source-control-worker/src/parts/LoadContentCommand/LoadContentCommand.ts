@@ -1,10 +1,14 @@
 import { getHeaderHeight } from '../GetHeaderHeight/GetHeaderHeight.ts'
+import { withNewerGroups } from '../KeepNewerGroups/KeepNewerGroups.ts'
 import { loadContent } from '../LoadContent/LoadContent.ts'
 import * as SourceControlStates from '../SourceControlStates/SourceControlStates.ts'
 
 export const loadContentCommand = SourceControlStates.wrapAsyncCommand(async (context, savedState: unknown) => {
   const state = context.getState()
-  const { componentStateRevision, inputValue: previousInputValue, loading, progressRequestId } = state
+  const { componentStateRevision, inputValue: initialInputValue, loading, progressRequestId } = state
+  // The initial load starts from an empty input. A message entered before the load
+  // started is newer than the saved or default message and must be kept.
+  const previousInputValue = loading ? '' : initialInputValue
   const loaded = await loadContent(state, savedState)
   await context.updateState((current) => {
     if (current.componentStateRevision !== componentStateRevision) {
@@ -14,7 +18,7 @@ export const loadContentCommand = SourceControlStates.wrapAsyncCommand(async (co
       current.enabledProviderIds.length === loaded.enabledProviderIds.length &&
       current.enabledProviderIds.every((id, index) => id === loaded.enabledProviderIds[index])
     const loadedState = {
-      ...loaded,
+      ...withNewerGroups(current, loaded),
       inProgress: (sameProviders && current.progressRequestId !== progressRequestId ? current : loaded).inProgress,
       progressRequestId: current.progressRequestId,
     }

@@ -1,0 +1,58 @@
+{
+  "id": "builtin.sample-source-control-invalid-manifest",
+  "name": "Sample Source Control Invalid Manifest",
+  "browser": "src/index.ts",
+  "isolated": true,
+  "activation": ["onSourceControl", "onSourceControl:file", "onSourceControl:memfs", "onCommand:invalidManifest.stage"],
+  "sourceControlProviders": [
+    {
+      "id": "invalid-manifest"
+    }
+  ],
+  "commands": [
+    {
+      "id": "invalidManifest.stage",
+      "label": "Stage"
+    }
+  ],
+  "source-control-icons": [
+    null,
+    42,
+    {
+      "path": "icon.svg"
+    }
+  ],
+  "source-control-actions": {
+    "index": null,
+    "index-item": "not-an-array",
+    "working-tree": [
+      null,
+      1,
+      {
+        "label": "Missing Command"
+      },
+      {
+        "command": 42,
+        "label": "Invalid Command"
+      }
+    ],
+    "working-tree-item": [
+      null,
+      {
+        "command": "invalidManifest.open"
+      },
+      {
+        "command": "invalidManifest.stage",
+        "label": "Stage",
+        "icon": "Add"
+      }
+    ]
+  },
+  "source-control-buttons": [
+    null,
+    1,
+    {
+      "label": "Missing Command"
+    }
+  ]
+}

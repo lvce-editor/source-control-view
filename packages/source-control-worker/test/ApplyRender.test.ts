@@ -114,3 +114,73 @@ test('applyRender - handles duplicate diff types', (): void => {
   expect(result[0]).toEqual([ViewletCommand.SetFocusContext, 6, 7])
   expect(result[1]).toEqual([ViewletCommand.SetFocusContext, 6, 7])
 })
+
+test('applyRender - restores the input value when the whole dom is replaced', (): void => {
+  const oldState: SourceControlState = {
+    ...createDefaultState(),
+    id: 4,
+    inputValue: 'typed while loading',
+    loading: true,
+  }
+  const newState: SourceControlState = {
+    ...oldState,
+    loading: false,
+  }
+
+  const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderIncremental])
+
+  expect(result).toHaveLength(2)
+  expect(result[0]).toEqual([ViewletCommand.SetDom2, 4, expect.any(Array)])
+  expect(result[1]).toEqual([ViewletCommand.SetValueByName, 4, expect.any(String), 'typed while loading'])
+})
+
+test('applyRender - does not render the input value twice when the dom is replaced', (): void => {
+  const oldState: SourceControlState = {
+    ...createDefaultState(),
+    id: 5,
+    loading: true,
+  }
+  const newState: SourceControlState = {
+    ...oldState,
+    inputValue: 'restored message',
+    loading: false,
+  }
+
+  const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderIncremental, DiffType.RenderValue])
+
+  expect(result).toHaveLength(2)
+  expect(result[1]).toEqual([ViewletCommand.SetValueByName, 5, expect.any(String), 'restored message'])
+})
+
+test('applyRender - does not render an empty input value after replacing the dom', (): void => {
+  const oldState: SourceControlState = {
+    ...createDefaultState(),
+    id: 6,
+    loading: true,
+  }
+  const newState: SourceControlState = {
+    ...oldState,
+    loading: false,
+  }
+
+  const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderIncremental])
+
+  expect(result).toHaveLength(1)
+})
+
+test('applyRender - patches keep the existing input element and value', (): void => {
+  const oldState: SourceControlState = {
+    ...createDefaultState(),
+    id: 7,
+    inputValue: 'message',
+  }
+  const newState: SourceControlState = {
+    ...oldState,
+    inProgress: true,
+  }
+
+  const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderIncremental])
+
+  expect(result).toHaveLength(1)
+  expect(result[0][0]).toBe('Viewlet.setPatches')
+})
