@@ -98,3 +98,58 @@ test.each(['provider', 'filesystem'])('handleClickFile does not open a diff afte
   expect(extensionRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'index.ts']])
   expect(rendererRpc.invocations.some((invocation) => invocation[2] === 'Main.openUri')).toBe(false)
 })
+
+test('handleClickFile opens a deleted file as HEAD content against an empty right side without reading the working tree', async (): Promise<void> => {
+  using extensionRpc = ExtensionHost.registerMockRpc({
+    'ExtensionHostSourceControl.getFileBefore': async (): Promise<string> => 'old content',
+  })
+  using _activationRpc = ExtensionManagementWorker.registerMockRpc(
+    withApplicationRouting({
+      'Extensions.activateByEvent': async (): Promise<void> => {},
+    }),
+  )
+  using rendererRpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'FileSystem.readFile': async (): Promise<string> => {
+        throw new Error('deleted file does not exist')
+      },
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+  const state = { ...createDefaultState(), enabledProviderIds: ['git'], root: '/workspace', width: 800 }
+
+  const result = await handleClickFile(state, { decorationStrikeThrough: true, file: 'src/deleted.ts' })
+
+  expect(result).toBe(state)
+  expect(extensionRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/deleted.ts']])
+  expect(rendererRpc.invocations.some((invocation) => invocation[2] === 'FileSystem.readFile')).toBe(false)
+  expect(rendererRpc.invocations.at(-1)).toEqual(['Application.execute', '', 'Main.openUri', { uri: 'diff://data://old content<->untitled://' }])
+})
+
+test.each(['added', 'untracked'])(
+  'handleClickFile opens a %s file with an empty left side when the provider has no HEAD version',
+  async (): Promise<void> => {
+    using extensionRpc = ExtensionHost.registerMockRpc({
+      'ExtensionHostSourceControl.getFileBefore': async (): Promise<string> => '',
+    })
+    using _activationRpc = ExtensionManagementWorker.registerMockRpc(
+      withApplicationRouting({
+        'Extensions.activateByEvent': async (): Promise<void> => {},
+      }),
+    )
+    using rendererRpc = RendererWorker.registerMockRpc(
+      withRendererApplicationRouting({
+        'FileSystem.readFile': async (): Promise<string> => 'new content',
+        'Main.openUri': async (): Promise<void> => {},
+      }),
+    )
+    const state = { ...createDefaultState(), enabledProviderIds: ['git'], root: '/workspace', width: 800 }
+
+    const result = await handleClickFile(state, { decorationStrikeThrough: false, file: 'src/new.ts' })
+
+    expect(result).toBe(state)
+    expect(extensionRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/new.ts']])
+    expect(rendererRpc.invocations).toContainEqual(['Application.execute', '', 'FileSystem.readFile', '/workspace/src/new.ts'])
+    expect(rendererRpc.invocations.at(-1)).toEqual(['Application.execute', '', 'Main.openUri', { uri: 'diff://data://<->/workspace/src/new.ts' }])
+  },
+)

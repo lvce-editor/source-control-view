@@ -179,7 +179,12 @@ const acceptInput = () => {
   commitAll()
 }
 
-const getFileBefore = (_path) => {
+// Like git, files that are added or untracked have no HEAD version.
+const getFileBefore = (path) => {
+  const decoration = decorations[path]
+  if (decoration && (decoration.icon === IconType.Added || decoration.icon === IconType.Untracked)) {
+    return ''
+  }
   return 'head content'
 }
 
