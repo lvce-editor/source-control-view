@@ -3,6 +3,7 @@ import { AriaRoles } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getButtonsVirtualDom } from '../GetButtonsVirtualDom/GetButtonsVirtualDom.ts'
 import * as GetFileIconVirtualDom from '../GetFileIconVirtualDom/GetFileIconVirtualDom.ts'
 import * as GetIconVirtualDom from '../GetIconVirtualDom/GetIconVirtualDom.ts'
@@ -47,6 +48,7 @@ export const createItemOther = (item: VisibleItem): readonly VirtualDomNode[] =>
     focused,
     icon,
     indent,
+    index,
     label,
     posInSet,
     selected,
@@ -65,7 +67,9 @@ export const createItemOther = (item: VisibleItem): readonly VirtualDomNode[] =>
       ariaSetSize: setSize,
       childCount: 2 + (iconsDom.length > 0 ? 1 : 0) + (hasButtons ? 1 : 0),
       className: treeItemClassName,
+      'data-index': index,
       id: getSourceControlItemId(selected, focused),
+      onClick: DomEventListenerFunctions.HandleClickAt,
       role: AriaRoles.TreeItem,
       title: file,
       type: VirtualDomElements.Div,

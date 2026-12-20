@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import { DirentType } from '@lvce-editor/constants'
 import { IconThemeWorker, RendererWorker as ParentRpc, ExtensionHost, ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import type { SourceControlState } from '../src/parts/SourceControlState/SourceControlState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -48,6 +49,7 @@ test('handleClickAt - dispatches a file button by target name', async () => {
         groupId: 'working-tree',
         icon: '',
         indent: 0,
+        index: 0,
         label: 'test.css',
         posInSet: 1,
         setSize: 1,
@@ -59,4 +61,36 @@ test('handleClickAt - dispatches a file button by target name', async () => {
   await handleClickAt(state, 100, 50, 'Stage')
 
   expect(extensionHostMockRpc.invocations).toContainEqual(['Extensions.executeCommand', 'sample.stage', 'test.css'])
+})
+
+test('handleClickAt - selects the row from data-index even when the pointer position maps to another row', async () => {
+  const createFileItem = (file: string): SourceControlState['items'][number] => ({
+    badgeCount: 0,
+    decorationIcon: '',
+    decorationIconTitle: '',
+    decorationStrikeThrough: false,
+    detail: '',
+    file,
+    groupId: 'changes',
+    icon: '',
+    label: file,
+    posInSet: 1,
+    setSize: 1,
+    type: DirentType.File,
+  })
+  const items = ['a.txt', 'b.txt', 'c.txt', 'd.txt', 'e.txt'].map(createFileItem)
+  const state: SourceControlState = {
+    ...createDefaultState(),
+    anchorItem: 'changes\0a.txt',
+    headerHeight: 50,
+    itemHeight: 30,
+    items,
+    maxLineY: items.length,
+    minLineY: 0,
+    y: 100,
+  }
+  // y=180 maps to row 1 by coordinates, but the clicked row has data-index 3.
+  const result = await handleClickAt(state, 0, 180, '', true, '3')
+  expect(result.focusedIndex).toBe(3)
+  expect(result.selectedItems).toEqual(['changes\0a.txt', 'changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
 })

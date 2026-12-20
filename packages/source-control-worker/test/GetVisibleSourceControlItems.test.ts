@@ -77,6 +77,7 @@ test('getVisibleSourceControlItems - single item', () => {
       buttons: actionsCache['test-item'],
       fileIcon: 'file-icon',
       indent: 16,
+      index: 0,
       selected: false,
     },
   ])
@@ -174,6 +175,7 @@ test('getVisibleSourceControlItems - multiple items', () => {
       buttons: actionsCache['test1-item'],
       fileIcon: 'file-icon1',
       indent: 16,
+      index: 0,
       selected: false,
     },
     {
@@ -181,6 +183,7 @@ test('getVisibleSourceControlItems - multiple items', () => {
       buttons: actionsCache['test2-item'],
       fileIcon: 'file-icon2',
       indent: 16,
+      index: 1,
       selected: false,
     },
   ])

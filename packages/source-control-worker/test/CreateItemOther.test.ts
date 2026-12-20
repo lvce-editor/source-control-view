@@ -4,6 +4,7 @@ import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleItem } from '../src/parts/VisibleItem/VisibleItem.ts'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { createItemOther } from '../src/parts/CreateItemOther/CreateItemOther.ts'
+import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getLabelClassName } from '../src/parts/GetLabelClassName/GetLabelClassName.ts'
 
 const createItem = (overrides: Partial<VisibleItem> = {}): VisibleItem => ({
@@ -18,6 +19,7 @@ const createItem = (overrides: Partial<VisibleItem> = {}): VisibleItem => ({
   groupId: 'changes',
   icon: '',
   indent: 0,
+  index: 0,
   label: 'index.ts',
   posInSet: 1,
   setSize: 1,
@@ -58,4 +60,9 @@ test('createItemOther - with detail', () => {
 test('createItemOther - focused item uses the focused id', () => {
   const dom = createItemOther(createItem({ focused: true }))
   expect(dom[0].id).toBeDefined()
+})
+
+test('createItemOther - row renders its absolute index and handles its own clicks', () => {
+  const dom = createItemOther(createItem({ index: 7 }))
+  expect(dom[0]).toEqual(expect.objectContaining({ 'data-index': 7, onClick: DomEventListenerFunctions.HandleClickAt }))
 })

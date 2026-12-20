@@ -190,6 +190,7 @@ test('selectIndex - file', async (): Promise<void> => {
         buttons: [],
         fileIcon: '',
         indent: 16,
+        index: 0,
       },
     ],
   }

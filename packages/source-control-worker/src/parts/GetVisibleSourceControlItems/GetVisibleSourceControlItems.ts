@@ -33,6 +33,7 @@ export const getVisibleSourceControlItems = (
       fileIcon,
       ...(i === focusedIndex && { focused: true }),
       indent,
+      index: i,
       selected: selectedItems.includes(`${item.groupId}\0${item.file}`),
     })
   }

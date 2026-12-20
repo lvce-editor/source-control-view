@@ -48,7 +48,6 @@ export const getSourceControlListVirtualDom = (
           ? MergeClassNames.mergeClassNames(itemsClassName, 'FocusOutline')
           : itemsClassName,
       onBlur: DomEventListenerFunctions.HandleListBlur,
-      onClick: DomEventListenerFunctions.HandleClickAt,
       onFocus: DomEventListenerFunctions.HandleListFocus,
       onPointerOut: DomEventListenerFunctions.HandleMouseOutAt,
       onPointerOver: DomEventListenerFunctions.HandleMouseOverAt,
