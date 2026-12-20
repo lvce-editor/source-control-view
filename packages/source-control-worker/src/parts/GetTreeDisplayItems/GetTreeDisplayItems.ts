@@ -62,6 +62,32 @@ const addDirectoryDisplayItems = (
   return true
 }
 
+interface TreeEntry {
+  readonly item: GroupItem
+  readonly parts: readonly string[]
+}
+
+const splitPath = (file: string): readonly string[] => file.split('/').filter(Boolean)
+
+// Compares two paths segment by segment. At each level, folders sort before files
+// (like VS Code), and segments of the same kind are compared by name. Keeping every
+// directory's descendants contiguous lets the walk emit each directory row once.
+const compareTreePaths = (a: readonly string[], b: readonly string[]): number => {
+  const length = Math.min(a.length, b.length)
+  for (let i = 0; i < length; i++) {
+    const aIsFolder = i < a.length - 1
+    const bIsFolder = i < b.length - 1
+    if (aIsFolder !== bIsFolder) {
+      return aIsFolder ? -1 : 1
+    }
+    const result = a[i].localeCompare(b[i])
+    if (result !== 0) {
+      return result
+    }
+  }
+  return a.length - b.length
+}
+
 export const getTreeDisplayItems = (
   items: readonly GroupItem[],
   groupId: string,
@@ -71,9 +97,9 @@ export const getTreeDisplayItems = (
 ): readonly DisplayItem[] => {
   const displayItems: DisplayItem[] = []
   const directories = new Set<string>()
-  const sortedItems = items.toSorted((a, b) => a.file.localeCompare(b.file))
-  for (const item of sortedItems) {
-    const parts = item.file.split('/').filter(Boolean)
+  const entries = items.map((item): TreeEntry => ({ item, parts: splitPath(item.file) }))
+  const sortedEntries = entries.toSorted((a, b) => compareTreePaths(a.parts, b.parts))
+  for (const { item, parts } of sortedEntries) {
     if (addDirectoryDisplayItems(displayItems, directories, parts, groupId, expandedGroups, baseItem, item.file)) {
       displayItems.push(getFileDisplayItem(item, groupId, parts.length - 1, iconDefinitions))
     }
