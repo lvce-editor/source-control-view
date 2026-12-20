@@ -14,6 +14,7 @@ const item: VisibleItem = {
   groupId: 'test',
   icon: '',
   indent: 0,
+  index: 0,
   label: 'test',
   posInSet: 1,
   setSize: 1,

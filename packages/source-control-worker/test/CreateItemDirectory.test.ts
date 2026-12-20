@@ -3,6 +3,7 @@ import { DirentType } from '@lvce-editor/constants'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleItem } from '../src/parts/VisibleItem/VisibleItem.ts'
 import { createItemDirectory } from '../src/parts/CreateItemDirectory/CreateItemDirectory.ts'
+import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 
 test('createItemDirectory - basic directory', () => {
   const item: VisibleItem = {
@@ -17,6 +18,7 @@ test('createItemDirectory - basic directory', () => {
     groupId: 'test',
     icon: 'Directory',
     indent: 0,
+    index: 0,
     label: 'test',
     posInSet: 1,
     setSize: 2,
@@ -30,6 +32,8 @@ test('createItemDirectory - basic directory', () => {
       ariaSetSize: 2,
       childCount: 3,
       className: 'TreeItem Indent-0 IndentRight-12',
+      'data-index': 0,
+      onClick: DomEventListenerFunctions.HandleClickAt,
       role: 'treeitem',
       type: VirtualDomElements.Div,
     },
@@ -85,6 +89,7 @@ test('createItemDirectory - expanded directory with badge and buttons', () => {
     groupId: 'test',
     icon: 'Directory',
     indent: 0,
+    index: 3,
     label: 'test',
     posInSet: 1,
     setSize: 2,
@@ -98,6 +103,8 @@ test('createItemDirectory - expanded directory with badge and buttons', () => {
       ariaSetSize: 2,
       childCount: 5,
       className: 'TreeItem Indent-0 IndentRight-12',
+      'data-index': 3,
+      onClick: DomEventListenerFunctions.HandleClickAt,
       role: 'treeitem',
       type: 4,
     },
@@ -171,6 +178,7 @@ test('createItemDirectory - tree folder renders its folder icon after the chevro
     groupId: 'changes',
     icon: 'ChevronRight',
     indent: 0,
+    index: 0,
     label: 'src',
     posInSet: 1,
     setSize: 1,
@@ -219,6 +227,7 @@ test('createItemDirectory - tree folder row renders no badge even with a nonzero
     groupId: 'changes',
     icon: 'ChevronDown',
     indent: 1,
+    index: 0,
     label: 'parts',
     posInSet: 1,
     setSize: 1,
@@ -244,6 +253,7 @@ test('createItemDirectory - group header keeps its badge when the count is zero'
     groupId: 'changes',
     icon: 'ChevronDown',
     indent: 0,
+    index: 0,
     label: 'Changes',
     posInSet: 1,
     setSize: 1,

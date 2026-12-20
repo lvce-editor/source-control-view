@@ -36,6 +36,7 @@ test('the focused source control tree points at its selected item', () => {
     groupId: 'changes',
     icon: '',
     indent: 0,
+    index: 0,
     label: 'a.txt',
     posInSet: 1,
     selected: true,
@@ -50,4 +51,9 @@ test('an unfocused source control tree has no active descendant', () => {
   const result = getSourceControlListVirtualDom([], 20, true, 0, 0)
   expect(result[0].childCount).toBe(2)
   expect(result[1]).toEqual(expect.objectContaining({ ariaActiveDescendant: undefined, className: 'ListItems SourceControlItems' }))
+})
+
+test('the list container leaves click handling to the rows', () => {
+  const result = getSourceControlListVirtualDom([], 0, false, 0, 0)
+  expect(result[1].onClick).toBeUndefined()
 })

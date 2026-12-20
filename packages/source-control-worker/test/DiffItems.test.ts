@@ -101,6 +101,7 @@ test('isEqual - different visibleItems', () => {
         groupId: '',
         icon: '',
         indent: 16,
+        index: 0,
         label: 'test.js',
         posInSet: 1,
         setSize: 1,

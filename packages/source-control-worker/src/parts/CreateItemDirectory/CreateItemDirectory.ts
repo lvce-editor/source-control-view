@@ -3,6 +3,7 @@ import { DirentType } from '@lvce-editor/constants'
 import { AriaRoles, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as GetBadgeVirtualDom from '../GetBadgeVirtualDom/GetBadgeVirtualDom.ts'
 import { getButtonsVirtualDom } from '../GetButtonsVirtualDom/GetButtonsVirtualDom.ts'
 import * as GetFileIconVirtualDom from '../GetFileIconVirtualDom/GetFileIconVirtualDom.ts'
@@ -13,7 +14,22 @@ import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 
 export const createItemDirectory = (item: VisibleItem): readonly VirtualDomNode[] => {
-  const { badgeCount, buttons, decorationStrikeThrough, directory, fileIcon, focused, icon, indent, label, posInSet, selected, setSize, type } = item
+  const {
+    badgeCount,
+    buttons,
+    decorationStrikeThrough,
+    directory,
+    fileIcon,
+    focused,
+    icon,
+    indent,
+    index,
+    label,
+    posInSet,
+    selected,
+    setSize,
+    type,
+  } = item
   const labelClassName = getLabelClassName(decorationStrikeThrough)
   const buttonsDom = getButtonsVirtualDom(buttons)
   const hasButtons = buttons.length
@@ -29,7 +45,9 @@ export const createItemDirectory = (item: VisibleItem): readonly VirtualDomNode[
       ariaSetSize: setSize,
       childCount: 2 + fileIconDom.length + (hasButtons ? 1 : 0) + (badgeDom.length > 0 ? 1 : 0),
       className: treeItemClassName,
+      'data-index': index,
       id: getSourceControlItemId(selected, focused),
+      onClick: DomEventListenerFunctions.HandleClickAt,
       role: AriaRoles.TreeItem,
       type: VirtualDomElements.Div,
     },
