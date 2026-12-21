@@ -10,11 +10,14 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/staged.css`, 'working tree content')
   await Workspace.setUri(tmpDir)
-  await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.stage', 'staged.css')
+  // The staged version differs from the working tree, so the file is listed under "Staged Changes"
+  // and under "Changes". The first entry is the staged one.
+  await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.stagePartially', 'staged.css')
   await SourceControl.show()
   await new Promise((resolve) => setTimeout(resolve, 2000))
-  const stagedFile = Locator('.SourceControlItems .TreeItem', { hasText: 'staged.css' })
-  await expect(stagedFile).toHaveCount(1)
+  const entries = Locator('.SourceControlItems .TreeItem', { hasText: 'staged.css' })
+  await expect(entries).toHaveCount(2)
+  const stagedFile = entries.nth(0)
 
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify the real row click path opens the staged file.
