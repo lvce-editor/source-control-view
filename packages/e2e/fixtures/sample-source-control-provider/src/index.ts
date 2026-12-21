@@ -1,4 +1,11 @@
-import { activate as activateExtensionApi, readDirWithFileTypes, registerCommand, registerSourceControlProvider, remove } from '@lvce-editor/api'
+import {
+  activate as activateExtensionApi,
+  readDirWithFileTypes,
+  readFile,
+  registerCommand,
+  registerSourceControlProvider,
+  remove,
+} from '@lvce-editor/api'
 
 const id = 'sample-source-control-provider' // TODO name it just sample-source-control-provider
 const label = 'Sample Source Control'
@@ -17,6 +24,8 @@ const IconType = {
 }
 
 const staged = Object.create(null)
+// Files with staged and unstaged changes: listed under "Staged Changes" and under "Changes".
+const partiallyStaged = Object.create(null)
 const committed = Object.create(null)
 
 const renamedFilesMap = Object.create(null)
@@ -91,7 +100,7 @@ const toStagedItem = (dirent, root) => {
 }
 
 const isStaged = (dirent) => {
-  return dirent.name in staged
+  return dirent.name in staged || dirent.name in partiallyStaged
 }
 
 const isCommitted = (dirent) => {
@@ -101,6 +110,9 @@ const isCommitted = (dirent) => {
 const isChanged = (dirent) => {
   if (isCommitted(dirent)) {
     return false
+  }
+  if (dirent.name in partiallyStaged) {
+    return true
   }
   if (isStaged(dirent)) {
     return false
@@ -154,8 +166,13 @@ const stage = (path) => {
   staged[path] = true
 }
 
+const stagePartially = (path) => {
+  partiallyStaged[path] = true
+}
+
 const unstage = (path) => {
   delete staged[path]
+  delete partiallyStaged[path]
 }
 
 const unstageAll = () => {
@@ -167,10 +184,14 @@ const unstageAll = () => {
 const commit = (path) => {
   committed[path] = true
   delete staged[path]
+  delete partiallyStaged[path]
 }
 
 const commitAll = () => {
   for (const path in staged) {
+    commit(path)
+  }
+  for (const path in partiallyStaged) {
     commit(path)
   }
 }
@@ -180,12 +201,32 @@ const acceptInput = () => {
 }
 
 // Like git, files that are added or untracked have no HEAD version.
-const getFileBefore = (path) => {
+const getHeadContent = (path) => {
   const decoration = decorations[path]
   if (decoration && (decoration.icon === IconType.Added || decoration.icon === IconType.Untracked)) {
     return ''
   }
   return 'head content'
+}
+
+// The INDEX ref asks for the staged version of a file. Like git, a fully staged file has the
+// working tree content in the index, a partially staged file has different content in the
+// index and an unstaged file has the HEAD content in the index.
+const getIndexContent = async (path) => {
+  if (path in partiallyStaged) {
+    return 'index content'
+  }
+  if (path in staged) {
+    return readFile(`${currentRootUri}/${path}`)
+  }
+  return getHeadContent(path)
+}
+
+const getFileBefore = async (path, ref) => {
+  if (ref === 'INDEX') {
+    return getIndexContent(path)
+  }
+  return getHeadContent(path)
 }
 
 const dispose = () => {}
@@ -219,6 +260,10 @@ const activate = async () => {
   registerCommand({
     id: 'sampleSourceControl.stage',
     execute: stage,
+  })
+  registerCommand({
+    id: 'sampleSourceControl.stagePartially',
+    execute: stagePartially,
   })
   registerCommand({
     id: 'sampleSourceControl.unstage',

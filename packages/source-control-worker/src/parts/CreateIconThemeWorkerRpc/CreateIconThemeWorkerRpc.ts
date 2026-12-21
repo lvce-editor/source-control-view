@@ -6,7 +6,7 @@ const send = (port: MessagePort): Promise<void> => {
 }
 
 export const createIconThemeWorkerRpc = async (): Promise<Rpc> => {
-  const rpc = await LazyTransferMessagePortRpcParent.create({
+  const rpc = LazyTransferMessagePortRpcParent.create({
     commandMap: {},
     send,
   })

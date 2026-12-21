@@ -24,6 +24,10 @@
       "label": "Stage"
     },
     {
+      "id": "sampleSourceControl.stagePartially",
+      "label": "Stage Partially"
+    },
+    {
       "id": "sampleSourceControl.unstage",
       "label": "Unstage"
     },
