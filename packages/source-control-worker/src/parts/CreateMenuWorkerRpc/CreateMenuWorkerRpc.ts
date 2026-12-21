@@ -5,6 +5,7 @@ const send = (port: MessagePort): Promise<void> => {
   return RendererWorker.invokeAndTransfer('SendMessagePortToExtensionHostWorker.sendMessagePortToMenuWorker', port)
 }
 
-export const createMenuWorkerRpc = (): Promise<Rpc> => {
+// Newer @lvce-editor/rpc versions create the lazy rpc synchronously; callers still await it.
+export const createMenuWorkerRpc = async (): Promise<Rpc> => {
   return LazyTransferMessagePortRpcParent.create({ commandMap: {}, send })
 }

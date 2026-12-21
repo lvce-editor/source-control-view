@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { openDiffEditor } from '../src/parts/OpenDiffEditor/OpenDiffEditor.ts'
-import { getExpectedDiffUri } from './test-util/GetExpectedDiffUri.ts'
+import { getExpectedDiffUri, getExpectedSourceControlUri } from './test-util/GetExpectedDiffUri.ts'
 import { withRendererApplicationRouting } from './test-util/WithApplicationRouting.ts'
 
 const modifiedFile = { deleted: false, file: 'src/file.ts', groupId: 'working-tree', providerId: 'git', root: '/workspace' }
@@ -32,7 +32,7 @@ test('openDiffEditor names the HEAD version instead of embedding its content', a
     }),
   )
 
-  await openDiffEditor({ deleted: false, file: 'a b&c.ts', groupId: 'index', providerId: 'git', root: 'file:///home/user/repo' }, '')
+  await openDiffEditor({ deleted: false, file: 'a b&c.ts', groupId: 'working-tree', providerId: 'git', root: 'file:///home/user/repo' }, '')
 
   const { uri } = rpc.invocations[0][3] as { readonly uri: string }
   const [left, right] = uri.slice('diff://'.length).split('<->', 2)
@@ -41,11 +41,71 @@ test('openDiffEditor names the HEAD version instead of embedding its content', a
   const params = new URLSearchParams(left.slice('scm://?'.length))
   expect(Object.fromEntries(params)).toEqual({
     file: 'a b&c.ts',
-    group: 'index',
+    group: 'working-tree',
     provider: 'git',
     ref: 'HEAD',
     root: 'file:///home/user/repo',
   })
+})
+
+test('openDiffEditor opens a staged file as HEAD against the index', async (): Promise<void> => {
+  using rpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+
+  await openDiffEditor({ ...modifiedFile, groupId: 'index' }, '')
+
+  expect(rpc.invocations).toEqual([
+    [
+      'Application.execute',
+      '',
+      'Main.openUri',
+      {
+        uri: getExpectedDiffUri(
+          'git',
+          'index',
+          '/workspace',
+          'src/file.ts',
+          getExpectedSourceControlUri('git', 'index', '/workspace', 'src/file.ts', 'INDEX'),
+        ),
+      },
+    ],
+  ])
+})
+
+test('openDiffEditor opens a staged deletion as HEAD against an empty right side', async (): Promise<void> => {
+  using rpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+
+  await openDiffEditor({ ...modifiedFile, deleted: true, groupId: 'index' }, '')
+
+  expect(rpc.invocations).toEqual([
+    ['Application.execute', '', 'Main.openUri', { uri: getExpectedDiffUri('git', 'index', '/workspace', 'src/file.ts', 'untitled://') }],
+  ])
+})
+
+test('openDiffEditor opens the unstaged changes of a partially staged file as the index against the working tree', async (): Promise<void> => {
+  using rpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+
+  await openDiffEditor({ ...modifiedFile, hasStagedChanges: true }, '')
+
+  expect(rpc.invocations).toEqual([
+    [
+      'Application.execute',
+      '',
+      'Main.openUri',
+      { uri: getExpectedDiffUri('git', 'working-tree', '/workspace', 'src/file.ts', '/workspace/src/file.ts', 'INDEX') },
+    ],
+  ])
 })
 
 test('openDiffEditor opens a deleted file against an empty right side', async (): Promise<void> => {

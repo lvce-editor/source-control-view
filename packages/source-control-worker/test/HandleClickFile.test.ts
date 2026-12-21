@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import { ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickFile } from '../src/parts/HandleClickFile/HandleClickFile.ts'
-import { getExpectedDiffUri } from './test-util/GetExpectedDiffUri.ts'
+import { getExpectedDiffUri, getExpectedSourceControlUri } from './test-util/GetExpectedDiffUri.ts'
 import { withRendererApplicationRouting } from './test-util/WithApplicationRouting.ts'
 
 const getOpenedUri = (invocations: readonly (readonly unknown[])[]): string => {
@@ -51,7 +51,15 @@ test('handleClickFile does not read file contents before opening the diff', asyn
       'Application.execute',
       'preview-1',
       'Main.openUri',
-      { uri: getExpectedDiffUri('git', 'index', '/workspace', 'index.ts', '/workspace/index.ts') },
+      {
+        uri: getExpectedDiffUri(
+          'git',
+          'index',
+          '/workspace',
+          'index.ts',
+          getExpectedSourceControlUri('git', 'index', '/workspace', 'index.ts', 'INDEX'),
+        ),
+      },
     ],
   ])
 })
@@ -81,6 +89,62 @@ test('handleClickFile uses the first enabled provider and an empty group when th
   await handleClickFile(state, { decorationStrikeThrough: false, file: 'src/new.ts' })
 
   expect(getOpenedUri(rendererRpc.invocations)).toBe(getExpectedDiffUri('first', '', '/workspace', 'src/new.ts', '/workspace/src/new.ts'))
+})
+
+const partiallyStagedGroups = [
+  { id: 'index', items: [{ file: 'src/staged.ts' }], label: 'Staged Changes' },
+  { id: 'working-tree', items: [{ file: 'src/staged.ts' }, { file: 'src/other.ts' }], label: 'Changes' },
+]
+
+test('handleClickFile opens the unstaged changes of a partially staged file as the index against the working tree', async (): Promise<void> => {
+  using rendererRpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+  const state = { ...createDefaultState(), allGroups: partiallyStagedGroups, enabledProviderIds: ['git'], root: '/workspace' }
+
+  await handleClickFile(state, { file: 'src/staged.ts', groupId: 'working-tree' })
+
+  expect(getOpenedUri(rendererRpc.invocations)).toBe(
+    getExpectedDiffUri('git', 'working-tree', '/workspace', 'src/staged.ts', '/workspace/src/staged.ts', 'INDEX'),
+  )
+})
+
+test('handleClickFile opens the staged entry of a partially staged file as HEAD against the index', async (): Promise<void> => {
+  using rendererRpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+  const state = { ...createDefaultState(), allGroups: partiallyStagedGroups, enabledProviderIds: ['git'], root: '/workspace' }
+
+  await handleClickFile(state, { file: 'src/staged.ts', groupId: 'index' })
+
+  expect(getOpenedUri(rendererRpc.invocations)).toBe(
+    getExpectedDiffUri(
+      'git',
+      'index',
+      '/workspace',
+      'src/staged.ts',
+      getExpectedSourceControlUri('git', 'index', '/workspace', 'src/staged.ts', 'INDEX'),
+    ),
+  )
+})
+
+test('handleClickFile keeps comparing unstaged-only files with HEAD', async (): Promise<void> => {
+  using rendererRpc = RendererWorker.registerMockRpc(
+    withRendererApplicationRouting({
+      'Main.openUri': async (): Promise<void> => {},
+    }),
+  )
+  const state = { ...createDefaultState(), allGroups: partiallyStagedGroups, enabledProviderIds: ['git'], root: '/workspace' }
+
+  await handleClickFile(state, { file: 'src/other.ts', groupId: 'working-tree' })
+
+  expect(getOpenedUri(rendererRpc.invocations)).toBe(
+    getExpectedDiffUri('git', 'working-tree', '/workspace', 'src/other.ts', '/workspace/src/other.ts'),
+  )
 })
 
 test('handleClickFile propagates editor failures', async (): Promise<void> => {
