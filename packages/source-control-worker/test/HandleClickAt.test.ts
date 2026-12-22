@@ -92,5 +92,5 @@ test('handleClickAt - selects the row from data-index even when the pointer posi
   // y=180 maps to row 1 by coordinates, but the clicked row has data-index 3.
   const result = await handleClickAt(state, 0, 180, '', true, '3')
   expect(result.focusedIndex).toBe(3)
-  expect(result.selectedItems).toEqual(['changes\0a.txt', 'changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
+  expect(result.selectedItems).toStrictEqual(['changes\0a.txt', 'changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
 })

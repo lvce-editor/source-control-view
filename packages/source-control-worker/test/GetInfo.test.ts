@@ -25,7 +25,7 @@ test('getInfo - returns allGroups from state', (): void => {
   }
   set(uid, state, state)
   const result = getInfo(uid)
-  expect(result).toEqual(groups)
+  expect(result).toStrictEqual(groups)
 })
 
 test('getInfo - returns empty array when no groups', (): void => {
@@ -37,7 +37,7 @@ test('getInfo - returns empty array when no groups', (): void => {
   }
   set(uid, state, state)
   const result = getInfo(uid)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getInfo - returns groups with items', (): void => {
@@ -61,6 +61,6 @@ test('getInfo - returns groups with items', (): void => {
   }
   set(uid, state, state)
   const result = getInfo(uid)
-  expect(result).toEqual(groups)
+  expect(result).toStrictEqual(groups)
   expect(result[0].items).toHaveLength(1)
 })

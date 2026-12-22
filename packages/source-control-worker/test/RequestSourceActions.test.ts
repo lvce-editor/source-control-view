@@ -25,12 +25,14 @@ test('requestSourceActions', async () => {
 
   const result = await requestSourceActions('/assets', PlatformType.Electron, '')
 
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     action1: [{ command: 'command1', label: 'label1' }],
     action2: [{ command: 'command2', label: 'label2' }],
     action3: [{ command: 'command3', label: 'label3' }],
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/assets', PlatformType.Electron]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/assets', PlatformType.Electron],
+  ])
 })
 
 test('requestSourceActions preserves remote extension contributions selected by extension management', async () => {
@@ -51,8 +53,8 @@ test('requestSourceActions preserves remote extension contributions selected by 
 
   const result = await requestSourceActions('', PlatformType.Web, '')
 
-  expect(result).toEqual({ action1: [{ command: 'command1', label: 'label1' }] })
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Web]])
+  expect({ ...result }).toStrictEqual({ action1: [{ command: 'command1', label: 'label1' }] })
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Web]])
 })
 
 test('combines contributions to the same group and ignores malformed actions', async () => {
@@ -69,7 +71,7 @@ test('combines contributions to the same group and ignores malformed actions', a
       ],
     }),
   )
-  expect(await requestSourceActions('', PlatformType.Web, '')).toEqual({
+  expect({ ...(await requestSourceActions('', PlatformType.Web, '')) }).toStrictEqual({
     'working-tree-item': [
       { command: 'one.stage', label: 'Stage' },
       { command: 'two.ignore', label: 'Ignore' },

@@ -30,7 +30,7 @@ test('getMissingIconRequests - skips group headers', (): void => {
     label: 'file.txt',
   })
   const result = getMissingIconRequests([header, file], {})
-  expect(result).toEqual([{ name: 'file.txt', path: '/test/file.txt', type: 1 }])
+  expect(result).toStrictEqual([{ name: 'file.txt', path: '/test/file.txt', type: 1 }])
 })
 
 test('getMissingIconRequests - preserves file-backed directory requests', (): void => {
@@ -40,7 +40,7 @@ test('getMissingIconRequests - preserves file-backed directory requests', (): vo
     type: DirentType.Directory,
   })
   const result = getMissingIconRequests([directory], {})
-  expect(result).toEqual([{ name: 'src', path: '/test/src', type: 2 }])
+  expect(result).toStrictEqual([{ name: 'src', path: '/test/src', type: 2 }])
 })
 
 test('getMissingIconRequests - uses full paths and deduplicates identical requests', (): void => {
@@ -57,7 +57,7 @@ test('getMissingIconRequests - uses full paths and deduplicates identical reques
     label: 'file.txt',
   })
   const result = getMissingIconRequests([first, second, duplicate], {})
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { name: 'file.txt', path: '/one/file.txt', type: 1 },
     { name: 'file.txt', path: '/two/file.txt', type: 1 },
   ])
@@ -70,5 +70,5 @@ test('getMissingIconRequests - keeps expanded directory requests separate', (): 
     type: DirentType.DirectoryExpanded,
   })
   const result = getMissingIconRequests([directory], {})
-  expect(result).toEqual([{ expanded: true, name: 'src', path: '/test/src', type: 2 }])
+  expect(result).toStrictEqual([{ expanded: true, name: 'src', path: '/test/src', type: 2 }])
 })

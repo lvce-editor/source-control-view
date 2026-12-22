@@ -10,7 +10,7 @@ test('readFile', async (): Promise<void> => {
   using mockRpc = RendererWorker.registerMockRpc(withRendererApplicationRouting(commandMap))
   const content = await readFile('test.txt', 'utf8', '')
   expect(content).toBe('test content')
-  expect(mockRpc.invocations).toEqual([['Application.execute', '', 'FileSystem.readFile', 'test.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['Application.execute', '', 'FileSystem.readFile', 'test.txt']])
 })
 
 test('readFile supports legacy desktop views without an application id', async (): Promise<void> => {
@@ -18,7 +18,7 @@ test('readFile supports legacy desktop views without an application id', async (
     'FileSystem.readFile': async (): Promise<string> => 'test content',
   })
   expect(await readFile('test.txt', 'utf8', undefined)).toBe('test content')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', 'test.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'test.txt']])
 })
 
 test('readFile uses utf8 by default', async (): Promise<void> => {
@@ -26,5 +26,5 @@ test('readFile uses utf8 by default', async (): Promise<void> => {
     'FileSystem.readFile': async (): Promise<string> => 'test content',
   })
   expect(await readFile('test.txt', undefined, undefined)).toBe('test content')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', 'test.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'test.txt']])
 })

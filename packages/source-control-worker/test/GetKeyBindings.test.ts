@@ -5,7 +5,7 @@ import { getKeyBindings } from '../src/parts/GetKeyBindings/GetKeyBindings.ts'
 
 test('getKeyBindings returns expected key bindings', (): void => {
   const result = getKeyBindings()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'Source Control.acceptInput',
       key: KeyModifier.CtrlCmd | KeyCode.Enter,

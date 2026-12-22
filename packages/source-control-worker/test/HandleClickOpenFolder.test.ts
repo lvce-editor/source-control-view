@@ -12,5 +12,5 @@ test('handleClickOpenFolder - opens folder dialog for the current application', 
   const result = await HandleClickOpenFolder.handleClickOpenFolder(state)
 
   expect(result).toBe(state)
-  expect(rpc.invocations).toEqual([['Application.execute', 'application-1', 'Dialog.openFolder']])
+  expect(rpc.invocations).toStrictEqual([['Application.execute', 'application-1', 'Dialog.openFolder']])
 })

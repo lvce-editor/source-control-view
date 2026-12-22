@@ -68,7 +68,7 @@ test('viewAsTree - rebuilds display items', async () => {
 
   const result = await ViewAsTree.viewAsTree(state)
 
-  expect(result.items.map(({ directory, label }) => ({ directory, label }))).toEqual([
+  expect(result.items.map(({ directory, label }) => ({ directory, label }))).toStrictEqual([
     { directory: undefined, label: 'Changes' },
     { directory: '/src', label: 'src' },
     { directory: undefined, label: 'file.ts' },
@@ -93,8 +93,8 @@ test('viewAsTree - expands groups without saved expansion state', async () => {
 
   const result = await ViewAsTree.viewAsTree(state)
 
-  expect(result.expandedGroups).toEqual({ changes: true })
-  expect(result.items.map(({ label }) => label)).toEqual(['Changes', 'src', 'file.ts'])
+  expect(result.expandedGroups).toStrictEqual({ changes: true })
+  expect(result.items.map(({ label }) => label)).toStrictEqual(['Changes', 'src', 'file.ts'])
 })
 
 test('viewAsTree - preserves explicitly collapsed groups', async () => {
@@ -106,6 +106,6 @@ test('viewAsTree - preserves explicitly collapsed groups', async () => {
 
   const result = await ViewAsTree.viewAsTree(state)
 
-  expect(result.expandedGroups).toEqual({ changes: false })
-  expect(result.items.map(({ label }) => label)).toEqual(['Changes'])
+  expect(result.expandedGroups).toStrictEqual({ changes: false })
+  expect(result.items.map(({ label }) => label)).toStrictEqual(['Changes'])
 })

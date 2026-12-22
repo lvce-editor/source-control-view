@@ -15,7 +15,7 @@ test.each([100, 240, 799, 800, 1600])('openDiffEditor opens a diff uri regardles
 
   await openDiffEditor(modifiedFile, '')
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'Application.execute',
       '',
@@ -39,7 +39,7 @@ test('openDiffEditor names the HEAD version instead of embedding its content', a
   expect(right).toBe('file:///home/user/repo/a b&c.ts')
   expect(left.startsWith('scm://?')).toBe(true)
   const params = new URLSearchParams(left.slice('scm://?'.length))
-  expect(Object.fromEntries(params)).toEqual({
+  expect(Object.fromEntries(params)).toStrictEqual({
     file: 'a b&c.ts',
     group: 'working-tree',
     provider: 'git',
@@ -57,7 +57,7 @@ test('openDiffEditor opens a staged file as HEAD against the index', async (): P
 
   await openDiffEditor({ ...modifiedFile, groupId: 'index' }, '')
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'Application.execute',
       '',
@@ -84,7 +84,7 @@ test('openDiffEditor opens a staged deletion as HEAD against an empty right side
 
   await openDiffEditor({ ...modifiedFile, deleted: true, groupId: 'index' }, '')
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Application.execute', '', 'Main.openUri', { uri: getExpectedDiffUri('git', 'index', '/workspace', 'src/file.ts', 'untitled://') }],
   ])
 })
@@ -98,7 +98,7 @@ test('openDiffEditor opens the unstaged changes of a partially staged file as th
 
   await openDiffEditor({ ...modifiedFile, hasStagedChanges: true }, '')
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'Application.execute',
       '',
@@ -117,7 +117,7 @@ test('openDiffEditor opens a deleted file against an empty right side', async ()
 
   await openDiffEditor({ ...modifiedFile, deleted: true }, '')
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Application.execute', '', 'Main.openUri', { uri: getExpectedDiffUri('git', 'working-tree', '/workspace', 'src/file.ts', 'untitled://') }],
   ])
 })
@@ -131,7 +131,7 @@ test('openDiffEditor targets the originating application', async (): Promise<voi
 
   await openDiffEditor(modifiedFile, 'preview-1')
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'Application.execute',
       'preview-1',

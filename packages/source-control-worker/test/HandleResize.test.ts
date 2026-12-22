@@ -43,7 +43,7 @@ test('handleResize remeasures the input and updates list geometry', async () => 
   expect(result.deltaY).toBe(80)
   expect(result.minLineY).toBe(3)
   expect(result.maxLineY).toBe(6)
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'a long commit message', 'monospace', 13, '14.95px', 154]])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'a long commit message', 'monospace', 13, '14.95px', 154]])
 })
 
 test('handleResize ignores invalid dimensions', async () => {

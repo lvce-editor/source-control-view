@@ -32,7 +32,7 @@ test('a pending command cannot restore the previous workspace', async () => {
   SourceControlStates.set(id, state, current)
   response.resolve({ ...state, inProgress: false })
   await pending
-  expect(SourceControlStates.get(id).newState).toEqual(current)
+  expect(SourceControlStates.get(id).newState).toStrictEqual(current)
 })
 
 test('a command without a concurrent notification applies its progress query', async () => {
@@ -54,7 +54,7 @@ test('a pending no-op command cannot restore stale source control groups', async
   SourceControlStates.set(id, state, current)
   response.resolve({ ...state })
   await pending
-  expect(SourceControlStates.get(id).newState).toEqual(current)
+  expect(SourceControlStates.get(id).newState).toStrictEqual(current)
 })
 
 test('a pending refresh preserves concurrent input while applying its own changes', async () => {
@@ -80,7 +80,7 @@ test('a pending command survives reloading the same provider IDs', async () => {
   SourceControlStates.set(id, state, current)
   response.resolve({ ...state, allGroups: [{ id: 'index', items: [{ file: '0.css' }], label: 'Staged Changes' }] })
   await pending
-  expect(SourceControlStates.get(id).newState.allGroups).toEqual([{ id: 'index', items: [{ file: '0.css' }], label: 'Staged Changes' }])
+  expect(SourceControlStates.get(id).newState.allGroups).toStrictEqual([{ id: 'index', items: [{ file: '0.css' }], label: 'Staged Changes' }])
 })
 
 test('a pending command is discarded when provider IDs change', async () => {
@@ -93,7 +93,7 @@ test('a pending command is discarded when provider IDs change', async () => {
   SourceControlStates.set(id, state, current)
   response.resolve({ ...state, badgeCount: 1 })
   await pending
-  expect(SourceControlStates.get(id).newState).toEqual(current)
+  expect(SourceControlStates.get(id).newState).toStrictEqual(current)
 })
 
 test('an input edit is kept when providers finish loading while it is pending', async () => {
@@ -112,7 +112,7 @@ test('an input edit is kept when providers finish loading while it is pending', 
   response.resolve({ ...state, allGroups: [], inputBoxHeight: 60, inputValue: 'typed while loading' })
   await pending
   const { inputPaddingBlock } = state
-  expect(SourceControlStates.get(id).newState).toEqual({
+  expect(SourceControlStates.get(id).newState).toStrictEqual({
     ...loaded,
     headerHeight: 60 + inputPaddingBlock,
     inputBoxHeight: 60,

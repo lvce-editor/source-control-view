@@ -6,7 +6,7 @@ test('restoreState - valid savedState with inputValue', (): void => {
     inputValue: 'test input',
   }
   const result = restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: 'test input',
   })
@@ -14,7 +14,7 @@ test('restoreState - valid savedState with inputValue', (): void => {
 
 test('restoreState - null savedState', (): void => {
   const result = restoreState(null)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -22,7 +22,7 @@ test('restoreState - null savedState', (): void => {
 
 test('restoreState - undefined savedState', (): void => {
   const result = restoreState(undefined)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -30,7 +30,7 @@ test('restoreState - undefined savedState', (): void => {
 
 test('restoreState - savedState is not an object', (): void => {
   const result = restoreState('not an object')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -41,7 +41,7 @@ test('restoreState - savedState without inputValue property', (): void => {
     root: '/test',
   }
   const result = restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -52,7 +52,7 @@ test('restoreState - savedState with inputValue that is not a string', (): void 
     inputValue: 123,
   }
   const result = restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -60,7 +60,7 @@ test('restoreState - savedState with inputValue that is not a string', (): void 
 
 test('restoreState - empty object', (): void => {
   const result = restoreState({})
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -71,7 +71,7 @@ test('restoreState - savedState with empty string inputValue', (): void => {
     inputValue: '',
   }
   const result = restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: '',
   })
@@ -80,17 +80,17 @@ test('restoreState - savedState with empty string inputValue', (): void => {
 test('restoreState - restores and limits history', (): void => {
   const history = Array.from({ length: 101 }, (_, index) => String(index))
   const result = restoreState({ history }, ['fallback'])
-  expect(result.history).toEqual(history.slice(1))
+  expect(result.history).toStrictEqual(history.slice(1))
 })
 
 test('restoreState - preserves the current history when saved state has no history', (): void => {
   const result = restoreState({}, ['fallback'])
-  expect(result.history).toEqual(['fallback'])
+  expect(result.history).toStrictEqual(['fallback'])
 })
 
 test('restoreState - restores the default input value', (): void => {
   const result = restoreState({ defaultInputValue: 'default message', inputValue: 'default message' })
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     defaultInputValue: 'default message',
     history: [],
     inputValue: 'default message',
@@ -99,15 +99,15 @@ test('restoreState - restores the default input value', (): void => {
 
 test('restoreState - ignores a default input value that is not a string', (): void => {
   const result = restoreState({ defaultInputValue: 1, inputValue: 'message' })
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     history: [],
     inputValue: 'message',
   })
 })
 
 test('restoreState - discards invalid history', (): void => {
-  expect(restoreState({ history: ['a', 1] }, ['fallback']).history).toEqual([])
-  expect(restoreState({ history: 'a' }, ['fallback']).history).toEqual([])
+  expect(restoreState({ history: ['a', 1] }, ['fallback']).history).toStrictEqual([])
+  expect(restoreState({ history: 'a' }, ['fallback']).history).toStrictEqual([])
 })
 
 test('restoreViewMode - restores a valid tree view mode', (): void => {

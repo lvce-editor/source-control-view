@@ -15,7 +15,7 @@ test('show2', async (): Promise<void> => {
     menuId: MenuEntryId.SourceControl,
     uri: '/test/test.ts',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Menu.show2', 1, MenuEntryId.SourceControl, 2, 3, { index: 0, menuId: MenuEntryId.SourceControl, uri: '/test/test.ts' }],
   ])
 })

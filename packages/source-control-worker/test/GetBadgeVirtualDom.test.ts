@@ -4,7 +4,7 @@ import { getBadgeVirtualDom } from '../src/parts/GetBadgeVirtualDom/GetBadgeVirt
 
 test('getBadgeVirtualDom', () => {
   const result = getBadgeVirtualDom(5)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'Badge SourceControlBadge',
@@ -20,7 +20,7 @@ test('getBadgeVirtualDom', () => {
 
 test('getBadgeVirtualDom with zero count', () => {
   const result = getBadgeVirtualDom(0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'Badge SourceControlBadge',
@@ -36,7 +36,7 @@ test('getBadgeVirtualDom with zero count', () => {
 
 test('getBadgeVirtualDom with empty className', () => {
   const result = getBadgeVirtualDom(5)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'Badge SourceControlBadge',

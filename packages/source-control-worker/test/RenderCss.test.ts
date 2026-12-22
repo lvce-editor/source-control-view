@@ -79,7 +79,7 @@ test('renderCss - returns correct command with CSS', () => {
 
   const result = RenderCss.renderCss(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetCss, 1, getExpectedCss(30)])
+  expect(result).toStrictEqual([ViewletCommand.SetCss, 1, getExpectedCss(30)])
 })
 
 test('renderCss - handles different input box heights', () => {
@@ -93,7 +93,7 @@ test('renderCss - handles different input box heights', () => {
 
   const result = RenderCss.renderCss(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetCss, 2, getExpectedCss(50)])
+  expect(result).toStrictEqual([ViewletCommand.SetCss, 2, getExpectedCss(50)])
 })
 
 test('renderCss - handles zero height', () => {
@@ -107,7 +107,7 @@ test('renderCss - handles zero height', () => {
 
   const result = RenderCss.renderCss(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetCss, 3, getExpectedCss(0)])
+  expect(result).toStrictEqual([ViewletCommand.SetCss, 3, getExpectedCss(0)])
 })
 
 test('renderCss - handles large height values', () => {
@@ -121,7 +121,7 @@ test('renderCss - handles large height values', () => {
 
   const result = RenderCss.renderCss(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetCss, 4, getExpectedCss(200)])
+  expect(result).toStrictEqual([ViewletCommand.SetCss, 4, getExpectedCss(200)])
 })
 
 test('renderCss - generates indent CSS rules', () => {
@@ -173,7 +173,7 @@ test('renderCss - generates indent CSS rules', () => {
 
   const result = RenderCss.renderCss(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ViewletCommand.SetCss,
     5,
     `:root {

@@ -18,7 +18,7 @@ test('gets and sets the live component state', async () => {
   await setComponentState(id, newState)
 
   const updatedState = { ...newState, componentStateRevision: 1 }
-  expect(SourceControlStates.get(id)).toEqual({ newState: updatedState, oldState, scheduledState: updatedState })
+  expect(SourceControlStates.get(id)).toStrictEqual({ newState: updatedState, oldState, scheduledState: updatedState })
 })
 
 test('rejects an invalid live component state', async () => {

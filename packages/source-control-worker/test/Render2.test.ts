@@ -16,7 +16,7 @@ test('render2 returns renderer commands when no direct renderer is connected', a
   const newState = { ...oldState, id: uid, inputValue: 'message' }
   SourceControlStates.set(uid, oldState, newState)
 
-  expect(Render2.render2(uid, [DiffType.RenderValue])).toEqual([['Viewlet.setValueByName', uid, 'SourceControlInput', 'message']])
+  expect(Render2.render2(uid, [DiffType.RenderValue])).toStrictEqual([['Viewlet.setValueByName', uid, 'SourceControlInput', 'message']])
 })
 
 test('render2 queues renderer commands and returns a lightweight commit marker', async () => {
@@ -30,7 +30,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   const result = await Render2.render2(uid, [DiffType.RenderValue])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setValueByName', uid, 'SourceControlInput', 'message']])
-  expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })
 
 test('render2 leaves focus context management with the renderer worker', async () => {
@@ -44,7 +44,7 @@ test('render2 leaves focus context management with the renderer worker', async (
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', uid, 5],
     ['Viewlet.commitPending', uid, 23],
   ])

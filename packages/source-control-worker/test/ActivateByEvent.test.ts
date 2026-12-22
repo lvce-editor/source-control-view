@@ -18,8 +18,8 @@ test('activation uses extension management without a renderer round trip', async
 
   await activateByEvent('onSourceControl:file', '/assets', 2, '')
 
-  expect(activationRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file']])
-  expect(rendererRpc.invocations).toEqual([])
+  expect(activationRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file']])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })
 
 test('provider execution waits for extension activation', async (): Promise<void> => {
@@ -48,7 +48,7 @@ test('provider execution waits for extension activation', async (): Promise<void
       params: ['git'],
       platform: 2,
     }),
-  ).resolves.toEqual(['group'])
+  ).resolves.toStrictEqual(['group'])
 })
 
 test('activation transport failures prevent provider execution', async (): Promise<void> => {
@@ -71,7 +71,7 @@ test('activation transport failures prevent provider execution', async (): Promi
       platform: 2,
     }),
   ).rejects.toThrow('activation failed')
-  expect(providerRpc.invocations).toEqual([])
+  expect(providerRpc.invocations).toStrictEqual([])
 })
 
 test('repeated activation of the same event and application sends one request', async (): Promise<void> => {
@@ -84,7 +84,7 @@ test('repeated activation of the same event and application sends one request', 
   await activateByEvent('onSourceControl:file', '/assets', 2, '')
   await activateByEvent('onSourceControl:file', '/assets', 2, '')
 
-  expect(activationRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file']])
+  expect(activationRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file']])
 })
 
 test('concurrent activation of the same event shares one request', async (): Promise<void> => {
@@ -100,7 +100,7 @@ test('concurrent activation of the same event shares one request', async (): Pro
   pending.resolve()
   await Promise.all([first, second])
 
-  expect(activationRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file']])
+  expect(activationRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file']])
 })
 
 test('the same event for another application is activated separately', async (): Promise<void> => {
@@ -111,7 +111,7 @@ test('the same event for another application is activated separately', async ():
   await activateByEvent('onSourceControl:file', '/assets', 2, 'source')
   await activateByEvent('onSourceControl:file', '/assets', 2, 'preview')
 
-  expect(activationRpc.invocations).toEqual([
+  expect(activationRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'source', 'Extensions.activateByEvent', 'onSourceControl:file'],
     ['Extensions.invokeForApplication', 'preview', 'Extensions.activateByEvent', 'onSourceControl:file'],
   ])
@@ -127,7 +127,7 @@ test('a different event is activated separately', async (): Promise<void> => {
   await activateByEvent('onSourceControl:file', '/assets', 2, '')
   await activateByEvent('onCommand:git.commitAndSync', '/assets', 2, '')
 
-  expect(activationRpc.invocations).toEqual([
+  expect(activationRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file'],
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onCommand:git.commitAndSync'],
   ])
@@ -149,7 +149,7 @@ test('a failed activation is retried by the next call', async (): Promise<void> 
   await expect(activateByEvent('onSourceControl:file', '/assets', 2, '')).rejects.toThrow('activation failed')
   await activateByEvent('onSourceControl:file', '/assets', 2, '')
 
-  expect(activationRpc.invocations).toEqual([
+  expect(activationRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file'],
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file'],
   ])

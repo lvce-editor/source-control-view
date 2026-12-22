@@ -5,7 +5,7 @@ import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 
 test('diff - equal states', () => {
   const state = createDefaultState()
-  expect(diff(state, state)).toEqual([])
+  expect(diff(state, state)).toStrictEqual([])
 })
 
 test('diff - changed input value', () => {

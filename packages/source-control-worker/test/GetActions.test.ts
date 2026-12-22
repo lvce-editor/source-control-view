@@ -11,7 +11,7 @@ test('getActions - omits generate commit message action when disabled', () => {
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
+  expect(result.map((action) => action.name)).toStrictEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
 })
 
 test('getActions - does not hardcode an extension input action', () => {
@@ -22,7 +22,7 @@ test('getActions - does not hardcode an extension input action', () => {
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
+  expect(result.map((action) => action.name)).toStrictEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
 })
 
 test('getActions - only shows refresh in web when no provider is available', () => {
@@ -33,7 +33,7 @@ test('getActions - only shows refresh in web when no provider is available', () 
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.Refresh])
+  expect(result.map((action) => action.name)).toStrictEqual([InputName.Refresh])
 })
 
 test('getActions - keeps the view mode toggle out of the toolbar in tree view', () => {
@@ -44,6 +44,6 @@ test('getActions - keeps the view mode toggle out of the toolbar in tree view', 
 
   const result = GetActions.getActions(state)
 
-  expect(result.map((action) => action.name)).toEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
-  expect(result.at(-1)).toEqual(expect.objectContaining({ icon: MaskIcon.Ellipsis, id: 'More Actions' }))
+  expect(result.map((action) => action.name)).toStrictEqual([InputName.CommitAndPush, InputName.Refresh, InputName.MoreActions])
+  expect(result.at(-1)).toStrictEqual(expect.objectContaining({ icon: MaskIcon.Ellipsis, id: 'More Actions' }))
 })

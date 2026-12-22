@@ -30,7 +30,7 @@ const createItem = (overrides: Partial<VisibleItem> = {}): VisibleItem => ({
 test('createItemOther - without file icon', () => {
   const dom = createItemOther(createItem())
   expect(dom[0].childCount).toBe(2)
-  expect(dom[1]).toEqual({
+  expect(dom[1]).toStrictEqual({
     childCount: 1,
     className: getLabelClassName(false),
     type: VirtualDomElements.Div,
@@ -40,13 +40,13 @@ test('createItemOther - without file icon', () => {
 test('createItemOther - with file icon', () => {
   const dom = createItemOther(createItem({ fileIcon: '/icons/ts.svg' }))
   expect(dom[0].childCount).toBe(3)
-  expect(dom[1]).toEqual(expect.objectContaining({ src: '/icons/ts.svg', type: VirtualDomElements.Img }))
+  expect(dom[1]).toStrictEqual(expect.objectContaining({ src: '/icons/ts.svg', type: VirtualDomElements.Img }))
 })
 
 test('createItemOther - with chevron icon', () => {
   const dom = createItemOther(createItem({ fileIcon: '/icons/ts.svg', icon: ClassNames.ChevronRight }))
   expect(dom[0].childCount).toBe(3)
-  expect(dom[1]).toEqual(expect.objectContaining({ childCount: 1, className: ClassNames.Chevron }))
+  expect(dom[1]).toStrictEqual(expect.objectContaining({ childCount: 1, className: ClassNames.Chevron }))
   expect(dom).not.toContainEqual(expect.objectContaining({ src: '/icons/ts.svg' }))
 })
 
@@ -64,5 +64,5 @@ test('createItemOther - focused item uses the focused id', () => {
 
 test('createItemOther - row renders its absolute index and handles its own clicks', () => {
   const dom = createItemOther(createItem({ index: 7 }))
-  expect(dom[0]).toEqual(expect.objectContaining({ 'data-index': 7, onClick: DomEventListenerFunctions.HandleClickAt }))
+  expect(dom[0]).toStrictEqual(expect.objectContaining({ 'data-index': 7, onClick: DomEventListenerFunctions.HandleClickAt }))
 })

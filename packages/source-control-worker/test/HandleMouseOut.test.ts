@@ -14,14 +14,14 @@ test('handleMouseOut - returns new state when index is -1', (): void => {
   const state: SourceControlState = createDefaultState()
   const newState = handleMouseOut(state, -1)
   expect(newState).not.toBe(state)
-  expect(newState).toEqual(state)
+  expect(newState).toStrictEqual(state)
 })
 
 test('handleMouseOut - returns new state when index is greater than items length', (): void => {
   const state: SourceControlState = createDefaultState()
   const newState = handleMouseOut(state, 10)
   expect(newState).not.toBe(state)
-  expect(newState).toEqual(state)
+  expect(newState).toStrictEqual(state)
 })
 
 test('handleMouseOut - returns same state when index equals items length', (): void => {

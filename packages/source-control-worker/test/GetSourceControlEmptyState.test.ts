@@ -13,7 +13,7 @@ test('returns installed message when no source control extension is installed', 
   const result = await getSourceControlEmptyState('/workspace', '/test-assets', 1, '')
 
   expect(result.message).toBe('No source control extensions are installed.')
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/test-assets', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/test-assets', 1]])
 })
 
 test('returns disabled message when all source control extensions are disabled', async () => {
@@ -78,7 +78,7 @@ test('returns no workspace message without querying extensions', async () => {
   const result = await getSourceControlEmptyState('', '/test-assets', 1, '')
 
   expect(result.message).toBe('No workspace is open.')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('discovers applicable empty actions without activating the contributing extensions', async () => {
@@ -97,6 +97,6 @@ test('discovers applicable empty actions without activating the contributing ext
 
   const result = await getSourceControlEmptyState('file:///workspace', '/test-assets', 1, 'app')
 
-  expect(result.actions).toEqual([{ command: 'scm.init', label: 'Initialize Repository' }])
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', 'app', 'Extensions.getAllExtensions', '/test-assets', 1]])
+  expect(result.actions).toStrictEqual([{ command: 'scm.init', label: 'Initialize Repository' }])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', 'app', 'Extensions.getAllExtensions', '/test-assets', 1]])
 })

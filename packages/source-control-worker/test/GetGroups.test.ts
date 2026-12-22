@@ -18,7 +18,7 @@ test('getGroups - aggregates groups from multiple providers', async (): Promise<
   const extensionHostMockRpc = ExtensionHost.registerMockRpc(extensionHostCommandMap)
 
   const result = await getGroups(['provider1', 'provider2'], '/test-root', '/test-asset-dir', 1, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     allGroups: [
       { id: 'group1', items: [], label: 'Group 1' },
       { id: 'group2', items: [{ file: '/test-root/a.txt' }], label: 'Group 2' },
@@ -44,13 +44,13 @@ test('getGroups - empty providers', async (): Promise<void> => {
   const extensionHostMockRpc = ExtensionHost.registerMockRpc(extensionHostCommandMap)
 
   const result = await getGroups([], '/test-root', '/test-asset-dir', 1, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     allGroups: [],
     gitRoot: '',
     groupsRequestId: expect.any(Number),
   })
-  expect(activationMockRpc.invocations).toEqual([])
-  expect(extensionHostMockRpc.invocations).toEqual([])
+  expect(activationMockRpc.invocations).toStrictEqual([])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([])
 })
 
 test('getGroups - single provider', async (): Promise<void> => {
@@ -65,7 +65,7 @@ test('getGroups - single provider', async (): Promise<void> => {
   const extensionHostMockRpc = ExtensionHost.registerMockRpc(extensionHostCommandMap)
 
   const result = await getGroups(['provider1'], '/test-root', '/test-asset-dir', 1, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     allGroups: [],
     gitRoot: '',
     groupsRequestId: expect.any(Number),
@@ -86,7 +86,7 @@ test('getGroups - multiple providers', async (): Promise<void> => {
   const extensionHostMockRpc = ExtensionHost.registerMockRpc(extensionHostCommandMap)
 
   const result = await getGroups(['provider1', 'provider2'], '/test-root', '/test-asset-dir', 1, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     allGroups: [],
     gitRoot: '',
     groupsRequestId: expect.any(Number),
@@ -141,7 +141,7 @@ test('getGroups - keeps groups of other providers when one provider fails', asyn
   })
 
   const result = await getGroups(['broken', 'healthy'], '/test-root', '/test-asset-dir', 1, '')
-  expect(result.allGroups).toEqual([{ id: 'changes', items: [{ file: 'a.txt' }], label: 'Changes' }])
+  expect(result.allGroups).toStrictEqual([{ id: 'changes', items: [{ file: 'a.txt' }], label: 'Changes' }])
 })
 
 test('getGroups - rejects when every provider fails', async (): Promise<void> => {

@@ -12,9 +12,9 @@ test('requests file and folder icons directly from the icon theme worker', async
     { name: 'src', path: '/test/src', type: 2 },
   ]
 
-  await expect(requestFileIcons(requests)).resolves.toEqual(['file.svg', 'folder.svg'])
-  expect(iconRpc.invocations).toEqual([['IconTheme.getIcons', requests]])
-  expect(rendererRpc.invocations).toEqual([])
+  await expect(requestFileIcons(requests)).resolves.toStrictEqual(['file.svg', 'folder.svg'])
+  expect(iconRpc.invocations).toStrictEqual([['IconTheme.getIcons', requests]])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })
 
 test('propagates icon theme worker errors', async (): Promise<void> => {
@@ -27,5 +27,5 @@ test('propagates icon theme worker errors', async (): Promise<void> => {
 
   await expect(requestFileIcons([{ name: 'index.ts', path: '/test/index.ts', type: 1 }])).rejects.toThrow('Icon theme unavailable')
   expect(iconRpc.invocations).toHaveLength(1)
-  expect(rendererRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })

@@ -7,7 +7,7 @@ test('invoke - routes through the application when an id is given', async (): Pr
     'Application.execute': async (): Promise<string> => 'result',
   })
   expect(await ApplicationRpc.invoke('app-1', 'Test.method', 1)).toBe('result')
-  expect(mockRpc.invocations).toEqual([['Application.execute', 'app-1', 'Test.method', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Application.execute', 'app-1', 'Test.method', 1]])
 })
 
 test('invoke - calls the renderer worker directly without an application id', async (): Promise<void> => {
@@ -15,5 +15,5 @@ test('invoke - calls the renderer worker directly without an application id', as
     'Test.method': async (): Promise<string> => 'result',
   })
   expect(await ApplicationRpc.invoke(undefined, 'Test.method', 1)).toBe('result')
-  expect(mockRpc.invocations).toEqual([['Test.method', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Test.method', 1]])
 })

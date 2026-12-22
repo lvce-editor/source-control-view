@@ -31,8 +31,8 @@ test('menu uses contributions for the clicked group and relative file arguments'
     platform: PlatformType.Web,
   }
   const entries = getMenuEntries2(state, props)
-  expect(entries.map((entry) => entry.id)).toEqual(['openChanges', 'openFile', 'openFileHead', 'revealInExplorerView', 'git.unstage'])
-  expect(entries.at(-1)).toEqual({
+  expect(entries.map((entry) => entry.id)).toStrictEqual(['openChanges', 'openFile', 'openFileHead', 'revealInExplorerView', 'git.unstage'])
+  expect(entries.at(-1)).toStrictEqual({
     args: ['test.css', 'index', 'git.unstage'],
     command: 'Source Control.executeMenuAction',
     flags: 0,
@@ -42,7 +42,7 @@ test('menu uses contributions for the clicked group and relative file arguments'
 })
 
 test('empty space has no file actions', () => {
-  expect(getMenuEntries2(createDefaultState(), props)).toEqual([])
+  expect(getMenuEntries2(createDefaultState(), props)).toStrictEqual([])
 })
 
 test('group menu only includes group contributions', () => {
@@ -51,7 +51,7 @@ test('group menu only includes group contributions', () => {
     actionsCache: { index: [{ command: 'git.unstageAll', icon: '', label: 'Unstage All' }] },
     items: [{ ...item, file: '', type: DirentType.DirectoryExpanded }],
   }
-  expect(getMenuEntries2(state, props).map((entry) => entry.id)).toEqual(['git.unstageAll'])
+  expect(getMenuEntries2(state, props).map((entry) => entry.id)).toStrictEqual(['git.unstageAll'])
 })
 
 test('native platform includes containing folder command', () => {
@@ -61,11 +61,11 @@ test('native platform includes containing folder command', () => {
 
 test('more actions menu offers tree view in list mode', () => {
   const entries = getMenuEntries2(createDefaultState(), { menuId: MenuEntryId.SourceControl, subMenu: 'moreActions' })
-  expect(entries).toEqual([{ command: 'Source Control.viewAsTree', flags: 0, id: 'viewAsTree', label: 'View As Tree' }])
+  expect(entries).toStrictEqual([{ command: 'Source Control.viewAsTree', flags: 0, id: 'viewAsTree', label: 'View As Tree' }])
 })
 
 test('more actions menu offers list view in tree mode', () => {
   const state: SourceControlState = { ...createDefaultState(), viewMode: ViewMode.Tree }
   const entries = getMenuEntries2(state, { menuId: MenuEntryId.SourceControl, subMenu: 'moreActions' })
-  expect(entries).toEqual([{ command: 'Source Control.viewAsList', flags: 0, id: 'viewAsList', label: 'View As List' }])
+  expect(entries).toStrictEqual([{ command: 'Source Control.viewAsList', flags: 0, id: 'viewAsList', label: 'View As List' }])
 })

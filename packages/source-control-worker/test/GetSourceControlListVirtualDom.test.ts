@@ -4,7 +4,7 @@ import { getSourceControlListVirtualDom } from '../src/parts/GetSourceControlLis
 
 test('the focused empty source control tree receives the focus outline', () => {
   const result = getSourceControlListVirtualDom([], 0, false, WhenExpression.FocusSourceControlList, -1)
-  expect(result[1]).toEqual(
+  expect(result[1]).toStrictEqual(
     expect.objectContaining({
       ariaActiveDescendant: undefined,
       className: 'ListItems SourceControlItems FocusOutline',
@@ -14,7 +14,7 @@ test('the focused empty source control tree receives the focus outline', () => {
 
 test('the focused source control tree points at its active item', () => {
   const result = getSourceControlListVirtualDom([], 0, false, WhenExpression.FocusSourceControlList, 0)
-  expect(result[1]).toEqual(
+  expect(result[1]).toStrictEqual(
     expect.objectContaining({
       ariaActiveDescendant: 'SourceControlTreeItemFocused',
       className: 'ListItems SourceControlItems',
@@ -44,13 +44,13 @@ test('the focused source control tree points at its selected item', () => {
     type: DirentType.File,
   }
   const result = getSourceControlListVirtualDom([item], 0, false, WhenExpression.FocusSourceControlList, 0)
-  expect(result[1]).toEqual(expect.objectContaining({ ariaActiveDescendant: 'TreeItemActive' }))
+  expect(result[1]).toStrictEqual(expect.objectContaining({ ariaActiveDescendant: 'TreeItemActive' }))
 })
 
 test('an unfocused source control tree has no active descendant', () => {
   const result = getSourceControlListVirtualDom([], 20, true, 0, 0)
   expect(result[0].childCount).toBe(2)
-  expect(result[1]).toEqual(expect.objectContaining({ ariaActiveDescendant: undefined, className: 'ListItems SourceControlItems' }))
+  expect(result[1]).toStrictEqual(expect.objectContaining({ ariaActiveDescendant: undefined, className: 'ListItems SourceControlItems' }))
 })
 
 test('the list container leaves click handling to the rows', () => {

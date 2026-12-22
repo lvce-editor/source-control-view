@@ -11,7 +11,7 @@ test('getVisibleSourceControlItems - empty items', () => {
   const actionsCache = {}
   const fileIconCache = {}
   const result = getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.each([{ actions: [] }, { actions: [{ command: 'git.addToGitignore', icon: 'ignore', label: 'Add to Gitignore' }] }])(
@@ -34,7 +34,7 @@ test.each([{ actions: [] }, { actions: [{ command: 'git.addToGitignore', icon: '
       },
     ]
     const [item] = getVisibleSourceControlItems(items, 0, 1, { 'test-item': actions }, {})
-    expect(getButtonsVirtualDom(item.buttons)).toEqual([])
+    expect(getButtonsVirtualDom(item.buttons)).toStrictEqual([])
   },
 )
 
@@ -71,7 +71,7 @@ test('getVisibleSourceControlItems - single item', () => {
     'test.txt': 'file-icon',
   }
   const result = getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ...items[0],
       buttons: actionsCache['test-item'],
@@ -109,7 +109,7 @@ test('getVisibleSourceControlItems - hides Add to Gitignore from inline actions'
 
   const result = getVisibleSourceControlItems(items, 0, 1, actionsCache, {})
 
-  expect(result[0].buttons).toEqual([actionsCache['test-item'][1]])
+  expect(result[0].buttons).toStrictEqual([actionsCache['test-item'][1]])
   expect(actionsCache['test-item']).toHaveLength(2)
 })
 
@@ -169,7 +169,7 @@ test('getVisibleSourceControlItems - multiple items', () => {
     'test2.txt': 'file-icon2',
   }
   const result = getVisibleSourceControlItems(items, minLineY, maxLineY, actionsCache, fileIconCache)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ...items[0],
       buttons: actionsCache['test1-item'],
@@ -230,5 +230,5 @@ test('getVisibleSourceControlItems - uses the full path for file icons', () => {
       '/two/file.txt': 'file-icon2',
     },
   )
-  expect(result.map((item) => item.fileIcon)).toEqual(['file-icon1', 'file-icon2'])
+  expect(result.map((item) => item.fileIcon)).toStrictEqual(['file-icon1', 'file-icon2'])
 })

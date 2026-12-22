@@ -14,7 +14,7 @@ test('keepNewerGroups - applies groups from a newer request', (): void => {
 test('keepNewerGroups - drops groups from an older request and keeps other changes', (): void => {
   const current = { ...createDefaultState(), allGroups: newerGroups, groupsRequestId: 2 }
   const changes = { allGroups: olderGroups, badgeCount: 1, groupsRequestId: 1, inputPlaceholder: 'Message', items: [], visibleItems: [] }
-  expect(keepNewerGroups(current, changes)).toEqual({ inputPlaceholder: 'Message' })
+  expect(keepNewerGroups(current, changes)).toStrictEqual({ inputPlaceholder: 'Message' })
 })
 
 test('keepNewerGroups - keeps changes without groups', (): void => {
@@ -26,7 +26,7 @@ test('keepNewerGroups - keeps changes without groups', (): void => {
 test('withNewerGroups - keeps current groups when a load finishes after a newer request', (): void => {
   const current = { ...createDefaultState(), allGroups: newerGroups, badgeCount: 1, groupsRequestId: 3 }
   const loaded = { ...createDefaultState(), allGroups: olderGroups, badgeCount: 2, groupsRequestId: 2, loading: false }
-  expect(withNewerGroups(current, loaded)).toEqual({ ...loaded, allGroups: newerGroups, badgeCount: 1, groupsRequestId: 3 })
+  expect(withNewerGroups(current, loaded)).toStrictEqual({ ...loaded, allGroups: newerGroups, badgeCount: 1, groupsRequestId: 3 })
 })
 
 test('withNewerGroups - uses loaded groups from a newer request', (): void => {

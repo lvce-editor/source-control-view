@@ -12,7 +12,7 @@ test('applyRender - returns empty array for empty diffResult', (): void => {
 
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender - returns single command for RenderItems diff type', (): void => {
@@ -28,7 +28,7 @@ test('applyRender - returns single command for RenderItems diff type', (): void 
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderItems])
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual([ViewletCommand.SetDom2, 1, expect.any(Object)])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetDom2, 1, expect.any(Object)])
 })
 
 test('applyRender - returns single command for RenderValue diff type', (): void => {
@@ -42,7 +42,7 @@ test('applyRender - returns single command for RenderValue diff type', (): void 
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderValue])
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual([ViewletCommand.SetValueByName, 2, expect.any(String), 'test value'])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetValueByName, 2, expect.any(String), 'test value'])
 })
 
 test('applyRender - returns single command for RenderCss diff type', (): void => {
@@ -56,7 +56,7 @@ test('applyRender - returns single command for RenderCss diff type', (): void =>
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderCss])
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual([ViewletCommand.SetCss, 3, expect.stringContaining('--SourceControlInputHeight: 30px')])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetCss, 3, expect.stringContaining('--SourceControlInputHeight: 30px')])
 })
 
 test('applyRender - returns single command for RenderFocusContext diff type', (): void => {
@@ -70,7 +70,7 @@ test('applyRender - returns single command for RenderFocusContext diff type', ()
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderFocusContext])
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual([ViewletCommand.SetFocusContext, 4, 5])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetFocusContext, 4, 5])
 })
 
 test('applyRender - returns multiple commands for multiple diff types', (): void => {
@@ -94,10 +94,10 @@ test('applyRender - returns multiple commands for multiple diff types', (): void
   ])
 
   expect(result).toHaveLength(4)
-  expect(result[0]).toEqual([ViewletCommand.SetDom2, 5, expect.any(Object)])
-  expect(result[1]).toEqual([ViewletCommand.SetValueByName, 5, expect.any(String), 'test'])
-  expect(result[2]).toEqual([ViewletCommand.SetCss, 5, expect.stringContaining('--SourceControlInputHeight: 40px')])
-  expect(result[3]).toEqual([ViewletCommand.SetFocusContext, 5, 10])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetDom2, 5, expect.any(Object)])
+  expect(result[1]).toStrictEqual([ViewletCommand.SetValueByName, 5, expect.any(String), 'test'])
+  expect(result[2]).toStrictEqual([ViewletCommand.SetCss, 5, expect.stringContaining('--SourceControlInputHeight: 40px')])
+  expect(result[3]).toStrictEqual([ViewletCommand.SetFocusContext, 5, 10])
 })
 
 test('applyRender - handles duplicate diff types', (): void => {
@@ -111,8 +111,8 @@ test('applyRender - handles duplicate diff types', (): void => {
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderFocusContext, DiffType.RenderFocusContext])
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual([ViewletCommand.SetFocusContext, 6, 7])
-  expect(result[1]).toEqual([ViewletCommand.SetFocusContext, 6, 7])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetFocusContext, 6, 7])
+  expect(result[1]).toStrictEqual([ViewletCommand.SetFocusContext, 6, 7])
 })
 
 test('applyRender - restores the input value when the whole dom is replaced', (): void => {
@@ -130,8 +130,8 @@ test('applyRender - restores the input value when the whole dom is replaced', ()
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderIncremental])
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual([ViewletCommand.SetDom2, 4, expect.any(Array)])
-  expect(result[1]).toEqual([ViewletCommand.SetValueByName, 4, expect.any(String), 'typed while loading'])
+  expect(result[0]).toStrictEqual([ViewletCommand.SetDom2, 4, expect.any(Array)])
+  expect(result[1]).toStrictEqual([ViewletCommand.SetValueByName, 4, expect.any(String), 'typed while loading'])
 })
 
 test('applyRender - does not render the input value twice when the dom is replaced', (): void => {
@@ -149,7 +149,7 @@ test('applyRender - does not render the input value twice when the dom is replac
   const result = ApplyRender.applyRender(oldState, newState, [DiffType.RenderIncremental, DiffType.RenderValue])
 
   expect(result).toHaveLength(2)
-  expect(result[1]).toEqual([ViewletCommand.SetValueByName, 5, expect.any(String), 'restored message'])
+  expect(result[1]).toStrictEqual([ViewletCommand.SetValueByName, 5, expect.any(String), 'restored message'])
 })
 
 test('applyRender - does not render an empty input value after replacing the dom', (): void => {

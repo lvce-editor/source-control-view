@@ -4,7 +4,7 @@ import { restoreExpandedGroups } from '../src/parts/RestoreExpandedGroups/Restor
 test('restoreExpandedGroups - empty array', (): void => {
   const groups: Array<{ id: string }> = []
   const result = restoreExpandedGroups(groups)
-  expect(result).toEqual({})
+  expect({ ...result }).toStrictEqual({})
 })
 
 test('restoreExpandedGroups - single group', (): void => {
@@ -14,7 +14,7 @@ test('restoreExpandedGroups - single group', (): void => {
     },
   ]
   const result = restoreExpandedGroups(groups)
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     group1: true,
   })
 })
@@ -32,7 +32,7 @@ test('restoreExpandedGroups - multiple groups', (): void => {
     },
   ]
   const result = restoreExpandedGroups(groups)
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     group1: true,
     group2: true,
     group3: true,
@@ -53,7 +53,7 @@ test('restoreExpandedGroups - groups with full structure', (): void => {
     },
   ]
   const result = restoreExpandedGroups(groups)
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     group1: true,
     group2: true,
   })

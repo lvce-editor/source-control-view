@@ -15,7 +15,7 @@ test('renderValue - returns correct command with state values', () => {
 
   const result = RenderValue.renderValue(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetValueByName, 1, InputName.SourceControlInput, 'test input value'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 1, InputName.SourceControlInput, 'test input value'])
 })
 
 test('renderValue - uses different input values', () => {
@@ -28,7 +28,7 @@ test('renderValue - uses different input values', () => {
 
   const result = RenderValue.renderValue(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetValueByName, 2, InputName.SourceControlInput, 'different value'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 2, InputName.SourceControlInput, 'different value'])
 })
 
 test('renderValue - handles empty input value', () => {
@@ -41,5 +41,5 @@ test('renderValue - handles empty input value', () => {
 
   const result = RenderValue.renderValue(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetValueByName, 3, InputName.SourceControlInput, ''])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 3, InputName.SourceControlInput, ''])
 })

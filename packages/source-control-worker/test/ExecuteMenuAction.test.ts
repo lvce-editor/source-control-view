@@ -31,7 +31,7 @@ test('extension menu actions execute in their application and preserve input on 
     items: [item],
   }
   const result = await executeMenuAction(state, 'test.css', 'working-tree', 'sample.stage')
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'preview', 'Extensions.activateByEvent', 'onCommand:sample.stage'],
     ['Extensions.invokeForApplication', 'preview', 'Extensions.executeCommand', 'sample.stage', 'test.css'],
   ])

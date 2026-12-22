@@ -45,15 +45,15 @@ test('handleSourceControlButtonClick', async () => {
     'test message',
   ])
   expect(result.inputValue).toBe('')
-  expect(result.history).toEqual(['test message'])
-  expect(activationRpc.invocations).toEqual([
+  expect(result.history).toStrictEqual(['test message'])
+  expect(activationRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onCommand:git.commitAndSync'],
     ['Extensions.invokeForApplication', '', 'Extensions.executeCommand', 'git.commitAndSync', 'test message'],
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file'],
     ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/test/workspace'],
     ['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', 0],
   ])
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'sourceControl.splitButtonEnabled']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'sourceControl.splitButtonEnabled']])
   expect(result.inputSource).toBe(InputSource.Script)
   expect(result.inputBoxHeight).toBe(createDefaultState().inputLineHeight + createDefaultState().inputPadding * 2)
 })
@@ -78,7 +78,7 @@ test('handleSourceControlButtonClick - failed command does not add to history', 
 
   await expect(handleSourceControlButtonClick(state, 'Commit')).rejects.toThrow('failed')
   const { history } = state
-  expect(history).toEqual(['existing'])
+  expect(history).toStrictEqual(['existing'])
 })
 
 test('handleSourceControlButtonClick - unknown button', async () => {

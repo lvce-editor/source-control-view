@@ -15,7 +15,7 @@ test('getSourceControlButtonVirtualDom - enabled', () => {
     false,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.SplitButton,
@@ -57,7 +57,7 @@ test('getSourceControlButtonVirtualDom - disabled', () => {
     true,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.SplitButton} ${ClassNames.SplitButtonDisabled}`,

@@ -34,7 +34,7 @@ test('handleGenerateCommitMessage - populates input value from provider', async 
   expect(result.inputValue).toBe('feat: generated commit message')
   expect(result.inputMessage).toBe('')
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
 })
 
 test('handleGenerateCommitMessage - shows helpful error when provider throws', async (): Promise<void> => {
@@ -62,7 +62,7 @@ test('handleGenerateCommitMessage - shows helpful error when provider throws', a
 
   expect(result.inputValue).toBe('')
   expect(result.inputMessage).toBe('Failed to generate commit message: provider offline')
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
 })
 
 test('handleGenerateCommitMessage - shows generic error for errors without message', async (): Promise<void> => {

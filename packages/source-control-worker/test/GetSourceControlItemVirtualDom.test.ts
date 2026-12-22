@@ -95,7 +95,7 @@ test('getSourceControlItemVirtualDom - selected file', () => {
   }
   const result = getSourceControlItemVirtualDom(item)
 
-  expect(result[0]).toEqual(
+  expect(result[0]).toStrictEqual(
     expect.objectContaining({
       className: 'TreeItem Indent-16 IndentRight-12 TreeItemActive',
       id: 'TreeItemActive',

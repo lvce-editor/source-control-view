@@ -45,7 +45,7 @@ test('handleContextMenu', async (): Promise<void> => {
   const newState = await handleContextMenu(state, button, x, y)
   expect(newState).toBe(state)
   const { id } = state
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       id,
