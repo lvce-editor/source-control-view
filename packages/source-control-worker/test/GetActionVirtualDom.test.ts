@@ -16,7 +16,7 @@ test('getActionVirtualDom - Button action', () => {
   }
   const result = getActionVirtualDom(action)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.IconButton,
     name: InputName.MoreActions,
@@ -34,5 +34,5 @@ test('getActionVirtualDom - unknown action type', () => {
     type: 999 as 1,
   }
   const result = getActionVirtualDom(action)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

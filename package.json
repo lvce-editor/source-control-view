@@ -27,7 +27,7 @@
     "singleQuote": true
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.4.0",
+    "@lvce-editor/eslint-config": "^20.0.1",
     "@lvce-editor/test-with-playwright": "22.38.6",
     "eslint": "10.9.1",
     "knip": "^6.34.0",

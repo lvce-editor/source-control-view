@@ -7,7 +7,7 @@ import { getFileIconVirtualDom } from '../src/parts/GetFileIconVirtualDom/GetFil
 test('getFileIconVirtualDom', () => {
   const icon = 'test-icon.png'
   const result = getFileIconVirtualDom(icon)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: ClassNames.FileIcon,
     role: AriaRoles.None,

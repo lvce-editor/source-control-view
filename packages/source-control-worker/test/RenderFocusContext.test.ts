@@ -14,7 +14,7 @@ test('renderFocusContext - returns correct command with id and focus', (): void 
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 1, 5])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 1, 5])
 })
 
 test('renderFocusContext - uses different id and focus values', (): void => {
@@ -27,7 +27,7 @@ test('renderFocusContext - uses different id and focus values', (): void => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 2, 10])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 2, 10])
 })
 
 test('renderFocusContext - does not reset the focus context on blur', (): void => {
@@ -40,7 +40,7 @@ test('renderFocusContext - does not reset the focus context on blur', (): void =
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('renderFocusContext - handles negative focus', (): void => {
@@ -53,7 +53,7 @@ test('renderFocusContext - handles negative focus', (): void => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 4, -1])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 4, -1])
 })
 
 test('renderFocusContext - handles large focus values', (): void => {
@@ -66,5 +66,5 @@ test('renderFocusContext - handles large focus values', (): void => {
 
   const result = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 5, 100])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 5, 100])
 })

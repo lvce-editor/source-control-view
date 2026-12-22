@@ -57,7 +57,7 @@ test('acceptInput does not add a failed commit message to history', async () => 
 
   await expect(acceptInput(state)).rejects.toThrow('failed')
   const { history } = state
-  expect(history).toEqual(['previous'])
+  expect(history).toStrictEqual(['previous'])
 })
 
 test('acceptInput preserves the input and history when a provider cancels', async () => {
@@ -73,5 +73,5 @@ test('acceptInput preserves the input and history when a provider cancels', asyn
 
   expect(result).toBe(state)
   expect(result.inputValue).toBe('empty commit message')
-  expect(result.history).toEqual(['previous'])
+  expect(result.history).toStrictEqual(['previous'])
 })

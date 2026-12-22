@@ -90,7 +90,7 @@ test('handleMouseOutAt - with coordinates outside items area (index -1)', (): vo
   const result = handleMouseOutAt(state, eventX, eventY)
 
   expect(result).not.toBe(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })
 
 test('handleMouseOutAt - with coordinates beyond items length', (): void => {
@@ -121,5 +121,5 @@ test('handleMouseOutAt - with coordinates beyond items length', (): void => {
   const result = handleMouseOutAt(state, eventX, eventY)
 
   expect(result).not.toBe(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })

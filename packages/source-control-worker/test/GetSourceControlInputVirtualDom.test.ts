@@ -6,12 +6,12 @@ import { getSourceControlInputDom } from '../src/parts/GetSourceControlInputVirt
 test('getSourceControlInputDom - without input actions or message', () => {
   const dom = getSourceControlInputDom('Message', '')
   expect(dom).toHaveLength(2)
-  expect(dom[0]).toEqual({ childCount: 1, className: ClassNames.ViewSourceControlInput, type: VirtualDomElements.Div })
-  expect(dom[1]).toEqual(expect.objectContaining({ placeholder: 'Message', type: VirtualDomElements.TextArea }))
+  expect(dom[0]).toStrictEqual({ childCount: 1, className: ClassNames.ViewSourceControlInput, type: VirtualDomElements.Div })
+  expect(dom[1]).toStrictEqual(expect.objectContaining({ placeholder: 'Message', type: VirtualDomElements.TextArea }))
 })
 
 test('getSourceControlInputDom - with message', () => {
   const dom = getSourceControlInputDom('Message', 'Something failed')
-  expect(dom.at(-2)).toEqual({ childCount: 1, className: ClassNames.Message, type: VirtualDomElements.Div })
-  expect(dom.at(-1)).toEqual({ text: 'Something failed', type: VirtualDomElements.Text })
+  expect(dom.at(-2)).toStrictEqual({ childCount: 1, className: ClassNames.Message, type: VirtualDomElements.Div })
+  expect(dom.at(-1)).toStrictEqual({ text: 'Something failed', type: VirtualDomElements.Text })
 })

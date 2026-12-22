@@ -27,12 +27,12 @@ test('activates the contributed command with the workspace URI and reloads the v
 
   const result = await handleEmptyActionClick(state, command)
 
-  expect(rpc.invocations.slice(0, 3)).toEqual([
+  expect(rpc.invocations.slice(0, 3)).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onCommand:scm.init'],
     ['Extensions.invokeForApplication', '', 'Extensions.executeCommand', command, { uri: workspaceUri }],
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'onSourceControl:file'],
   ])
-  expect(result.emptyActions).toEqual([])
+  expect(result.emptyActions).toStrictEqual([])
 })
 
 test('ignores stale clicks when the action is unavailable', async () => {
@@ -43,5 +43,5 @@ test('ignores stale clicks when the action is unavailable', async () => {
   expect(await handleEmptyActionClick(loading, command)).toBe(loading)
   expect(await handleEmptyActionClick(closed, command)).toBe(closed)
   expect(await handleEmptyActionClick(state, 'scm.other')).toBe(state)
-  expect(rpc.invocations).toEqual([])
+  expect(rpc.invocations).toStrictEqual([])
 })

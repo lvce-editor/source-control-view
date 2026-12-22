@@ -21,7 +21,7 @@ test('getDisplayItems - collapsed', () => {
   const expandedGroups = {}
   const actual = getDisplayItems(groups, expandedGroups, [])
   expect(actual).toHaveLength(1)
-  expect(actual[0]).toEqual({
+  expect(actual[0]).toStrictEqual({
     badgeCount: 1,
     decorationIcon: '',
     decorationIconTitle: '',
@@ -55,7 +55,7 @@ test('getDisplayItems - expanded', () => {
   const expandedGroups = { '1': true }
   const actual = getDisplayItems(groups, expandedGroups, [])
   expect(actual).toHaveLength(2)
-  expect(actual[0]).toEqual({
+  expect(actual[0]).toStrictEqual({
     badgeCount: 1,
     decorationIcon: '',
     decorationIconTitle: '',
@@ -69,7 +69,7 @@ test('getDisplayItems - expanded', () => {
     setSize: 1,
     type: 4,
   })
-  expect(actual[1]).toEqual({
+  expect(actual[1]).toStrictEqual({
     badgeCount: 0,
     decorationIcon: 'icon1',
     decorationIconTitle: 'title1',
@@ -115,7 +115,7 @@ test('getDisplayItems - multiple groups with different expansion states', () => 
   const expandedGroups = { '1': true, '2': false }
   const actual = getDisplayItems(groups, expandedGroups, [])
   expect(actual).toHaveLength(3)
-  expect(actual[0]).toEqual({
+  expect(actual[0]).toStrictEqual({
     badgeCount: 1,
     decorationIcon: '',
     decorationIconTitle: '',
@@ -129,7 +129,7 @@ test('getDisplayItems - multiple groups with different expansion states', () => 
     setSize: 1,
     type: 4,
   })
-  expect(actual[1]).toEqual({
+  expect(actual[1]).toStrictEqual({
     badgeCount: 0,
     decorationIcon: 'icon1',
     decorationIconTitle: 'title1',
@@ -143,7 +143,7 @@ test('getDisplayItems - multiple groups with different expansion states', () => 
     setSize: 1,
     type: 7,
   })
-  expect(actual[2]).toEqual({
+  expect(actual[2]).toStrictEqual({
     badgeCount: 1,
     decorationIcon: '',
     decorationIconTitle: '',
@@ -179,7 +179,7 @@ test('getDisplayItems - tree mode builds independent nested folders for each gro
 
   const actual = await getDisplayItems(groups, { changes: true, staged: true }, [], ViewMode.Tree)
 
-  expect(actual.map(({ depth, directory, file, label }) => ({ depth, directory, file, label }))).toEqual([
+  expect(actual.map(({ depth, directory, file, label }) => ({ depth, directory, file, label }))).toStrictEqual([
     { depth: undefined, directory: undefined, file: '', label: 'Changes' },
     { depth: 0, directory: '/src', file: '', label: 'src' },
     { depth: 1, directory: '/src/nested', file: '', label: 'nested' },
@@ -191,7 +191,7 @@ test('getDisplayItems - tree mode builds independent nested folders for each gro
     { depth: 1, directory: undefined, file: '/src/z.ts', label: 'z.ts' },
   ])
   expect(actual[0].badgeCount).toBe(3)
-  expect(actual.filter((item) => item.file).map((item) => item.file)).toEqual(['/src/nested/a.ts', '/src/z.ts', '/root.ts', '/src/z.ts'])
+  expect(actual.filter((item) => item.file).map((item) => item.file)).toStrictEqual(['/src/nested/a.ts', '/src/z.ts', '/root.ts', '/src/z.ts'])
 })
 
 test('getDisplayItems - tree mode hides only descendants of a collapsed folder', async () => {
@@ -206,7 +206,7 @@ test('getDisplayItems - tree mode hides only descendants of a collapsed folder',
 
   const actual = await getDisplayItems([group], { changes: true, [getDirectoryKey('changes', '/src')]: false }, [], ViewMode.Tree)
 
-  expect(actual.map(({ directory, file, label }) => ({ directory, file, label }))).toEqual([
+  expect(actual.map(({ directory, file, label }) => ({ directory, file, label }))).toStrictEqual([
     { directory: undefined, file: '', label: 'Changes' },
     { directory: '/src', file: '', label: 'src' },
   ])

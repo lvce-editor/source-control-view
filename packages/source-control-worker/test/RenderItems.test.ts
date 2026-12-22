@@ -18,7 +18,7 @@ test('renderItems - returns correct command structure', () => {
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetDom2, 1, expect.any(Object)])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, 1, expect.any(Object)])
 })
 
 test('renderItems - handles different state values', () => {
@@ -52,7 +52,7 @@ test('renderItems - handles different state values', () => {
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetDom2, 2, expect.any(Object)])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, 2, expect.any(Object)])
 })
 
 test('renderItems - handles empty placeholder', () => {
@@ -104,7 +104,7 @@ test('renderItems - handles empty placeholder', () => {
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetDom2, 3, expect.any(Object)])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, 3, expect.any(Object)])
 })
 
 test('renderItems - renders Explorer welcome when no workspace is open', () => {
@@ -112,7 +112,7 @@ test('renderItems - renders Explorer welcome when no workspace is open', () => {
   const result = RenderItems.renderItems(state, state)
   const dom = result[2]
 
-  expect(dom).toEqual(
+  expect(dom).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({ className: ClassNames.Welcome }),
       expect.objectContaining({ className: ClassNames.WelcomeMessage }),
@@ -145,7 +145,7 @@ test('renderItems - shows unavailable message instead of commit controls without
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ViewletCommand.SetDom2,
     1,
     [
@@ -172,7 +172,7 @@ test('renderItems - shows progress without unavailable message while loading', (
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result[2].slice(0, 3)).toEqual([
+  expect(result[2].slice(0, 3)).toStrictEqual([
     expect.objectContaining({
       ariaBusy: true,
       childCount: 3,

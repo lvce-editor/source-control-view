@@ -41,7 +41,7 @@ test('showContextMenu - ignores a missing item', async (): Promise<void> => {
   MenuWorker.set(mockRpc)
   const state = createState()
   expect(await showContextMenu(state, 5)).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('showContextMenu - computes the position from the item index', async (): Promise<void> => {
@@ -51,7 +51,7 @@ test('showContextMenu - computes the position from the item index', async (): Pr
   MenuWorker.set(mockRpc)
   const state = createState()
   expect(await showContextMenu(state, 1)).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Menu.show2', 7, MenuEntryId.SourceControl, 10, 155, { index: 1, menuId: MenuEntryId.SourceControl, uri: '/workspace/src/index.ts' }],
   ])
 })
@@ -62,7 +62,7 @@ test('showContextMenu - uses the given position and an empty uri for group rows'
   })
   MenuWorker.set(mockRpc)
   await showContextMenu(createState(), 0, 30, 40)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Menu.show2', 7, MenuEntryId.SourceControl, 30, 40, { index: 0, menuId: MenuEntryId.SourceControl, uri: '' }],
   ])
 })

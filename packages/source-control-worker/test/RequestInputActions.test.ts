@@ -19,7 +19,7 @@ test('collects valid contributions from independent extensions', async () => {
       ],
     }),
   )
-  expect(await requestInputActions('', 0, '')).toEqual([first, second])
+  expect(await requestInputActions('', 0, '')).toStrictEqual([first, second])
 })
 
 test('preserves remote extension contributions selected by extension management', async () => {
@@ -28,5 +28,5 @@ test('preserves remote extension contributions selected by extension management'
       'Extensions.getAllExtensions': async () => [{ compatibility: { web: false }, 'source-control-input-actions': [first] }],
     }),
   )
-  expect(await requestInputActions('', PlatformType.Web, '')).toEqual([first])
+  expect(await requestInputActions('', PlatformType.Web, '')).toStrictEqual([first])
 })

@@ -39,10 +39,10 @@ test('handleWorkspaceRefresh should discover newly available source control prov
   }
   const result = await handleWorkspaceRefresh(state)
 
-  expect(result.enabledProviderIds).toEqual(['git'])
+  expect(result.enabledProviderIds).toStrictEqual(['git'])
   expect(result.inputValue).toBe('existing commit message')
   expect(mockRpc.invocations).toContainEqual(['ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/test'])
-  expect(extensionManagementMockRpc.invocations.filter((invocation) => invocation[2] === 'Extensions.getAllExtensions')).toEqual([
+  expect(extensionManagementMockRpc.invocations.filter((invocation) => invocation[2] === 'Extensions.getAllExtensions')).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', 0],
     ['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', 0],
     ['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', 0],
@@ -80,10 +80,10 @@ test('handleWorkspaceRefresh should update empty actions when no provider is ava
   }
   const result = await handleWorkspaceRefresh(state)
 
-  expect(result.enabledProviderIds).toEqual([])
-  expect(result.emptyActions).toEqual([{ command: 'scm.init', label: 'Initialize Repository' }])
+  expect(result.enabledProviderIds).toStrictEqual([])
+  expect(result.emptyActions).toStrictEqual([{ command: 'scm.init', label: 'Initialize Repository' }])
   expect(result.inputValue).toBe('existing commit message')
-  expect(mockRpc.invocations).toEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/test']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/test']])
 })
 
 test('handleWorkspaceRefresh keeps the lightweight refresh when an active provider is unchanged', async () => {
@@ -142,7 +142,7 @@ test('handleWorkspaceRefresh reloads when a provider is added', async (): Promis
       workspaceUri: '/test',
     }
     const result = await handleWorkspaceRefresh(state)
-    expect(result.enabledProviderIds).toEqual(['git', 'hg'])
+    expect(result.enabledProviderIds).toStrictEqual(['git', 'hg'])
   } finally {
     for (const mock of mocks) {
       mock[Symbol.dispose]()
@@ -159,7 +159,7 @@ test('handleWorkspaceRefresh reloads when a provider is replaced', async (): Pro
       workspaceUri: '/test',
     }
     const result = await handleWorkspaceRefresh(state)
-    expect(result.enabledProviderIds).toEqual(['hg'])
+    expect(result.enabledProviderIds).toStrictEqual(['hg'])
   } finally {
     for (const mock of mocks) {
       mock[Symbol.dispose]()

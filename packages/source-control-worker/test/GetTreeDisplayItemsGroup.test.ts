@@ -12,10 +12,10 @@ test('getTreeDisplayItemsGroup - collapsed by default', () => {
   const group: Group = { id: 'changes', items: [{ file: 'a.txt', icon: '', strikeThrough: false }], label: 'Changes' }
   const result = getTreeDisplayItemsGroup(group, {}, [])
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual(expect.objectContaining({ badgeCount: 1, icon: 'ChevronRight', type: DirentType.Directory }))
+  expect(result[0]).toStrictEqual(expect.objectContaining({ badgeCount: 1, icon: 'ChevronRight', type: DirentType.Directory }))
 })
 
 test('getTreeDisplayItemsGroup - empty expanded group has no header', () => {
   const group: Group = { id: 'changes', items: [], label: 'Changes' }
-  expect(getTreeDisplayItemsGroup(group, { changes: true }, [])).toEqual([])
+  expect(getTreeDisplayItemsGroup(group, { changes: true }, [])).toStrictEqual([])
 })

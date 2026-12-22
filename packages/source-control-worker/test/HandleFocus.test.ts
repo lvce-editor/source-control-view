@@ -9,7 +9,7 @@ test('handleInputFocus - updates focus and inputSource', async (): Promise<void>
   const result = await handleInputFocus(state)
   expect(result.focus).toBe(WhenExpression.FocusSourceControlInput)
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSourceControlInput,
     inputSource: InputSource.Script,

@@ -45,7 +45,7 @@ test('renderActions - does not hardcode a generate action', () => {
 
   const result = RenderActions2.renderActions(state)
 
-  expect(result[0]).toEqual(
+  expect(result[0]).toStrictEqual(
     expect.objectContaining({
       childCount: 3,
     }),

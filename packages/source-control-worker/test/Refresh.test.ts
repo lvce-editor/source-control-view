@@ -21,7 +21,7 @@ test('refresh should update state with groups and visible items', async (): Prom
 
   const state: SourceControlState = createDefaultState()
   const result = await Refresh.refresh(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     allGroups: [],
     finalDeltaY: 0,
@@ -31,9 +31,10 @@ test('refresh should update state with groups and visible items', async (): Prom
     items: [],
     maxLineY: 0,
     scrollBarHeight: 0,
+    selectedItems: undefined,
     visibleItems: [],
   })
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('refresh updates the placeholder when only the current branch changes', async (): Promise<void> => {
@@ -60,7 +61,7 @@ test('refresh updates the placeholder when only the current branch changes', asy
 
   expect(result.inputPlaceholder).toBe("Message (Enter) to commit on 'feature/test'")
   expect(extensionRpc.invocations).toContainEqual(['ExtensionHostSourceControl.getCurrentBranch', 'git', '/'])
-  expect(iconRpc.invocations).toEqual([])
+  expect(iconRpc.invocations).toStrictEqual([])
 })
 
 test('refresh - should not request icons for group headers', async (): Promise<void> => {
@@ -97,8 +98,8 @@ test('refresh - should not request icons for group headers', async (): Promise<v
 
   const result = await Refresh.refresh(state)
 
-  expect(result.fileIconCache).toEqual({ '/test/file1.ts': 'file-icon' })
+  expect(result.fileIconCache).toStrictEqual({ '/test/file1.ts': 'file-icon' })
   expect(result.fileIconCache).not.toHaveProperty('Changes')
-  expect(result.items.map((item) => item.label)).toEqual(['Changes', 'file1.ts'])
-  expect(iconRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.ts', path: '/test/file1.ts', type: 1 }]]])
+  expect(result.items.map((item) => item.label)).toStrictEqual(['Changes', 'file1.ts'])
+  expect(iconRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.ts', path: '/test/file1.ts', type: 1 }]]])
 })

@@ -37,7 +37,7 @@ test('handleMouseOver - returns new state when item exists', async (): Promise<v
   }
   const result = await handleMouseOver(state, 0)
   expect(result).not.toBe(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -77,7 +77,7 @@ test('handleMouseOver - returns new state when multiple items exist', async (): 
   }
   const result = await handleMouseOver(state, 1)
   expect(result).not.toBe(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })

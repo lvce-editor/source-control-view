@@ -59,10 +59,10 @@ test('selectIndex - shift click selects range forwards from anchor', async (): P
   const anchored = await selectIndex(state, 1)
   expect(anchored.anchorItem).toBe('changes\0b.txt')
   const range = await selectIndex(anchored, 3, true)
-  expect(range.selectedItems).toEqual(['changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
+  expect(range.selectedItems).toStrictEqual(['changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
   expect(range.anchorItem).toBe('changes\0b.txt')
   expect(range.focusedIndex).toBe(3)
-  expect(getSelected(range)).toEqual(['b.txt', 'c.txt', 'd.txt'])
+  expect(getSelected(range)).toStrictEqual(['b.txt', 'c.txt', 'd.txt'])
 })
 
 test('selectIndex - shift click selects range backwards from anchor', async (): Promise<void> => {
@@ -70,8 +70,8 @@ test('selectIndex - shift click selects range backwards from anchor', async (): 
   const state = createState(['a.txt', 'b.txt', 'c.txt', 'd.txt', 'e.txt'])
   const anchored = await selectIndex(state, 3)
   const range = await selectIndex(anchored, 0, true)
-  expect(range.selectedItems).toEqual(['changes\0a.txt', 'changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
-  expect(getSelected(range)).toEqual(['a.txt', 'b.txt', 'c.txt', 'd.txt'])
+  expect(range.selectedItems).toStrictEqual(['changes\0a.txt', 'changes\0b.txt', 'changes\0c.txt', 'changes\0d.txt'])
+  expect(getSelected(range)).toStrictEqual(['a.txt', 'b.txt', 'c.txt', 'd.txt'])
 })
 
 test('selectIndex - plain click after shift click resets selection to one item', async (): Promise<void> => {
@@ -81,15 +81,15 @@ test('selectIndex - plain click after shift click resets selection to one item',
   const range = await selectIndex(anchored, 2, true)
   expect(range.selectedItems).toHaveLength(3)
   const reset = await selectIndex(range, 1)
-  expect(reset.selectedItems).toEqual(['changes\0b.txt'])
+  expect(reset.selectedItems).toStrictEqual(['changes\0b.txt'])
   expect(reset.anchorItem).toBe('changes\0b.txt')
-  expect(getSelected(reset)).toEqual(['b.txt'])
+  expect(getSelected(reset)).toStrictEqual(['b.txt'])
 })
 
 test('selectIndex - shift click without anchor behaves like plain click', async (): Promise<void> => {
   registerMocks()
   const state = createState(['a.txt', 'b.txt', 'c.txt'])
   const newState = await selectIndex(state, 2, true)
-  expect(newState.selectedItems).toEqual(['changes\0c.txt'])
+  expect(newState.selectedItems).toStrictEqual(['changes\0c.txt'])
   expect(newState.anchorItem).toBe('changes\0c.txt')
 })

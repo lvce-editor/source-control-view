@@ -15,7 +15,7 @@ test('loading state changed', () => {
 
   const result = RenderIncremental.renderIncremental(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetDom2, newState.id, expect.any(Array)])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, newState.id, expect.any(Array)])
 })
 
 test('workspace URI changed', () => {
@@ -30,7 +30,7 @@ test('workspace URI changed', () => {
 
   const result = RenderIncremental.renderIncremental(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetDom2, newState.id, expect.any(Array)])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, newState.id, expect.any(Array)])
 })
 
 test('stable loading state and workspace path', () => {
@@ -42,5 +42,5 @@ test('stable loading state and workspace path', () => {
 
   const result = RenderIncremental.renderIncremental(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetPatches, newState.id, expect.any(Array)])
+  expect(result).toStrictEqual([ViewletCommand.SetPatches, newState.id, expect.any(Array)])
 })

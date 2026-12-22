@@ -12,8 +12,8 @@ test('getTextHeight - measures through text measurement worker without renderer 
   const result = await GetTextHeight.getTextHeight('test input', 200, 'Arial', 14, 400, 0, 30, 2)
 
   expect(result).toBe(64)
-  expect(rendererRpc.invocations).toEqual([])
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'test input', 'Arial', 14, '30px', 200]])
+  expect(rendererRpc.invocations).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'test input', 'Arial', 14, '30px', 200]])
 })
 
 test.each([
@@ -41,7 +41,7 @@ test('getTextHeight - handles empty input', async () => {
 
   const result = await GetTextHeight.getTextHeight('', 200, 'Arial', 14, 400, 0, 30, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(30) // empty string returns lineHeight + inputPadding * 2
 })
 
@@ -53,7 +53,7 @@ test('getTextHeight - calls RPC with correct parameters', async () => {
 
   await GetTextHeight.getTextHeight('test input', 200, 'Arial', 14, 400, 0, 30, 0)
 
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'test input', 'Arial', 14, '30px', 200]])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'test input', 'Arial', 14, '30px', 200]])
 })
 
 test('getTextHeight - returns height from RPC call (line 21)', async (): Promise<void> => {

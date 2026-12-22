@@ -49,10 +49,10 @@ test('loadContent - basic with empty state', async (): Promise<void> => {
   const result = await loadContent(state, {})
 
   expect(result).toBeDefined()
-  expect(result.enabledProviderIds).toEqual([])
-  expect(result.allGroups).toEqual([])
-  expect(result.items).toEqual([])
-  expect(result.visibleItems).toEqual([])
+  expect(result.enabledProviderIds).toStrictEqual([])
+  expect(result.allGroups).toStrictEqual([])
+  expect(result.items).toStrictEqual([])
+  expect(result.visibleItems).toStrictEqual([])
   expect(result.providerUnavailableMessage).toBe('No workspace is open.')
   expect(result.inputValue).toBe('')
   expect(result.inputPlaceholder).toBeDefined()
@@ -83,7 +83,7 @@ test('loadContent - handles a missing workspace uri without querying source cont
   }
   const result = await loadContent(state, {})
 
-  expect(result.enabledProviderIds).toEqual([])
+  expect(result.enabledProviderIds).toStrictEqual([])
   expect(result.providerUnavailableMessage).toBe('No workspace is open.')
 })
 
@@ -195,9 +195,15 @@ test('loadContent - with enabled providers', async (): Promise<void> => {
   }
   const result = await loadContent(state, {})
 
-  expect(result.enabledProviderIds).toEqual(['git'])
-  expect(result.iconDefinitions).toEqual(['https://example.com/extensions/builtin.git/icon1', 'https://example.com/extensions/builtin.git/icon2'])
-  expect(result.decorationIcons).toEqual(['https://example.com/extensions/builtin.git/icon1', 'https://example.com/extensions/builtin.git/icon2'])
+  expect(result.enabledProviderIds).toStrictEqual(['git'])
+  expect(result.iconDefinitions).toStrictEqual([
+    'https://example.com/extensions/builtin.git/icon1',
+    'https://example.com/extensions/builtin.git/icon2',
+  ])
+  expect(result.decorationIcons).toStrictEqual([
+    'https://example.com/extensions/builtin.git/icon1',
+    'https://example.com/extensions/builtin.git/icon2',
+  ])
   expect(result.showGenerateCommitMessageButton).toBe(false)
 })
 
@@ -240,7 +246,7 @@ test('loadContent - issues independent requests concurrently', async (): Promise
   release()
   const result = await resultPromise
 
-  expect(startedBeforeRelease).toEqual(
+  expect(startedBeforeRelease).toStrictEqual(
     expect.arrayContaining(['getDefaultCommitMessage', 'getGroups', 'Extensions.getAllExtensions', 'Preferences.get']),
   )
   expect(result.inputValue).toBe("Merge branch 'feature' into main")
@@ -280,8 +286,8 @@ test('loadContent - uses short paths for packaged builtin git decoration icons',
   }
   const result = await loadContent(state, {})
 
-  expect(result.iconDefinitions).toEqual(['/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
-  expect(result.decorationIcons).toEqual(['/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
+  expect(result.iconDefinitions).toStrictEqual(['/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
+  expect(result.decorationIcons).toStrictEqual(['/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
 })
 
 test('loadContent - with groups', async (): Promise<void> => {
@@ -322,7 +328,7 @@ test('loadContent - with groups', async (): Promise<void> => {
   }
   const result = await loadContent(state, {})
 
-  expect(result.allGroups).toEqual(mockGroups)
+  expect(result.allGroups).toStrictEqual(mockGroups)
   expect(result.items).toBeDefined()
   expect(result.items.length).toBeGreaterThan(0)
 })
@@ -373,11 +379,11 @@ test.each([
   }
   const result = await loadContent(state, {})
 
-  expect(result.actionsCache).toEqual({
+  expect({ ...result.actionsCache }).toStrictEqual({
     action1: [{ command: 'command1', label: 'label1' }],
     action2: [{ command: 'command2', label: 'label2' }],
   })
-  expect(result.sourceControlButtons).toEqual([
+  expect(result.sourceControlButtons).toStrictEqual([
     {
       command: 'git.commitAndSync',
       icon: 'Check',

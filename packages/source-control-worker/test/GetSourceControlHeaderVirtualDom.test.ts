@@ -9,7 +9,7 @@ import * as ViewletSourceControlStrings from '../src/parts/SourceControlStrings/
 test('getSourceControlHeaderVirtualDom', () => {
   const inputPlaceholder = 'Test placeholder'
   const result = GetSourceControlHeaderVirtualDom.getSourceControlHeaderVirtualDom(inputPlaceholder, '')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.SourceControlHeader,
@@ -41,7 +41,7 @@ test('getSourceControlHeaderVirtualDom - with input message', () => {
   const inputPlaceholder = 'Test placeholder'
   const inputMessage = 'Failed to generate commit message: test error'
   const result = GetSourceControlHeaderVirtualDom.getSourceControlHeaderVirtualDom(inputPlaceholder, inputMessage)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.SourceControlHeader,

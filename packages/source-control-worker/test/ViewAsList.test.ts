@@ -70,7 +70,7 @@ test('viewAsList - rebuilds flat display items after tree view', async () => {
 
   const result = await ViewAsList.viewAsList(state)
 
-  expect(result.items.map(({ directory, label }) => ({ directory, label }))).toEqual([
+  expect(result.items.map(({ directory, label }) => ({ directory, label }))).toStrictEqual([
     { directory: undefined, label: 'Changes' },
     { directory: undefined, label: 'file.ts' },
   ])

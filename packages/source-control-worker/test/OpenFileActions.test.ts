@@ -26,7 +26,7 @@ test('open file targets the owning application', async () => {
   using rpc = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
   const state = { ...createDefaultState(), applicationId: 'preview' }
   expect(await openFile(state, '/workspace/test.css')).toBe(state)
-  expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'file:///workspace/test.css' }]])
+  expect(rpc.invocations).toStrictEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'file:///workspace/test.css' }]])
 })
 
 test.each([
@@ -45,7 +45,7 @@ test.each([
   using rpc = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
   const state = { ...createDefaultState(), applicationId: 'preview' }
   await openFile(state, value)
-  expect(rpc.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: value2 }]])
+  expect(rpc.invocations).toStrictEqual([['Application.execute', 'preview', 'Main.openUri', { uri: value2 }]])
 })
 
 test('open HEAD uses original provider contents and application routing', async () => {
@@ -58,14 +58,14 @@ test('open HEAD uses original provider contents and application routing', async 
   using renderer = RendererWorker.registerMockRpc({ 'Application.execute': async (): Promise<void> => {} })
   const state = { ...createDefaultState(), applicationId: 'preview', enabledProviderIds: ['git'], items: [item], root: '/workspace' }
   expect(await openFileHead(state, '/workspace/test.css')).toBe(state)
-  expect(extension.invocations.at(-1)).toEqual([
+  expect(extension.invocations.at(-1)).toStrictEqual([
     'Extensions.invokeForApplication',
     'preview',
     'ExtensionHostSourceControl.getFileBefore',
     'git',
     'test.css',
   ])
-  expect(renderer.invocations).toEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'data://original contents' }]])
+  expect(renderer.invocations).toStrictEqual([['Application.execute', 'preview', 'Main.openUri', { uri: 'data://original contents' }]])
 })
 
 test('open HEAD of a deleted file shows a warning instead of opening content', async () => {
@@ -78,8 +78,8 @@ test('open HEAD of a deleted file shows a warning instead of opening content', a
   const deletedItem = { ...item, decorationStrikeThrough: true, file: 'src/deleted.css', label: 'deleted.css' }
   const state = { ...createDefaultState(), applicationId: 'preview', enabledProviderIds: ['git'], items: [deletedItem], root: '/workspace' }
   expect(await openFileHead(state, '/workspace/src/deleted.css')).toBe(state)
-  expect(extension.invocations).toEqual([])
-  expect(renderer.invocations).toEqual([
+  expect(extension.invocations).toStrictEqual([])
+  expect(renderer.invocations).toStrictEqual([
     ['Application.execute', 'preview', 'Notification.create', 'warning', 'HEAD version of "deleted.css" is not available.'],
   ])
 })
@@ -94,5 +94,5 @@ test('open containing folder uses native folder command', async () => {
   using rpc = RendererWorker.registerMockRpc({ 'OpenNativeFolder.openNativeFolder': async (): Promise<void> => {} })
   const state = createDefaultState()
   expect(await openContainingFolder(state, '/workspace/test.css')).toBe(state)
-  expect(rpc.invocations).toEqual([['OpenNativeFolder.openNativeFolder', '/workspace/test.css']])
+  expect(rpc.invocations).toStrictEqual([['OpenNativeFolder.openNativeFolder', '/workspace/test.css']])
 })

@@ -34,7 +34,7 @@ test('requestSourceControlButtons', async () => {
 
   const result = await requestSourceControlButtons('', 0, '')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'git.commitAndSync',
       icon: 'Check',
@@ -48,7 +48,7 @@ test('requestSourceControlButtons', async () => {
       label: 'Test',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', 0]])
 })
 
 test('requestSourceControlButtons preserves remote extension contributions selected by extension management', async () => {
@@ -74,8 +74,8 @@ test('requestSourceControlButtons preserves remote extension contributions selec
 
   const result = await requestSourceControlButtons('', PlatformType.Web, '')
 
-  expect(result).toEqual(mockExtensions[0]['source-control-buttons'])
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Web]])
+  expect(result).toStrictEqual(mockExtensions[0]['source-control-buttons'])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Web]])
 })
 
 test('requestSourceControlButtons preserves web-incompatible extensions in electron', async () => {
@@ -103,7 +103,7 @@ test('requestSourceControlButtons preserves web-incompatible extensions in elect
 
   expect(result).toHaveLength(1)
   expect(result[0].label).toBe('Commit & Sync')
-  expect(mockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Electron]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '', PlatformType.Electron]])
 })
 
 test('requestSourceControlButtons ignores invalid contributions', async () => {
@@ -132,5 +132,5 @@ test('requestSourceControlButtons ignores invalid contributions', async () => {
 
   const result = await requestSourceControlButtons('', 0, '')
 
-  expect(result).toEqual([validButton])
+  expect(result).toStrictEqual([validButton])
 })

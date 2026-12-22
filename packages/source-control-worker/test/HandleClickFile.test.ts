@@ -7,7 +7,7 @@ import { withRendererApplicationRouting } from './test-util/WithApplicationRouti
 
 const getOpenedUri = (invocations: readonly (readonly unknown[])[]): string => {
   const invocation = invocations.at(-1) as readonly unknown[]
-  expect(invocation.slice(0, 3)).toEqual(['Application.execute', invocation[1], 'Main.openUri'])
+  expect(invocation.slice(0, 3)).toStrictEqual(['Application.execute', invocation[1], 'Main.openUri'])
   return (invocation[3] as { readonly uri: string }).uri
 }
 
@@ -24,7 +24,7 @@ test.each([100, 240, 799, 800, 1600])(
     const result = await handleClickFile(state, { file: 'src/index.ts', groupId: 'working-tree' })
 
     expect(result).toBe(state)
-    expect(rendererRpc.invocations).toEqual([
+    expect(rendererRpc.invocations).toStrictEqual([
       [
         'Application.execute',
         '',
@@ -45,8 +45,8 @@ test('handleClickFile does not read file contents before opening the diff', asyn
   const state = { ...createDefaultState(), applicationId: 'preview-1', enabledProviderIds: ['git'], root: '/workspace', width: 800 }
 
   expect(await handleClickFile(state, { file: 'index.ts', groupId: 'index' })).toBe(state)
-  expect(extensionRpc.invocations).toEqual([])
-  expect(rendererRpc.invocations).toEqual([
+  expect(extensionRpc.invocations).toStrictEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([
     [
       'Application.execute',
       'preview-1',

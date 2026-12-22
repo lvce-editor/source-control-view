@@ -17,7 +17,7 @@ test('revealInExplorer', async () => {
   await jest.runAllTimersAsync()
 
   expect(newState).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Application.executeForView', id, 'SideBar.show', 'Explorer'],
     ['Application.executeForView', id, 'Explorer.reveal', uri],
   ])
@@ -33,11 +33,11 @@ test('revealInExplorer keeps the explorer in the source control application', as
   const uri = '/test/src/test.ts'
 
   const newState = revealInExplorer(state, uri)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   await jest.runAllTimersAsync()
 
   expect(newState).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Application.executeForView', 42, 'SideBar.show', 'Explorer'],
     ['Application.executeForView', 42, 'Explorer.reveal', uri],
   ])
@@ -57,7 +57,7 @@ test('revealInExplorer supports legacy desktop views without an application id',
   expect(revealInExplorer(state, uri)).toBe(state)
   await jest.runAllTimersAsync()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SideBar.show', 'Explorer'],
     ['Explorer.reveal', uri],
   ])

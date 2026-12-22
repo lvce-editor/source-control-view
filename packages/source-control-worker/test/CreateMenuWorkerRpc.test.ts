@@ -24,7 +24,7 @@ test('connects lazily and shares the connection between concurrent requests', as
     await Promise.all([rpc.invoke('Menu.show2', 1, 17, 2, 3, args), rpc.invoke('Menu.show2', 2, 17, 4, 5, args)])
     await rpc.invoke('Menu.show2', 3, 17, 6, 7, args)
     expect(sendPort).toHaveBeenCalledTimes(1)
-    expect(show.mock.calls).toEqual([
+    expect(show.mock.calls).toStrictEqual([
       [1, 17, 2, 3, args],
       [2, 17, 4, 5, args],
       [3, 17, 6, 7, args],

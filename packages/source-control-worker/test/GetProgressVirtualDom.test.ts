@@ -4,7 +4,7 @@ import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as GetProgressVirtualDom from '../src/parts/GetProgressVirtualDom/GetProgressVirtualDom.ts'
 
 test('getProgressVirtualDom', () => {
-  expect(GetProgressVirtualDom.getProgressVirtualDom()).toEqual([
+  expect(GetProgressVirtualDom.getProgressVirtualDom()).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ProgressContainer,

@@ -39,13 +39,13 @@ test('reuses empty indents', () => {
 test('replaces changed indents without mutating the previous array', () => {
   const indents = [0, 16]
   const result = getIndents(indents, [{ ...item, indent: 16 }, item])
-  expect(result).toEqual([16, 0])
+  expect(result).toStrictEqual([16, 0])
   expect(result).not.toBe(indents)
-  expect(indents).toEqual([0, 16])
+  expect(indents).toStrictEqual([0, 16])
 })
 
 test('updates indents when items are added or removed', () => {
-  expect(getIndents([], [item, item])).toEqual([0, 0])
-  expect(getIndents([0, 0], [item])).toEqual([0])
-  expect(getIndents([0], [])).toEqual([])
+  expect(getIndents([], [item, item])).toStrictEqual([0, 0])
+  expect(getIndents([0, 0], [item])).toStrictEqual([0])
+  expect(getIndents([0], [])).toStrictEqual([])
 })

@@ -5,10 +5,10 @@ import { handleClickDirectory } from '../src/parts/HandleClickDirectory/HandleCl
 
 test('handleClickDirectory - expands a group', async (): Promise<void> => {
   const result = await handleClickDirectory(createDefaultState(), { groupId: 'changes' })
-  expect(result.expandedGroups).toEqual({ changes: true })
+  expect(result.expandedGroups).toStrictEqual({ changes: true })
 })
 
 test('handleClickDirectory - expands a nested directory', async (): Promise<void> => {
   const result = await handleClickDirectory(createDefaultState(), { directory: 'src', groupId: 'changes' })
-  expect(result.expandedGroups).toEqual({ [getDirectoryKey('changes', 'src')]: true })
+  expect(result.expandedGroups).toStrictEqual({ [getDirectoryKey('changes', 'src')]: true })
 })

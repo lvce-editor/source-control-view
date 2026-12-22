@@ -30,7 +30,7 @@ test('acceptInput should call ExtensionHostSourceControl.acceptInput', async ():
   }
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(parentCommandMap))
   await SourceControl.acceptInput('test-provider', 'test-input', '/test-asset-dir', 1, '')
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.acceptInput', 'test-provider', 'test-input']])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.acceptInput', 'test-provider', 'test-input']])
 })
 
 test('generateCommitMessage should call ExtensionHostSourceControl.generateCommitMessage', async (): Promise<void> => {
@@ -46,7 +46,7 @@ test('generateCommitMessage should call ExtensionHostSourceControl.generateCommi
 
   const result = await SourceControl.generateCommitMessage('test-provider', '/test-asset-dir', 1, '')
   expect(result).toBe('feat: generated')
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.generateCommitMessage', 'test-provider']])
 })
 
 test('getShowGenerateCommitMessageButton should read provider features', async (): Promise<void> => {
@@ -64,7 +64,7 @@ test('getShowGenerateCommitMessageButton should read provider features', async (
 
   const result = await SourceControl.getShowGenerateCommitMessageButton('test-provider', '/test-asset-dir', 1, '')
   expect(result).toBe(false)
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.getFeatures', 'test-provider']])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getFeatures', 'test-provider']])
 })
 
 test('getShowGenerateCommitMessageButton should default to true when provider features are unavailable', async (): Promise<void> => {
@@ -96,8 +96,8 @@ test('getChangedFiles should call ExtensionHostSourceControl.getChangedFiles', a
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(parentCommandMap))
 
   const result = await SourceControl.getChangedFiles('test-provider', '/test-asset-dir', 1, '')
-  expect(result).toEqual([])
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHost.sourceControlGetChangedFiles', 'test-provider']])
+  expect(result).toStrictEqual([])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHost.sourceControlGetChangedFiles', 'test-provider']])
 })
 
 test('getCurrentBranch should return the first available provider branch', async (): Promise<void> => {
@@ -114,7 +114,7 @@ test('getCurrentBranch should return the first available provider branch', async
   const result = await SourceControl.getCurrentBranch(['other', 'git'], '/test/root', '/test-asset-dir', 1, '')
 
   expect(result).toBe('main')
-  expect(extensionHostMockRpc.invocations).toEqual([
+  expect(extensionHostMockRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getCurrentBranch', 'other', '/test/root'],
     ['ExtensionHostSourceControl.getCurrentBranch', 'git', '/test/root'],
   ])
@@ -133,7 +133,7 @@ test('getCurrentBranch should use an empty fallback when providers do not expose
   const result = await SourceControl.getCurrentBranch(['provider'], '/test/root', '/test-asset-dir', 1, '')
 
   expect(result).toBe('')
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.getCurrentBranch', 'provider', '/test/root']])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getCurrentBranch', 'provider', '/test/root']])
 })
 
 test('getDefaultCommitMessage should return the first provider message', async (): Promise<void> => {
@@ -150,7 +150,7 @@ test('getDefaultCommitMessage should return the first provider message', async (
   const result = await SourceControl.getDefaultCommitMessage(['other', 'git'], '/test/root', '/test-asset-dir', 1, '')
 
   expect(result).toBe('Merge branch into /test/root')
-  expect(extensionHostMockRpc.invocations).toEqual([
+  expect(extensionHostMockRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getDefaultCommitMessage', 'other', '/test/root'],
     ['ExtensionHostSourceControl.getDefaultCommitMessage', 'git', '/test/root'],
   ])
@@ -169,7 +169,7 @@ test('getBadgeCount should call ExtensionHostSourceControl.getBadgeCount for eac
 
   const result = await SourceControl.getBadgeCount(['test-provider-1', 'test-provider-2'], '/test-asset-dir', 1, '')
   expect(result).toBe(5)
-  expect(extensionHostMockRpc.invocations).toEqual([
+  expect(extensionHostMockRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getBadgeCount', 'test-provider-1'],
     ['ExtensionHostSourceControl.getBadgeCount', 'test-provider-2'],
   ])
@@ -189,7 +189,7 @@ test('getWorkspaceBadgeCount should activate providers and get badge count', asy
 
   const result = await SourceControl.getWorkspaceBadgeCount('file:///test-root', '/test-asset-dir', 1, '')
   expect(result).toBe(4)
-  expect(extensionHostMockRpc.invocations).toEqual([
+  expect(extensionHostMockRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getEnabledProviderIds', 'file', 'file:///test-root'],
     ['ExtensionHostSourceControl.getBadgeCount', 'test-provider'],
   ])
@@ -207,8 +207,8 @@ test('getFileBefore should call ExtensionHostSourceControl.getFileBefore', async
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(parentCommandMap))
 
   const result = await SourceControl.getFileBefore('test-provider', 'test-file', '/test-asset-dir', 1, '')
-  expect(result).toEqual({})
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'test-provider', 'test-file']])
+  expect(result).toStrictEqual({})
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getFileBefore', 'test-provider', 'test-file']])
 })
 
 test.todo('add should call ExtensionHostSourceControl.add')
@@ -227,8 +227,8 @@ test('getEnabledProviderIds should call ExtensionHostSourceControl.getEnabledPro
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(parentCommandMap))
 
   const result = await SourceControl.getEnabledProviderIds('test-scheme', 'test-root', '/test-asset-dir', 1, '')
-  expect(result).toEqual(['test-provider'])
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'test-scheme', 'test-root']])
+  expect(result).toStrictEqual(['test-provider'])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'test-scheme', 'test-root']])
 })
 
 test('getGroups should call ExtensionHostSourceControl.getGroups', async (): Promise<void> => {
@@ -243,8 +243,8 @@ test('getGroups should call ExtensionHostSourceControl.getGroups', async (): Pro
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(parentCommandMap))
 
   const result = await SourceControl.getGroups('test-provider', 'test-root', '/test-asset-dir', 1, '')
-  expect(result).toEqual([])
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.getGroups', 'test-provider', 'test-root']])
+  expect(result).toStrictEqual([])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getGroups', 'test-provider', 'test-root']])
 })
 
 test('getFileDecorations should call ExtensionHostSourceControl.getFileDecorations', async (): Promise<void> => {
@@ -259,13 +259,13 @@ test('getFileDecorations should call ExtensionHostSourceControl.getFileDecoratio
   ExtensionManagementWorker.registerMockRpc(withApplicationRouting(parentCommandMap))
 
   const result = await SourceControl.getFileDecorations('test-provider', ['test-uri'], '/test-asset-dir', 1, '')
-  expect(result).toEqual([])
-  expect(extensionHostMockRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileDecorations', 'test-provider', ['test-uri']]])
+  expect(result).toStrictEqual([])
+  expect(extensionHostMockRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getFileDecorations', 'test-provider', ['test-uri']]])
 })
 
 test('getIconDefinitions should return empty array when providerIds is empty', async (): Promise<void> => {
   const result = await SourceControl.getIconDefinitions([], '/assets', 1, '')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getIconDefinitions should load icon definitions from extension metadata', async (): Promise<void> => {
@@ -282,8 +282,8 @@ test('getIconDefinitions should load icon definitions from extension metadata', 
   )
 
   const result = await SourceControl.getIconDefinitions(['provider1', 'provider2'], '/assets', 1, '')
-  expect(result).toEqual(['https://example.com/provider1/icon1.svg', 'https://example.com/provider1/icon2.svg'])
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/assets', 1]])
+  expect(result).toStrictEqual(['https://example.com/provider1/icon1.svg', 'https://example.com/provider1/icon2.svg'])
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.invokeForApplication', '', 'Extensions.getAllExtensions', '/assets', 1]])
 })
 
 test('getIconDefinitions should normalize icon uri dot segments', async (): Promise<void> => {
@@ -300,7 +300,7 @@ test('getIconDefinitions should normalize icon uri dot segments', async (): Prom
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/assets', 1, '')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'https://example.com/extensions/builtin.git/icons/dark/status-modified.svg',
     'https://example.com/extensions/builtin.git/icons/dark/status-added.svg',
   ])
@@ -320,7 +320,7 @@ test('getIconDefinitions should convert desktop file urls to remote urls', async
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/assets', 2, '')
-  expect(result).toEqual(['/remote/usr/lib/lvce-editor/extensions/builtin.git/icons/status-modified.svg'])
+  expect(result).toStrictEqual(['/remote/usr/lib/lvce-editor/extensions/builtin.git/icons/status-modified.svg'])
 })
 
 test.each([
@@ -365,7 +365,7 @@ test.each([
     )
 
     const result = await SourceControl.getIconDefinitions(['git'], '/assets', platform, '')
-    expect(result).toEqual([expected])
+    expect(result).toStrictEqual([expected])
   },
 )
 
@@ -383,7 +383,7 @@ test('getIconDefinitions should use the asset dir for packaged builtin git icons
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/abc123', 2, '')
-  expect(result).toEqual(['/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
+  expect(result).toStrictEqual(['/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
 })
 
 test('getIconDefinitions should use the asset dir for packaged remote builtin git icons', async (): Promise<void> => {
@@ -400,7 +400,7 @@ test('getIconDefinitions should use the asset dir for packaged remote builtin gi
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/abc123', 3, '')
-  expect(result).toEqual(['/abc123/extensions/builtin.git/icons/dark/status-untracked.svg'])
+  expect(result).toStrictEqual(['/abc123/extensions/builtin.git/icons/dark/status-untracked.svg'])
 })
 
 test('getIconDefinitions should not shorten icons outside the packaged asset dir', async (): Promise<void> => {
@@ -417,7 +417,7 @@ test('getIconDefinitions should not shorten icons outside the packaged asset dir
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/abc123', 2, '')
-  expect(result).toEqual(['/remote/tmp/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
+  expect(result).toStrictEqual(['/remote/tmp/abc123/extensions/builtin.git/icons/dark/status-modified.svg'])
 })
 
 test('getIconDefinitions should not shorten icons that escape the packaged extension', async (): Promise<void> => {
@@ -434,7 +434,7 @@ test('getIconDefinitions should not shorten icons that escape the packaged exten
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/abc123', 2, '')
-  expect(result).toEqual(['/remote/usr/lib/lvce/resources/app/static/abc123/extensions/outside.svg'])
+  expect(result).toStrictEqual(['/remote/usr/lib/lvce/resources/app/static/abc123/extensions/outside.svg'])
 })
 
 test('getIconDefinitions should normalize remote icon urls before converting them', async (): Promise<void> => {
@@ -451,7 +451,7 @@ test('getIconDefinitions should normalize remote icon urls before converting the
   )
 
   const result = await SourceControl.getIconDefinitions(['git'], '/assets', 3, '')
-  expect(result).toEqual(['/remote/localhost:3000/remote/home/user/source-control-provider/icons/dark/status-untracked.svg'])
+  expect(result).toStrictEqual(['/remote/localhost:3000/remote/home/user/source-control-provider/icons/dark/status-untracked.svg'])
 })
 
 test('getIconDefinitions should return empty array on error', async (): Promise<void> => {
@@ -464,7 +464,7 @@ test('getIconDefinitions should return empty array on error', async (): Promise<
   )
 
   const result = await SourceControl.getIconDefinitions(['provider1'], '/assets', 1, '')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.each([undefined, null, false, 'unsupported', {}, { showGenerateCommitMessageButton: 'false' }, { showGenerateCommitMessageButton: true }])(
@@ -480,7 +480,7 @@ test.each([undefined, null, false, 'unsupported', {}, { showGenerateCommitMessag
     )
 
     expect(await SourceControl.getShowGenerateCommitMessageButton('git', '/assets', 1, '')).toBe(true)
-    expect(extensionRpc.invocations).toEqual([['ExtensionHostSourceControl.getFeatures', 'git']])
+    expect(extensionRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getFeatures', 'git']])
     expect(parentRpc.invocations).toHaveLength(2)
   },
 )
@@ -502,12 +502,12 @@ test('getBadgeCount falls back to changed files and continues summing providers'
   )
 
   expect(await SourceControl.getBadgeCount(['legacy', 'git'], '/assets', 1, '')).toBe(5)
-  expect(extensionRpc.invocations).toEqual([
+  expect(extensionRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getBadgeCount', 'legacy'],
     ['ExtensionHost.sourceControlGetChangedFiles', 'legacy'],
     ['ExtensionHostSourceControl.getBadgeCount', 'git'],
   ])
-  expect(parentRpc.invocations).toEqual([
+  expect(parentRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'none'],
     ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getBadgeCount', 'legacy'],
     ['Extensions.invokeForApplication', '', 'ExtensionHost.sourceControlGetChangedFiles', 'legacy'],
@@ -534,12 +534,12 @@ test('getBadgeCount treats an unavailable provider as zero and continues', async
   )
 
   expect(await SourceControl.getBadgeCount(['unavailable', 'git'], '/assets', 1, '')).toBe(4)
-  expect(extensionRpc.invocations).toEqual([
+  expect(extensionRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getBadgeCount', 'unavailable'],
     ['ExtensionHost.sourceControlGetChangedFiles', 'unavailable'],
     ['ExtensionHostSourceControl.getBadgeCount', 'git'],
   ])
-  expect(parentRpc.invocations).toEqual([
+  expect(parentRpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', '', 'Extensions.activateByEvent', 'none'],
     ['Extensions.invokeForApplication', '', 'ExtensionHostSourceControl.getBadgeCount', 'unavailable'],
     ['Extensions.invokeForApplication', '', 'ExtensionHost.sourceControlGetChangedFiles', 'unavailable'],
@@ -552,8 +552,8 @@ test('getBadgeCount without providers performs no RPC calls', async (): Promise<
   using parentRpc = ExtensionManagementWorker.registerMockRpc(withApplicationRouting({}))
 
   expect(await SourceControl.getBadgeCount([], '/assets', 1, '')).toBe(0)
-  expect(extensionRpc.invocations).toEqual([])
-  expect(parentRpc.invocations).toEqual([])
+  expect(extensionRpc.invocations).toStrictEqual([])
+  expect(parentRpc.invocations).toStrictEqual([])
 })
 
 test('loads browser icon assets for a Node extension enabled by the remote workspace', async () => {
@@ -569,7 +569,7 @@ test('loads browser icon assets for a Node extension enabled by the remote works
       ],
     }),
   )
-  await expect(SourceControl.getIconDefinitions(['git'], '/lvce-editor/hash', PlatformType.Web, '')).resolves.toEqual([
+  await expect(SourceControl.getIconDefinitions(['git'], '/lvce-editor/hash', PlatformType.Web, '')).resolves.toStrictEqual([
     'https://static.example/lvce-editor/hash/extensions/builtin.git/icons/status-added.svg',
   ])
 })
@@ -590,7 +590,7 @@ test('resolves static extension paths against the frontend origin and preserves 
         ],
       }),
     )
-    await expect(SourceControl.getIconDefinitions(['git'], '/lvce-editor/hash', PlatformType.Web, '')).resolves.toEqual([
+    await expect(SourceControl.getIconDefinitions(['git'], '/lvce-editor/hash', PlatformType.Web, '')).resolves.toStrictEqual([
       'https://static.example/lvce-editor/hash/extensions/builtin.git/icons/status-added.svg',
     ])
   } finally {
@@ -614,7 +614,7 @@ test.each([
         'Extensions.getAllExtensions': async () => [{ id: 'builtin.git', 'source-control-icons': ['icon.svg'], ...metadata }],
       }),
     )
-    await expect(SourceControl.getIconDefinitions(['git'], '/assets', platform, '')).resolves.toEqual([])
+    await expect(SourceControl.getIconDefinitions(['git'], '/assets', platform, '')).resolves.toStrictEqual([])
   } finally {
     if (location) Object.defineProperty(globalThis, 'location', location)
     else delete (globalThis as { location?: unknown }).location
@@ -678,5 +678,5 @@ test('provider metadata falls back to defaults when a provider never answers', a
     SourceControl.getProgress(['provider'], '/test-asset-dir', 1, ''),
   ])
   await jest.advanceTimersByTimeAsync(10_000)
-  expect(await results).toEqual([0, '', '', true, false])
+  expect(await results).toStrictEqual([0, '', '', true, false])
 })

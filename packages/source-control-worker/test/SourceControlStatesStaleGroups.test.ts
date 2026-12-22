@@ -29,7 +29,7 @@ test('wrapCommand keeps groups from a newer command when an older command finish
   await pendingRefresh
 
   const { newState } = SourceControlStates.get(1)
-  expect(newState.allGroups).toEqual([{ id: 'index', items: [{ file: 'a.txt' }], label: 'Staged Changes' }])
+  expect(newState.allGroups).toStrictEqual([{ id: 'index', items: [{ file: 'a.txt' }], label: 'Staged Changes' }])
   expect(newState.groupsRequestId).toBe(2)
   expect(newState.inputPlaceholder).toBe('Message (Enter) to commit on "main"')
 })

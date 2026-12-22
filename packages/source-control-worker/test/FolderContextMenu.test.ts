@@ -52,13 +52,13 @@ const menuProps = (index: number, uri = ''): { readonly index: number; readonly 
 test('tree folder row gets no file-only entries', async () => {
   const state = await createTreeState({})
   const folderIndex = findIndex(state, (item) => item.type === DirentType.DirectoryExpanded && item.directory === 'sample')
-  expect(getMenuEntries2(state, menuProps(folderIndex)).map((entry) => entry.id)).toEqual([])
+  expect(getMenuEntries2(state, menuProps(folderIndex)).map((entry) => entry.id)).toStrictEqual([])
 })
 
 test('tree file row keeps its file-only entries', async () => {
   const state = await createTreeState({})
   const fileIndex = findIndex(state, (item) => item.type === DirentType.File && item.file === 'sample/extension.json')
-  expect(getMenuEntries2(state, menuProps(fileIndex, '/w/sample/extension.json')).map((entry) => entry.id)).toEqual([
+  expect(getMenuEntries2(state, menuProps(fileIndex, '/w/sample/extension.json')).map((entry) => entry.id)).toStrictEqual([
     'openChanges',
     'openFile',
     'openFileHead',
@@ -70,7 +70,7 @@ test('tree folder contributions receive the folder path, not an empty string', a
   const state = await createTreeState({ 'working-tree-directory': [{ command: 'sample.stageFolder', icon: '', label: 'Stage Changes' }] })
   const folderIndex = findIndex(state, (item) => item.type === DirentType.DirectoryExpanded && item.directory === 'sample/src')
   const entries = getMenuEntries2(state, menuProps(folderIndex))
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     {
       args: ['sample/src', 'working-tree', 'sample.stageFolder'],
       command: 'Source Control.executeMenuAction',
@@ -84,13 +84,13 @@ test('tree folder contributions receive the folder path, not an empty string', a
 test('file contributions do not leak onto folder rows', async () => {
   const state = await createTreeState({ 'working-tree-item': [{ command: 'sample.stageFile', icon: '', label: 'Stage' }] })
   const folderIndex = findIndex(state, (item) => item.type === DirentType.DirectoryExpanded && item.directory === 'sample')
-  expect(getMenuEntries2(state, menuProps(folderIndex)).map((entry) => entry.id)).toEqual([])
+  expect(getMenuEntries2(state, menuProps(folderIndex)).map((entry) => entry.id)).toStrictEqual([])
 })
 
 test('group header contributions still use an empty path', async () => {
   const state = await createTreeState({ 'working-tree': [{ command: 'sample.stageAll', icon: '', label: 'Stage All' }] })
   const groupIndex = findIndex(state, (item) => item.type === DirentType.DirectoryExpanded && !item.directory)
-  expect(getMenuEntries2(state, menuProps(groupIndex)).map((entry) => entry.args)).toEqual([['', 'working-tree', 'sample.stageAll']])
+  expect(getMenuEntries2(state, menuProps(groupIndex)).map((entry) => entry.args)).toStrictEqual([['', 'working-tree', 'sample.stageAll']])
 })
 
 test('folder menu action executes with the folder path when the folder context contributes it', async () => {
@@ -98,7 +98,7 @@ test('folder menu action executes with the folder path when the folder context c
   using _icons = IconThemeWorker.registerMockRpc({ 'IconTheme.getIcons': async (): Promise<readonly string[]> => [] })
   const state = await createTreeState({ 'working-tree-directory': [{ command: 'sample.stageFolder', icon: '', label: 'Stage Changes' }] })
   await executeMenuAction(state, 'sample/src', 'working-tree', 'sample.stageFolder')
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'preview', 'Extensions.activateByEvent', 'onCommand:sample.stageFolder'],
     ['Extensions.invokeForApplication', 'preview', 'Extensions.executeCommand', 'sample.stageFolder', 'sample/src'],
   ])

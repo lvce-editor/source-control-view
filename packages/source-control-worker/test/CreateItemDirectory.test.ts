@@ -25,14 +25,16 @@ test('createItemDirectory - basic directory', () => {
     type: DirentType.Directory,
   }
   const result = createItemDirectory(item)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaPosInSet: 1,
+      ariaSelected: undefined,
       ariaSetSize: 2,
       childCount: 3,
       className: 'TreeItem Indent-0 IndentRight-12',
       'data-index': 0,
+      id: undefined,
       onClick: DomEventListenerFunctions.HandleClickAt,
       role: 'treeitem',
       type: VirtualDomElements.Div,
@@ -96,14 +98,16 @@ test('createItemDirectory - expanded directory with badge and buttons', () => {
     type: DirentType.DirectoryExpanded,
   }
   const result = createItemDirectory(item)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       ariaPosInSet: 1,
+      ariaSelected: undefined,
       ariaSetSize: 2,
       childCount: 5,
       className: 'TreeItem Indent-0 IndentRight-12',
       'data-index': 3,
+      id: undefined,
       onClick: DomEventListenerFunctions.HandleClickAt,
       role: 'treeitem',
       type: 4,
@@ -186,19 +190,19 @@ test('createItemDirectory - tree folder renders its folder icon after the chevro
   }
   const result = createItemDirectory(item)
   expect(result[0].childCount).toBe(3)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronRight',
     type: VirtualDomElements.Div,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: 'FileIcon',
     role: 'none',
     src: '/icons/folder_type_src.svg',
     type: VirtualDomElements.Img,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     className: 'Label Grow',
     type: VirtualDomElements.Div,
@@ -261,12 +265,12 @@ test('createItemDirectory - group header keeps its badge when the count is zero'
   }
   const result = createItemDirectory(item)
   expect(result[0].childCount).toBe(3)
-  expect(result.at(-2)).toEqual({
+  expect(result.at(-2)).toStrictEqual({
     childCount: 1,
     className: 'Badge SourceControlBadge',
     type: VirtualDomElements.Div,
   })
-  expect(result.at(-1)).toEqual({
+  expect(result.at(-1)).toStrictEqual({
     childCount: 0,
     text: '0',
     type: 12,

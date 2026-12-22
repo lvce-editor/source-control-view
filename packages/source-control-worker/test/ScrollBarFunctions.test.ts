@@ -43,7 +43,7 @@ test('getScrollBarWidth - when width is less than longestLineWidth, returns calc
 
 test('getNewDeltaPercent - clicked at top', () => {
   const result = ScrollBarFunctions.getNewDeltaPercent(100, 20, 5)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     handleOffset: 5,
     percent: 0,
   })
@@ -51,7 +51,7 @@ test('getNewDeltaPercent - clicked at top', () => {
 
 test('getNewDeltaPercent - clicked in middle', () => {
   const result = ScrollBarFunctions.getNewDeltaPercent(100, 20, 50)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     handleOffset: 10,
     percent: 0.5,
   })
@@ -59,7 +59,7 @@ test('getNewDeltaPercent - clicked in middle', () => {
 
 test('getNewDeltaPercent - clicked at bottom', () => {
   const result = ScrollBarFunctions.getNewDeltaPercent(100, 20, 95)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     handleOffset: 15,
     percent: 1,
   })

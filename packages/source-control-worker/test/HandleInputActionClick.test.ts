@@ -19,7 +19,7 @@ test('executes the selected command even when labels match and replaces the mess
   using _activation = ExtensionManagementWorker.registerMockRpc(withApplicationRouting({ 'Extensions.activateByEvent': async () => {} }))
   using _measurement = TextMeasurementWorker.registerMockRpc({ 'TextMeasurement.measureTextBlockHeight': async () => 40 })
   const result = await handleInputActionClick(state, '1')
-  expect(host.invocations).toEqual([['Extensions.executeCommand', 'second.suggest', 'original']])
+  expect(host.invocations).toStrictEqual([['Extensions.executeCommand', 'second.suggest', 'original']])
   expect(result.inputValue).toBe('generated')
   expect(result.inputSource).toBe(InputSource.Script)
 })

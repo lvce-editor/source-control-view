@@ -39,7 +39,7 @@ test('updateIcons - should update icons for visible items', async (): Promise<vo
 
   expect(result.fileIconCache).toBeDefined()
   const { items, maxLineY, minLineY } = state
-  expect(result.items).toEqual(items)
+  expect(result.items).toStrictEqual(items)
   expect(result.minLineY).toBe(minLineY)
   expect(result.maxLineY).toBe(maxLineY)
   expect(mockRpc.invocations.length).toBeGreaterThan(0)
@@ -59,8 +59,8 @@ test('updateIcons - should handle empty visible items', async (): Promise<void> 
 
   expect(result.fileIconCache).toBeDefined()
   const { items } = state
-  expect(result.items).toEqual(items)
-  expect(mockRpc.invocations).toEqual([])
+  expect(result.items).toStrictEqual(items)
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('updateIcons - should not request icons for group headers', async (): Promise<void> => {
@@ -106,8 +106,8 @@ test('updateIcons - should not request icons for group headers', async (): Promi
 
   const result = await UpdateIcons.updateIcons(state)
 
-  expect(result.fileIconCache).toEqual({ '/test/file1.ts': 'file-icon' })
+  expect(result.fileIconCache).toStrictEqual({ '/test/file1.ts': 'file-icon' })
   expect(result.fileIconCache).not.toHaveProperty('Changes')
   expect(result.visibleItems[1].fileIcon).toBe('file-icon')
-  expect(mockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.ts', path: '/test/file1.ts', type: 1 }]]])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.ts', path: '/test/file1.ts', type: 1 }]]])
 })

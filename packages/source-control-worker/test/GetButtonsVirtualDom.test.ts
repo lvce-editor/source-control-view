@@ -6,7 +6,7 @@ import { getButtonsVirtualDom } from '../src/parts/GetButtonsVirtualDom/GetButto
 
 test('empty buttons', () => {
   const result = getButtonsVirtualDom(EmptySourceControlButtons.emptySourceControlButtons)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('non-empty buttons', () => {
@@ -18,7 +18,7 @@ test('non-empty buttons', () => {
     },
   ]
   const result = getButtonsVirtualDom(buttons)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.SourceControlButtons,

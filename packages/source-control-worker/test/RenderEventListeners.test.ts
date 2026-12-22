@@ -11,7 +11,7 @@ test('renderEventListeners returns correct event listeners', () => {
 test('renderEventListeners passes the clicked row data-index to handleClickAt', () => {
   const listeners = renderEventListeners()
   const clickListener = listeners.find((listener) => listener.name === DomEventListenerFunctions.HandleClickAt)
-  expect(clickListener?.params).toEqual([
+  expect(clickListener?.params).toStrictEqual([
     'handleClickAt',
     'event.clientX',
     'event.clientY',
