@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
   await Workspace.setUri(tmpDir)
   await SourceControl.show({ waitUntilReady: true })
-  await SourceControl.handleClickSourceControlButtons(1, `Stage`)
+  await SourceControl.clickItem({ button: `Stage`, index: 1 })
   await SourceControl.handleInput('test message')
 
   // act

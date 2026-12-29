@@ -20,7 +20,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await expect(firstItem).toHaveText('Changes1')
   const secondItem = treeItems.nth(1)
   await expect(secondItem).toHaveText('manifest.txt')
-  await SourceControl.handleClickSourceControlButtons(1, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
 
   // assert
   await expect(treeItems).toHaveCount(2)

@@ -15,7 +15,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await SourceControl.show({ waitUntilReady: true })
 
   // act
-  await SourceControl.handleClickSourceControlButtons(1, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
 
   // assert
   const treeItems = Locator('.SourceControlItems .TreeItem')

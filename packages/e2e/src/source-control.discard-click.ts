@@ -21,7 +21,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await expect(discardIcon).toBeVisible()
 
   // act: use the source-control row action command for this file.
-  await SourceControl.handleClickSourceControlButtons(1, 'Discard')
+  await SourceControl.clickItem({ button: 'Discard', index: 1 })
 
   // assert: only the selected file was removed from disk and the view.
   await expect(treeItems).toHaveCount(2)

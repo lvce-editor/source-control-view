@@ -10,10 +10,10 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
   await Workspace.setUri(tmpDir)
   await SourceControl.show({ waitUntilReady: true })
-  await SourceControl.handleClickSourceControlButtons(1, `Stage`)
+  await SourceControl.clickItem({ button: `Stage`, index: 1 })
 
   // act
-  await SourceControl.handleClickSourceControlButtons(1, `Unstage Changes`)
+  await SourceControl.clickItem({ button: `Unstage Changes`, index: 1 })
 
   // assert
   const sourceControlView = Locator('.Viewlet.SourceControl')

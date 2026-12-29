@@ -19,7 +19,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
 
   // act
   try {
-    await SourceControl.handleClickSourceControlButtons(1, `Stage`)
+    await SourceControl.clickItem({ button: `Stage`, index: 1 })
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error)
     if (errorMessage !== 'Provider failed to stage test.css') {

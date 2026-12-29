@@ -17,6 +17,18 @@ export default defineConfig([
     },
   },
   {
+    files: ['packages/e2e/src/**/*.ts', 'packages/e2e-integration/src/**/*.ts', 'packages/e2e-integration/native-src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/prefer-readonly-parameter-types': [
+        'error',
+        {
+          // The Playwright test context includes the test worker's filesystem handle.
+          allow: [{ from: 'package', name: 'OriginPrivateFileSystem', package: '@lvce-editor/test-worker' }],
+        },
+      ],
+    },
+  },
+  {
     files: ['packages/source-control-worker/test/**/*.ts'],
     rules: {
       'virtual-dom/clickable-div-needs-role': 'off',
