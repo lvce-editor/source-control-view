@@ -22,9 +22,9 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'stage', { times: 1, type: 'hang' })
 
   // act
-  void SourceControl.handleClickSourceControlButtons(1, 'Stage')
+  void SourceControl.clickItem({ button: 'Stage', index: 1 })
   await Command.execute('ExtensionHost.executeCommand', 'chaos.waitForCalls', 'stage', 1)
-  await SourceControl.handleClickSourceControlButtons(2, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 2 })
 
   // assert
   await expect(firstItem).toHaveText('Staged Changes1')

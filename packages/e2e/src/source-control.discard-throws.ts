@@ -25,7 +25,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   // act
   let failure: unknown
   try {
-    await SourceControl.handleClickSourceControlButtons(1, 'Discard')
+    await SourceControl.clickItem({ button: 'Discard', index: 1 })
   } catch (error) {
     failure = error
   }

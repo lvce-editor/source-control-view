@@ -13,7 +13,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await SourceControl.show({ waitUntilReady: true })
 
   // act
-  await SourceControl.handleClickSourceControlButtons(1, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
 
   // assert
   const sourceControlView = Locator('.Viewlet.SourceControl')

@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await Command.execute('ExtensionHost.executeCommand', 'chaos.waitForCalls', 'getGroups', 2)
 
   // act
-  await SourceControl.handleClickSourceControlButtons(1, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
   await expect(firstItem).toHaveText('Staged Changes1')
   await Command.execute('ExtensionHost.executeCommand', 'chaos.release', 'refresh')
   await slowRefresh

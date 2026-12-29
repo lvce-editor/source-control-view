@@ -13,10 +13,10 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   ])
   await Workspace.setUri(tmpDir)
   await SourceControl.show({ waitUntilReady: true })
-  await SourceControl.handleClickSourceControlButtons(1, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
 
   // act
-  await SourceControl.handleClickSourceControlButtons(3, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 3 })
 
   // assert
   const treeItems = Locator('.SourceControlItems .TreeItem')

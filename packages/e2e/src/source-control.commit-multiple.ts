@@ -13,8 +13,8 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   ])
   await Workspace.setUri(tmpDir)
   await SourceControl.show({ waitUntilReady: true })
-  await SourceControl.handleClickSourceControlButtons(1, 'Stage')
-  await SourceControl.handleClickSourceControlButtons(3, 'Stage')
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
+  await SourceControl.clickItem({ button: 'Stage', index: 3 })
   await SourceControl.handleInput('commit both files')
 
   // act
