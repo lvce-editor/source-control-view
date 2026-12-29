@@ -13,8 +13,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   // The staged version differs from the working tree, so the file is listed under "Staged Changes"
   // and under "Changes". The first entry is the staged one.
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.stagePartially', 'staged.css')
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const entries = Locator('.SourceControlItems .TreeItem', { hasText: 'staged.css' })
   await expect(entries).toHaveCount(2)
   const stagedFile = entries.nth(0)

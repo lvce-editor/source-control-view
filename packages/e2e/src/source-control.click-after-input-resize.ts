@@ -13,8 +13,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   ])
   await Workspace.setUri(tmpDir)
 
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   const fileItem = Locator('.SourceControlItems .TreeItem').nth(1)
   await expect(fileItem).toHaveText('a.css')
@@ -23,7 +22,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await SourceControl.handleInput('first line\nsecond line')
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify row coordinates after the commit input resizes.
   await fileItem.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const diffEditor = Locator('.DiffEditor')

@@ -15,12 +15,12 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   )
   await Workspace.setUri(tmpDir)
 
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // arrange: a multi-line commit message makes the header taller than the default
   await SourceControl.handleInput('first line\nsecond line\nthird line')
-  await new Promise((resolve) => setTimeout(resolve, 1000))
+  const input = Locator('.SourceControl textarea.InputBox')
+  await expect(input).toHaveValue('first line\nsecond line\nthird line')
 
   const treeItems = Locator('.SourceControlItems .TreeItem')
   const fourthRow = treeItems.nth(4)
@@ -29,7 +29,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   // act: click the middle of row 4 (row 0 is the Changes group header)
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify row hit-testing with a taller header.
   await fourthRow.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const diffEditor = Locator('.DiffEditor')

@@ -8,8 +8,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await Extension.addWebExtension(uri)
   const tmpDir = await FileSystem.getTmpDir()
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // act
   await SourceControl.handleInput('abc')

@@ -24,16 +24,12 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await SourceControl.handleClickSourceControlButtons(1, 'Discard')
 
   // assert: only the selected file was removed from disk and the view.
-  let entries = await FileSystem.readDir(tmpDir)
-  for (let i = 0; i < 50 && entries.length !== 1; i++) {
-    await new Promise((resolve) => setTimeout(resolve, 100))
-    entries = await FileSystem.readDir(tmpDir)
-  }
+  await expect(treeItems).toHaveCount(2)
+  const entries = await FileSystem.readDir(tmpDir)
   const fileNames = entries.map((entry) => entry.name)
   if (fileNames.length !== 1 || !fileNames.includes('preserve.css')) {
     throw new Error(`expected only preserve.css to remain, got ${JSON.stringify(fileNames)}`)
   }
-  await expect(treeItems).toHaveCount(2)
   const changesGroup = treeItems.nth(0)
   const preservedItem = treeItems.nth(1)
   await expect(changesGroup).toHaveText('Changes1')

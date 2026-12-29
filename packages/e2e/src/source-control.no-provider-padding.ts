@@ -8,8 +8,7 @@ export const test: Test = async ({ expect, Locator, SourceControl, Workspace }) 
   // The default test environment has no source control extensions installed.
 
   // act
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // assert
   const message = Locator('.Viewlet.SourceControl > .Message')

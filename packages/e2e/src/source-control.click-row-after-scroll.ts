@@ -16,12 +16,12 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   )
   await Workspace.setUri(tmpDir)
 
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // act: scroll the list down so the rows are offset from the top of the view
   await Command.execute('Source Control.handleWheel', 0, 200)
-  await new Promise((resolve) => setTimeout(resolve, 500))
+  const firstVisibleRow = Locator('.SourceControlItems .TreeItem').nth(0)
+  await expect(firstVisibleRow).toHaveText('file-09.css')
 
   const target = Locator('.SourceControlItems .TreeItem', { hasText: 'file-15.css' })
   await expect(target).toBeVisible()
@@ -29,7 +29,6 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   // act: click the visible row after scrolling
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify row hit-testing after the list is scrolled.
   await target.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const diffEditor = Locator('.DiffEditor')

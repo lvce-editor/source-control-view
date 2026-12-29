@@ -15,8 +15,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   )
   await Workspace.setUri(tmpDir)
 
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   const treeItems = Locator('.SourceControlItems .TreeItem')
   const fifthRow = treeItems.nth(5)
@@ -25,7 +24,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   // act: click the middle of row 5 (row 0 is the Changes group header)
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify row hit-testing at the rendered row center.
   await fifthRow.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const diffEditor = Locator('.DiffEditor')

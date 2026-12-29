@@ -12,8 +12,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await Workspace.setUri(tmpDir)
 
   // act
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // assert
   const sourceControlView = Locator('.Viewlet.SourceControl')

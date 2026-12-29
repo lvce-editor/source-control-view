@@ -10,15 +10,13 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await FileSystem.writeFile(`${tmpDir}/added.css`, 'added')
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.stage', 'added.css')
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const addedFile = Locator('.SourceControlItems .TreeItem', { hasText: 'added.css' })
   await expect(addedFile).toHaveCount(1)
 
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify the real row click path opens the added file.
   await addedFile.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const diffEditor = Locator('.DiffEditor')

@@ -7,8 +7,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, KeyBo
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, 'content')
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   await SourceControl.handleClickSourceControlButtons(1, 'Stage')
 
   const input = Locator('.SourceControl textarea.InputBox')
@@ -28,6 +27,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, KeyBo
   await Command.execute('Source Control.focus')
   await expect(input).toBeFocused()
   // Allow the focus context to reach the renderer before pressing a key.
+  // eslint-disable-next-line e2e/no-timeouts -- The keybinding focus context is not observable from the test api, and a repeated key press would move through the history.
   await new Promise((resolve) => setTimeout(resolve, 500))
 
   await KeyBoard.press('ArrowUp')

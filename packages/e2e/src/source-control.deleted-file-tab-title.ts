@@ -10,13 +10,11 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/deleted.css`, 'deleted')
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const deletedFile = Locator('.SourceControlItems .TreeItem').nth(1)
   await expect(deletedFile).toHaveText('deleted.css')
   // Delete the file on disk while its row is still listed, like a deleted (D) file in git.
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.discard', 'deleted.css')
-  await new Promise((resolve) => setTimeout(resolve, 1000))
 
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify the real row click path opens the deleted file.

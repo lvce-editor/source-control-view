@@ -7,8 +7,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, KeyBo
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, 'content')
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   await SourceControl.handleClickSourceControlButtons(1, 'Stage')
 
   const input = Locator('.SourceControl textarea.InputBox')

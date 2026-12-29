@@ -12,8 +12,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
     { content: 'second file', uri: `${tmpDir}/b.css` },
   ])
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   const selectedFileItem = Locator('.SourceControlItems .TreeItem').nth(1)
   const otherFileItem = Locator('.SourceControlItems .TreeItem').nth(2)
@@ -25,7 +24,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await selectedFileItem.click()
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Move the pointer off the rows while keeping the selection.
   await Locator('.SourceControl textarea.InputBox').click()
-  await new Promise((resolve) => setTimeout(resolve, 500))
 
   // assert
   const activeItem = Locator('.SourceControlItems .TreeItemActive')

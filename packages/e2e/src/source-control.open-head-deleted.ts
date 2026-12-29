@@ -9,8 +9,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/deleted.css`, 'deleted')
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const deletedLabel = Locator('.SourceControlItems .TreeItem').nth(1).locator('.Label.StrikeThrough')
   await expect(deletedLabel).toHaveCount(1)
 
