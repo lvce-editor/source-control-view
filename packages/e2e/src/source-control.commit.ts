@@ -9,8 +9,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   await SourceControl.handleClickSourceControlButtons(1, `Stage`)
   await SourceControl.handleInput('test message')
 

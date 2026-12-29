@@ -9,8 +9,7 @@ export const test: Test = async ({ Command, ContextMenu, Editor, expect, Extensi
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // act
   const file = Locator('.SourceControlItems .TreeItem[title="test.css"]')

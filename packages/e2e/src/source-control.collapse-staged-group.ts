@@ -12,8 +12,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
     { content: 'b', uri: `${tmpDir}/b.css` },
   ])
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   await SourceControl.handleClickSourceControlButtons(1, 'Stage')
   await SourceControl.handleClickSourceControlButtons(3, 'Stage')
 

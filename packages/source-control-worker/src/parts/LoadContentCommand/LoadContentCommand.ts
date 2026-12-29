@@ -1,9 +1,10 @@
 import { getHeaderHeight } from '../GetHeaderHeight/GetHeaderHeight.ts'
 import { withNewerGroups } from '../KeepNewerGroups/KeepNewerGroups.ts'
 import { loadContent } from '../LoadContent/LoadContent.ts'
+import * as PendingLoads from '../PendingLoads/PendingLoads.ts'
 import * as SourceControlStates from '../SourceControlStates/SourceControlStates.ts'
 
-export const loadContentCommand = SourceControlStates.wrapAsyncCommand(async (context, savedState: unknown) => {
+const loadContentAndUpdateState = SourceControlStates.wrapAsyncCommand(async (context, savedState: unknown) => {
   const state = context.getState()
   const { componentStateRevision, inputValue: initialInputValue, loading, progressRequestId } = state
   // The initial load starts from an empty input. A message entered before the load
@@ -37,3 +38,7 @@ export const loadContentCommand = SourceControlStates.wrapAsyncCommand(async (co
     }
   })
 })
+
+export const loadContentCommand = (uid: number, savedState: unknown): Promise<void> => {
+  return PendingLoads.trackLoad(uid, () => loadContentAndUpdateState(uid, savedState))
+}

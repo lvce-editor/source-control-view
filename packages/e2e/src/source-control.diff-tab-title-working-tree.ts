@@ -10,8 +10,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main,
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/modified.css`, 'modified')
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const modifiedFile = Locator('.SourceControlItems .TreeItem').nth(1)
   await expect(modifiedFile).toHaveText('modified.css')
 

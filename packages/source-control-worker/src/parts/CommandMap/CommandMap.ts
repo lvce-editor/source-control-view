@@ -2,6 +2,7 @@ import { terminate } from '@lvce-editor/viewlet-registry'
 import { acceptInput } from '../AcceptInput/AcceptInput.ts'
 import * as Create2 from '../Create2/Create2.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
+import { dispose } from '../Dispose/Dispose.ts'
 import { executeMenuAction } from '../ExecuteMenuAction/ExecuteMenuAction.ts'
 import * as FocusIndex from '../FocusIndex/FocusIndex.ts'
 import { getBadgeCount } from '../GetBadgeCount/GetBadgeCount.ts'
@@ -61,6 +62,7 @@ import * as WrapCommand from '../SourceControlStates/SourceControlStates.ts'
 import * as UpdateIcons from '../UpdateIcons/UpdateIcons.ts'
 import * as ViewAsList from '../ViewAsList/ViewAsList.ts'
 import * as ViewAsTree from '../ViewAsTree/ViewAsTree.ts'
+import { waitUntilReady } from '../WaitUntilReady/WaitUntilReady.ts'
 
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
   HandleRendererProcessMessagePort.handleRendererProcessMessagePort(port, commandMap, setAsRendererProcess)
@@ -71,7 +73,7 @@ export const commandMap = {
   'SourceControl.activateFocused': WrapCommand.wrapCommand(FocusIndex.activateFocused),
   'SourceControl.create2': Create2.create2,
   'SourceControl.diff2': Diff2.diff2,
-  'SourceControl.dispose': WrapCommand.dispose,
+  'SourceControl.dispose': dispose,
   'SourceControl.executeMenuAction': WrapCommand.wrapCommand(executeMenuAction),
   'SourceControl.focusFirst': WrapCommand.wrapCommand(FocusIndex.focusFirst),
   'SourceControl.focusLast': WrapCommand.wrapCommand(FocusIndex.focusLast),
@@ -137,4 +139,5 @@ export const commandMap = {
   'SourceControl.updateIcons': WrapCommand.wrapCommand(UpdateIcons.updateIcons),
   'SourceControl.viewAsList': WrapCommand.wrapCommand(ViewAsList.viewAsList),
   'SourceControl.viewAsTree': WrapCommand.wrapCommand(ViewAsTree.viewAsTree),
+  'SourceControl.waitUntilReady': waitUntilReady,
 }

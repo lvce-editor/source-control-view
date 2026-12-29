@@ -13,8 +13,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   ])
   await Workspace.setUri(tmpDir)
 
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   const firstFile = Locator('.SourceControlItems .TreeItem').nth(1)
   const secondFile = Locator('.SourceControlItems .TreeItem').nth(2)
@@ -24,7 +23,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify selection through the real row click path.
   await firstFile.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const diffEditor = Locator('.DiffEditor')
@@ -43,7 +41,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   // act
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- Verify selection moves through the real row click path.
   await secondFile.click()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   await expect(secondFile).toHaveId('TreeItemActive')

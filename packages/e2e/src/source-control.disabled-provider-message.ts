@@ -9,8 +9,7 @@ export const test: Test = async ({ expect, Extension, Locator, SourceControl, Wo
   await Extension.addWebExtension(uri)
 
   // act
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // assert
   const message = Locator('.Viewlet.SourceControl > .Message')

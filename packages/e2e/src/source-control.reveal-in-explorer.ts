@@ -9,15 +9,13 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, 'abc')
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const changedFile = Locator('.SourceControlItems .TreeItem[title="test.css"]')
   await expect(changedFile).toBeVisible()
 
   // act
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Source Control.revealInExplorer', `${tmpDir}/test.css`)
-  await new Promise((resolve) => setTimeout(resolve, 2000))
 
   // assert
   const explorer = Locator('.Viewlet.Explorer')

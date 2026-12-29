@@ -11,8 +11,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await FileSystem.writeFile(`${tmpDir}/partial.css`, 'working tree content')
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.stagePartially', 'partial.css')
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   // The file is listed under "Staged Changes" and under "Changes".
   const entries = Locator('.SourceControlItems .TreeItem', { hasText: 'partial.css' })
   await expect(entries).toHaveCount(2)

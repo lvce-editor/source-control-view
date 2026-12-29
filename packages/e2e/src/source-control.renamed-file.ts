@@ -10,8 +10,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await FileSystem.writeFile(`${tmpDir}/test-renamed.css`, `abc`)
   await Command.execute('ExtensionHost.executeCommand', `sampleSourceControl.rename`, `${tmpDir}/test.css`, `${tmpDir}/test-renamed.css`)
   await Workspace.setUri(tmpDir)
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // act
   await SourceControl.handleClickSourceControlButtons(1, 'Stage')

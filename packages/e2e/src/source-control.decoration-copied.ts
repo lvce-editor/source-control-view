@@ -12,8 +12,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Sourc
   await Workspace.setUri(tmpDir)
 
   // act
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
 
   // assert
   const decoration = Locator('.SourceControlItems .DecorationIcon')

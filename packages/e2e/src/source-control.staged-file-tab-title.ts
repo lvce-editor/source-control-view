@@ -11,8 +11,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await FileSystem.writeFile(`${tmpDir}/staged.css`, 'staged')
   await Workspace.setUri(tmpDir)
   await Command.execute('ExtensionHost.executeCommand', 'sampleSourceControl.stage', 'staged.css')
-  await SourceControl.show()
-  await new Promise((resolve) => setTimeout(resolve, 2000))
+  await SourceControl.show({ waitUntilReady: true })
   const stagedFile = Locator('.SourceControlItems .TreeItem', { hasText: 'staged.css' })
   await expect(stagedFile).toHaveCount(1)
 
