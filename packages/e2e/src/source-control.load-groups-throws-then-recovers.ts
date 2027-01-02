@@ -5,7 +5,7 @@ export const name = 'source-control.load-groups-throws-then-recovers'
 // After a failed load, a workspace refresh loads the changes again.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Layout, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getGroups', { message: 'Repository is busy', times: 1, type: 'throw' })
   await SourceControl.show()

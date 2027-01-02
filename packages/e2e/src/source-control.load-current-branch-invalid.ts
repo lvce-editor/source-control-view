@@ -5,7 +5,7 @@ export const name = 'source-control.load-current-branch-invalid'
 // An invalid current branch is ignored in the input placeholder.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getCurrentBranch', { type: 'value', value: { name: 'main' } })
 

@@ -5,7 +5,7 @@ export const name = 'source-control.extension-duplicate-provider-registration'
 // Registering a provider id twice keeps the first registration.
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-multiple-providers'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-multiple-providers'))
   await Workspace.setUri(await FileSystem.getTmpDir())
 
   // act

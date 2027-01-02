@@ -5,7 +5,7 @@ export const name = 'source-control.unstage-throws'
 // When unstage fails, the file stays staged and the view stays usable.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.setFiles', ['b.txt'], ['a.txt'])
   await SourceControl.show()

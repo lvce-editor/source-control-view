@@ -6,7 +6,7 @@ export const name = 'source-control.load-badge-count-hangs'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Settings, SourceControl, Workspace }) => {
   // arrange
   await Settings.update({ 'sourceControl.providerMetadataTimeout': 100 })
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getBadgeCount', { type: 'hang' })
 

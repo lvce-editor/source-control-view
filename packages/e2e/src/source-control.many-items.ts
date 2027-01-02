@@ -5,7 +5,7 @@ export const name = 'source-control.many-items'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
   const uri = import.meta.resolve('../fixtures/sample-source-control-provider')
-  await Extension.addWebExtension(uri)
+  await using _extension = await Extension.addWebExtension(uri)
   const tmpDir = await FileSystem.getTmpDir()
   const contents = Array.from(Array(100), (_item, index) => index)
   await Promise.all(contents.map((i) => FileSystem.writeFile(`${tmpDir}/${i}.txt`, String(i))))

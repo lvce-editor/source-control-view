@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'source-control.keyboard-navigation'
 
 export const test: Test = async ({ Command, expect, Extension, FileSystem, KeyBoard, Locator, SourceControl, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-tree-provider'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-tree-provider'))
   const tmpDir = await FileSystem.getTmpDir()
   await Workspace.setUri(tmpDir)
   await SourceControl.show()

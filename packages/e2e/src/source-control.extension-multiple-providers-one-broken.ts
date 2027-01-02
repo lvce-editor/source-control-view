@@ -5,7 +5,7 @@ export const name = 'source-control.extension-multiple-providers-one-broken'
 // A broken provider does not hide the changes of other providers.
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-multiple-providers'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-multiple-providers'))
   await Workspace.setUri(await FileSystem.getTmpDir())
 
   // act

@@ -4,8 +4,8 @@ export const name = 'source-control.input-actions'
 
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-provider'))
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-input-actions'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-provider'))
+  await using _extension2 = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-input-actions'))
   const tmpDir = await FileSystem.getTmpDir()
   await Workspace.setUri(tmpDir)
   await SourceControl.show()

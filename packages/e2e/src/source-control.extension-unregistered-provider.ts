@@ -5,7 +5,7 @@ export const name = 'source-control.extension-unregistered-provider'
 // An extension that declares but never registers a provider does not leave the view loading.
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-unregistered-provider'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-unregistered-provider'))
   await Workspace.setUri(await FileSystem.getTmpDir())
 
   // act

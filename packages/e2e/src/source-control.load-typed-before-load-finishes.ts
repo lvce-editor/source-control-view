@@ -5,7 +5,7 @@ export const name = 'source-control.load-typed-before-load-finishes'
 // A message typed directly after opening the view is not cleared when loading finishes.
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
 
   // act

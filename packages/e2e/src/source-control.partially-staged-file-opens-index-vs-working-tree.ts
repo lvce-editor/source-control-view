@@ -6,7 +6,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   // arrange
   await Main.closeAllEditors()
   const uri = import.meta.resolve('../fixtures/sample-source-control-provider')
-  await Extension.addWebExtension(uri)
+  await using _extension = await Extension.addWebExtension(uri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/partial.css`, 'working tree content')
   await Workspace.setUri(tmpDir)

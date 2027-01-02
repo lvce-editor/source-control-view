@@ -5,7 +5,7 @@ export const name = 'source-control.stage-hangs-other-files-still-work'
 // A stage operation that never finishes does not block staging other files.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await SourceControl.show()
   const sourceControlView = Locator('.Viewlet.SourceControl')

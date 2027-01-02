@@ -5,7 +5,7 @@ export const name = 'source-control.load-default-commit-message-throws'
 // getDefaultCommitMessage throws: the changes are still shown.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getDefaultCommitMessage', { message: 'Provider failed', type: 'throw' })
 
