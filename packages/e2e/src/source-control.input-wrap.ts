@@ -4,7 +4,7 @@ export const name = 'source-control.input-wrap'
 
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-provider'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-provider'))
   const tmpDir = await FileSystem.getTmpDir()
   await Workspace.setUri(tmpDir)
   await SourceControl.show({ waitUntilReady: true })

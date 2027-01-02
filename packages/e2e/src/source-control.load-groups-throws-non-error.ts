@@ -5,7 +5,7 @@ export const name = 'source-control.load-groups-throws-non-error'
 // getGroups throws a value that is not an Error: the view shows a message instead of hanging.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getGroups', { type: 'throwValue', value: 'repository is locked' })
 

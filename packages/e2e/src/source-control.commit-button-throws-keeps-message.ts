@@ -5,7 +5,7 @@ export const name = 'source-control.commit-button-throws-keeps-message'
 // A failing commit button command keeps the commit message.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await SourceControl.show()
   const sourceControlView = Locator('.Viewlet.SourceControl')

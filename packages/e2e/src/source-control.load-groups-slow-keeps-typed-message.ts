@@ -5,7 +5,7 @@ export const name = 'source-control.load-groups-slow-keeps-typed-message'
 // A message typed while the provider is slow is kept when the changes arrive.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getGroups', { id: 'load', type: 'gate' })
   await SourceControl.show()

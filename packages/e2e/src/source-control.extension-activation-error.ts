@@ -5,7 +5,7 @@ export const name = 'source-control.extension-activation-error'
 // An extension that fails to activate does not leave the view loading.
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-activation-error'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-activation-error'))
   await Workspace.setUri(await FileSystem.getTmpDir())
 
   // act

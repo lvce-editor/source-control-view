@@ -5,7 +5,7 @@ export const name = 'source-control.load-many-groups'
 // A provider returning many groups is rendered without errors.
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-chaos'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   const groups = Array.from({ length: 50 }, (_, index) => ({ id: `group-${index}`, items: [{ file: `file-${index}.txt` }], label: `Group ${index}` }))
   await Command.execute('ExtensionHost.executeCommand', 'chaos.configure', 'getGroups', { type: 'value', value: groups })

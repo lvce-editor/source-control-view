@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, Extension, Locator, SourceControl, Wo
   // arrange
   await Workspace.openTmpDir()
   const uri = import.meta.resolve('../fixtures/sample-disabled-source-control-provider')
-  await Extension.addWebExtension(uri)
+  await using _extension = await Extension.addWebExtension(uri)
 
   // act
   await SourceControl.show({ waitUntilReady: true })

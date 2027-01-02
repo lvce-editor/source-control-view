@@ -5,7 +5,7 @@ export const name = 'source-control.reveal-in-explorer'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample-source-control-provider')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, 'abc')
   await Workspace.setUri(tmpDir)

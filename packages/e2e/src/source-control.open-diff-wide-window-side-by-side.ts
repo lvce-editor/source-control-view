@@ -5,7 +5,7 @@ export const name = 'source-control.open-diff-wide-window-side-by-side'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
   const uri = import.meta.resolve('../fixtures/sample-source-control-provider')
-  await Extension.addWebExtension(uri)
+  await using _extension = await Extension.addWebExtension(uri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: 'a', uri: `${tmpDir}/a.css` },

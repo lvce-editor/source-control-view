@@ -7,7 +7,7 @@ const trailingSlash = /\/$/
 export const test: Test = async ({ ActivityBar, Command, expect, Extension, Locator, QuickPick, SourceControl, Workspace }) => {
   await Workspace.close()
   const extensionUri = new URL('../fixtures/sample.source-control-workspace', import.meta.url).href.replace(trailingSlash, '')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ActivityBar.handleExtensionsChanged()
   await Command.execute('ExtensionManagement.activateByEvent', 'onSourceControl:memfs', '', 0)
   await Command.execute('Layout.handleExtensionsChanged')

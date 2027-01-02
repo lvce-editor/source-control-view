@@ -24,7 +24,7 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, File
   await FileSystem.writeFile(fileUri, '')
   await Workspace.setUri(tmpDir)
   const extensionUri = new URL('../fixtures/sample.source-control-save-badge', import.meta.url).href.replace(trailingSlash, '')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await Extension.enableWorkspace('sample.source-control-save-badge')
   await ActivityBar.handleExtensionsChanged()
   const activationResult = await Command.execute('ExtensionManagement.activateByEvent', 'onSourceControl:memfs', '', 0)

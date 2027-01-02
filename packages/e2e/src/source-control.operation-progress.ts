@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'source-control.operation-progress'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-progress'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-progress'))
   await Workspace.setUri(await FileSystem.getTmpDir())
   await SourceControl.show()
   const progress = Locator('.Viewlet.SourceControl > .ProgressContainer')

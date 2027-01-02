@@ -5,7 +5,7 @@ export const name = 'source-control.extension-invalid-manifest-contributions'
 // Invalid icons, actions and buttons in a manifest are ignored and valid actions still work.
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-invalid-manifest'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-invalid-manifest'))
   await Workspace.setUri(await FileSystem.getTmpDir())
 
   // act

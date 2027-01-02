@@ -5,7 +5,7 @@ export const name = 'source-control.click-middle-of-tenth-row'
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
   // arrange
   const uri = import.meta.resolve('../fixtures/sample-source-control-provider')
-  await Extension.addWebExtension(uri)
+  await using _extension = await Extension.addWebExtension(uri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles(
     Array.from({ length: 12 }, (_item, index) => {

@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'source-control.empty-action'
 
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, SourceControl, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-empty-action'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-empty-action'))
   await Workspace.setUri(await FileSystem.getTmpDir({ scheme: 'memfs' }))
   await SourceControl.show()
 

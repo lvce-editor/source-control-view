@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'source-control.history-refocus'
 
 export const test: Test = async ({ Command, expect, Extension, FileSystem, KeyBoard, Locator, Main, SourceControl, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-provider'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample-source-control-provider'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, 'content')
   await Workspace.setUri(tmpDir)
